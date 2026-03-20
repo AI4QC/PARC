@@ -1,0 +1,48 @@
+$molecule
+0 3
+  O          -1.92233706850867     -0.21749551130866     -0.10804243655771
+  C          -0.64222277668201      0.07869508666922      0.17288088299064
+  N           0.26575461848245     -0.77434625723801     -0.42326779511711
+  C           1.59341652848130     -0.35889478588805     -0.30761503083315
+  N           1.80152364196510      0.07084806417830     -1.45286111727827
+  N          -0.28442797292244      1.01830851137158      0.95516713650342
+  H          -1.93145901316680     -0.93567797471323     -0.74965874680778
+  H           2.22320835066405     -0.38841511718869      0.57918820500559
+  H          -1.09401530831299      1.50444998391755      1.33240590209439
+$end
+
+$rem
+JOBTYPE                   SP
+METHOD                    HF
+BASIS                cc-pVDZ
+UNRESTRICTED            TRUE
+SCF_GUESS_MIX              1
+SCF_ALGORITHM            GDM
+MAX_SCF_CYCLES           100
+SCF_CONVERGENCE            8
+SYM_IGNORE              TRUE
+SYMMETRY               FALSE
+INTERNAL_STABILITY      TRUE
+$end
+
+@@@
+
+$molecule
+READ
+$end
+
+$rem
+JOBTYPE                   SP
+METHOD               CCSD(T)
+BASIS                cc-pVDZ
+UNRESTRICTED            TRUE
+SCF_GUESS               READ
+SCF_ALGORITHM            GDM
+MAX_SCF_CYCLES           100
+SCF_CONVERGENCE            8
+SYM_IGNORE              TRUE
+SYMMETRY               FALSE
+GEN_SCFMAN              TRUE
+CC_REF_PROP_TE          TRUE
+MEM_TOTAL               8000
+$end
