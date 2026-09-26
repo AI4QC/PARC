@@ -1,0 +1,10 @@
+group,method,top1_accuracy_pct,data_status
+full data set (n = 1139 reactants),ANI-1ccx,46.97102721685689,real
+full data set (n = 1139 reactants),ODM2,57.94556628621598,real
+full data set (n = 1139 reactants),AIQM1,64.70588235294117,real
+full data set (n = 1139 reactants),GFN2-xTB,65.5838454784899,real
+test set (n = 308 reactants),GFN2-xTB,81.16883116883116,real
+test set (n = 308 reactants),AIQM1,82.14285714285714,real
+test set (n = 308 reactants),Uni-Mol2,85.06493506493507,real
+test set (n = 308 reactants),UMA pretrained,97.07792207792208,real
+test set (n = 308 reactants),UMA fine-tuned,98.37662337662336,real

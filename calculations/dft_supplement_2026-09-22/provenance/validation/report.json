@@ -1,0 +1,38 @@
+{
+  "unit_tests": {
+    "exit_code": 0
+  },
+  "input_verification": {
+    "exit_code": 0
+  },
+  "shell_syntax": {
+    "exit_code": 0
+  },
+  "pilot_submission_dry_run": {
+    "exit_code": 0
+  },
+  "all_submission_dry_run": {
+    "exit_code": 0
+  },
+  "python_syntax": {
+    "status": "passed"
+  },
+  "local_native_orca": {
+    "available": false,
+    "reason": "/usr/bin/orca is the desktop screen reader; native quantum-chemistry execution was not performed"
+  },
+  "scientific_calculations_launched": 0,
+  "relocation": {
+    "status": "passed",
+    "path_contains_spaces": true
+  },
+  "empty_collection": {
+    "pending_jobs": 17525,
+    "incomplete_reactions": 1192,
+    "invented_energies": 0
+  },
+  "source_preservation": {
+    "files_checked": 13,
+    "status": "passed"
+  }
+}

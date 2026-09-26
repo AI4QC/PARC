@@ -1,0 +1,19 @@
+# rRDB7 supplement: d2; neutral singlet; fixed geometry
+! UKS GUESSMIX wB97M-V def2-TZVPD def2/J RIJCOSX TightSCF DEFGRID3
+%pal nprocs 8 end
+%maxcore 3000
+%scf
+  MaxIter 500
+  Thresh 1e-12
+  TCut 1e-13
+  STABPerform true
+  STABRestartUHFifUnstable true
+end
+
+* xyz 0 1
+C -2.5303654158 -0.1539734537 -0.4331284072
+H -3.6145745326 -0.2430609808 -0.3824088103
+H -2.1639380061 -0.6733252705 -1.3172541441
+H -2.0880578531 -0.5966682530 0.4579852201
+H -2.2551107525 0.8980968581 -0.4906789985
+*

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 150" width="520" height="300" role="img">
+  <title>PARC stacked lockup</title>
+  <desc>The disc mark centred above the PARC wordmark, for title slides, posters and the repository README.</desc>
+  <defs><clipPath id="dv"><circle cx="48" cy="48" r="48"/></clipPath></defs>
+  <g transform="translate(94,4) scale(0.75)">
+    <circle cx="48" cy="48" r="48" fill="#1A1A1A"/>
+    <g clip-path="url(#dv)" fill="none" stroke-linecap="round">
+      <path d="M-10 84 C10 84 16 14 36 14 C58 14 84 62 106 62" stroke="#7C828A" stroke-width="4.6"/>
+      <path d="M-10 84 C20 84 26 40 50 40 C70 40 84 70 106 70" stroke="#7C828A" stroke-width="4.6"/>
+      <path d="M-10 84 C30 84 36 62 62 62 C80 62 88 76 106 76" stroke="#E2564B" stroke-width="9"/>
+      <circle cx="62" cy="62" r="7.5" fill="#E2564B" stroke="none"/>
+    </g>
+  </g>
+  <text x="130" y="112" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="32" font-weight="500" letter-spacing="1.6" fill="#1A1A1A">PARC</text>
+  <text x="130" y="132" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" fill="#6B7076">pathway ranking at coupled-cluster accuracy</text>
+</svg>

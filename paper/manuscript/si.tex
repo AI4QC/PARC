@@ -1,0 +1,425 @@
+% Supporting Information
+\documentclass[journal=jctcce,manuscript=suppinfo,layout=onecolumn]{achemso}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{url}
+\usepackage{placeins}
+
+\newcommand{\pending}[1]{\textcolor{blue}{[#1]}}
+% text that is inconsistent with another part of the paper; the bracketed note says with what
+\definecolor{inconsistent}{RGB}{214,0,140}
+\newcommand{\inconsistentword}[1]{\textcolor{inconsistent}{#1}}
+\newcommand{\inconsistentnote}[1]{\textcolor{inconsistent}{[\textit{#1}]}}
+\newcommand{\inconsistent}[2]{\textcolor{inconsistent}{#1}~\inconsistentnote{#2}}
+
+\author{Xinyi Wu}
+\affiliation[UW--Madison]{Department of Computer Sciences, University of Wisconsin--Madison, Madison, WI, USA}
+\author{Xiao Liu}
+\affiliation[UC Berkeley]{Kenneth S. Pitzer Center for Theoretical Chemistry, Department of Chemistry, University of California, Berkeley, Berkeley, CA, USA}
+\author{Lixue Cheng}
+\email{lixuecheng@ust.hk}
+\affiliation[HKUST Chemistry]{Department of Chemistry, Hong Kong University of Science and Technology, Kowloon, Hong Kong SAR, China}
+\alsoaffiliation[HKUST IAS]{IAS Center for AI for Scientific Discoveries, Hong Kong University of Science and Technology, Kowloon, Hong Kong SAR, China}
+\alsoaffiliation[HKUST CBE]{Department of Chemical and Biological Engineering, Hong Kong University of Science and Technology, Kowloon, Hong Kong SAR, China}
+\author{Zhilong Song}
+\email{zhilong@ust.hk}
+\affiliation[HKUST Chemistry]{Department of Chemistry, Hong Kong University of Science and Technology, Kowloon, Hong Kong SAR, China}
+\alsoaffiliation[HKUST IAS]{IAS Center for AI for Scientific Discoveries, Hong Kong University of Science and Technology, Kowloon, Hong Kong SAR, China}
+
+\title{Supporting Information for: Ranking competing reaction pathways at coupled-cluster accuracy with a fine-tuned universal interatomic potential}
+
+\begin{document}
+
+\tableofcontents
+\clearpage
+
+\section{The rRDB7 data set}
+
+RDB7 was built from the reaction data set of Grambow et al., in which reactions of GDB-7 molecules were found with the growing string method\cite{zimmerman2015gsm} and optimized at two DFT levels\cite{grambow2020data}. Spiekermann et al. added CCSD(T)-F12a/cc-pVDZ-F12 single-point energies on the $\omega$B97X-D3/def2-TZVP geometries of 11,926 reactions\cite{spiekermann2022rdb7}. The revisit by Liu et al. classified each of the 23,838 forward and backward barriers by orbital stability\cite{liu2025revisit}: 10,411 are easy, 9,755 intermediate and 3,672 difficult. For a subset of the difficult tier the revisit refined the references with unrestricted CCSD(T)-F12 and Yamaguchi spin projection\cite{yamaguchi1988}. The repository holds the current geometries of all 39,541 structures, 854 transition states of the difficult tier that were re-optimized at the unrestricted $\omega$B97X-D3/def2-TZVP level, and example inputs and outputs of the refined reference calculations for three systems.
+
+In the test set the forward barriers divide into 585 easy, 460 intermediate and 147 difficult, and the backward barriers into 440, 519 and 233. Of the test reactions, 89 have a re-optimized transition state, and all of these belong to the difficult tier. In 29.6\% of the reactions the product consists of two or three fragments. Table~\ref{tab:S1} compares rRDB7 with other reaction data sets.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Reaction data sets with transition-state information.} }
+\label{tab:S1}
+\small
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}}
+\toprule
+\textbf{Data set} & \textbf{Reactions} & \textbf{Level of the reference energies} & \textbf{Reliability labels} & \textbf{Several pathways per reactant} \\
+\midrule
+rRDB7 (this work, refs~\citenum{spiekermann2022rdb7,liu2025revisit}) & 11,926 & CCSD(T)-F12a/cc-pVDZ-F12, with refined values for part of the difficult tier & yes & yes, about ten on average \\
+RDB7 (ref.~\citenum{spiekermann2022rdb7}) & 11,926 & CCSD(T)-F12a/cc-pVDZ-F12 & no & yes, not used before \\
+Grambow et al. (ref.~\citenum{grambow2020data}) & 16,365 and 11,961 & B97-D3/def2-mSVP and $\omega$B97X-D3/def2-TZVP & no & yes \\
+Transition1x (ref.~\citenum{schreiner2022t1x}) & 10,073 & $\omega$B97x/6-31G(d) & no & in part \\
+RGD1 (ref.~\citenum{zhao2023rgd1}) & 176,992 & B3LYP-D3/TZVP & no & yes \\
+BH9 (ref.~\citenum{prasad2022bh9}) & 449 & DLPNO-CCSD(T)/CBS & no & no \\
+Barrier-height subsets of GMTKN55 (ref.~\citenum{goerigk2017gmtkn55}) & about 200 & W1-F12, W2-F12 and related & no & no \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+\FloatBarrier
+
+\section{Data split and reactant overlap}
+
+Reactions were assigned at random to the training (9,534), validation (1,190) and test (1,192) sets. Reactants were identified by their coupled-cluster total energy rounded to 0.001 kcal/mol, which gives 1,155 distinct reactants. For 99.5\% of the test reactions and 99.5\% of the validation reactions, at least one other pathway of the same reactant is in the training set. The test errors in the main text therefore refer to new pathways of reactants that the model has seen.
+
+A reactant-grouped partition of the same reactions was also prepared, in which reactions sharing a reactant geometry are kept together (9,567 training, 1,097 validation and 1,252 test reactions among the 11,916 complete ones). The model trained on the random split cannot be evaluated on the test part of that partition, because 1,001 of those 1,252 reactions (80\%) belong to its own training set. We therefore fine-tuned UMA-S-1p1 again on the grouped split, on 31,702 training structures, with the optimizer, learning rate, weight decay, batch size, number of epochs, loss and loss coefficient of UMA-FT. Element reference energies and the energy normalization constant were recomputed for the grouped training set by the same procedure as for UMA-FT (Section~\ref{sec:si-ft}).
+
+On the 1,252 test reactions, whose reactants do not occur in training, the forward barrier has an MAE of 0.93 kcal/mol (95\% confidence interval 0.87--0.99), an RMSE of 1.36 kcal/mol and a mean signed error of $-$0.40 kcal/mol ($-$0.47 to $-$0.33). The backward barrier has an MAE of 0.94 kcal/mol (0.88--0.99), an RMSE of 1.38 kcal/mol and a mean signed error of $-$0.35 kcal/mol ($-$0.43 to $-$0.28). The confidence intervals are percentile intervals from 10,000 bootstrap resamples of the test reactions. On the random split the forward barrier has an MAE of 0.84 kcal/mol, an RMSE of 1.23 kcal/mol and a mean signed error of $-$0.08 kcal/mol.
+% TODO (D1): five-fold reactant-grouped cross-validation (fold 1 of 5 done) and out-of-fold predictions for all 11,916 reactions.
+
+\section{Fine-tuning details}
+\label{sec:si-ft}
+
+% TODO (D5): full hyperparameters of the first fine-tuning run, the training curve, the selection metric, hardware and wall time.
+The configuration files of the final run are in \url{experiments/uma_unimol2_rawbarrier/configs/}. The loss is the per-atom MAE of the total energy with a coefficient of 20. Element reference energies are $-$16.618 eV for H, $-$1,034.246 eV for C, $-$1,487.782 eV for N and $-$2,044.783 eV for O. The energy normalization constant, \texttt{normalizer\_rmsd} in the configuration, is 98.87. Despite its name it is not the standard deviation of the residual energies: it was computed with the element references indexed by atomic number minus one, whereas the correctly indexed per-atom residual standard deviation of the training set is 0.198 eV. In a diagnostic run with the corrected value and the learning rate and loss coefficient unchanged, the barrier errors grew sharply within 500 steps. All runs reported here therefore use the constant from the original procedure: 98.87 for UMA-FT and 97.98 for the reactant-grouped retraining.
+
+\section{Error decomposition}
+
+The error of a forward barrier is the transition-state energy error minus the reactant energy error. Table~\ref{tab:S8} lists the MAEs of the three kinds of structures after a linear regression of the energy error on the numbers of C, H, N and O atoms. Without this step the pretrained model shows a mean offset of $-$264 kcal/mol, which reflects the difference between $\omega$B97M-V and coupled-cluster total energies and cancels in all energy differences. In the first fine-tuning run the mean transition-state error is $-$0.89 kcal/mol and the mean reactant error $-$0.05 kcal/mol, which gives the barrier bias of $-$0.84 kcal/mol. In UMA-FT the two means are +0.47 and +0.55 kcal/mol and cancel.
+
+\section{The \protect\inconsistentword{diagnostic} $\Delta$}
+\inconsistentnote{The main text calls $\Delta$ a flag for unreliable reference values rather than a diagnostic.}
+
+
+% TODO (D7, D8): distribution of Delta over all 11,916 reactions, backward-barrier results, comparison with FOD and UHF <S^2>, and the 50 reactions with the largest Delta.
+$\Delta$ is the forward barrier predicted by the pretrained model minus that predicted by UMA-FT, and it requires no reference value. Its mean over the test set is $-$0.43 kcal/mol on the easy tier, $+$1.46 kcal/mol on the intermediate tier and $+$3.85 kcal/mol on the difficult tier. Table~\ref{tab:S9} lists the area under the receiver operating characteristic curve for identifying difficult-tier barriers with $\Delta$ and with three quantities that require the coupled-cluster reference, and Figure~3c of the main text shows precision and recall as a function of the threshold on $\Delta$.
+
+The pretraining set was generated with unrestricted Kohn--Sham calculations and a broken-symmetry initial guess for singlets in which bonds are being broken, and with restricted calculations otherwise, with no stability analysis of the converged solution. It therefore contains both spin-polarized stable and spin-restricted unstable single-determinant solutions. $\Delta$ therefore responds both to the stability of the density-functional solution and to strong correlation in the sense used in electronic-structure theory. Restricted and unrestricted calculations on the same structures at the pretraining level of theory, together with a multireference diagnostic, would be needed to separate the two contributions.
+
+% TODO (D9, D10, D11, D13): zero-shot results on GMTKN55 and BH9, the transition-state optimization workflow and the reaction network, the geometry-sensitivity check, and the library of predicted barriers. Section removed until those results exist.
+
+\clearpage
+\section{Supplementary Figures}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/FigS1.pdf}
+  \caption{\textbf{Errors of fast methods by reliability tier.} Signed errors of AIQM1, ODM2, GFN2-xTB and ANI-1ccx for the forward barriers of rRDB7, separated into the easy, intermediate and difficult tiers. The tier MAEs in Table~\ref{tab:S5} include forward and backward barriers.}
+  \label{fig:S1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/FigS2.pdf}
+  \caption{\textbf{Dependence of the error on barrier height and molecular size.} Forward-barrier MAE of Uni-Mol2, pretrained UMA and UMA-FT in bins of the reference barrier and as a function of the number of heavy atoms.}
+  \label{fig:S2}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/FigS3.pdf}
+  \caption{\textbf{Reactant and transition-state energy errors.} Energy errors of reactants against those of transition states for pretrained UMA, the first fine-tuning run and UMA-FT, after removal of the composition-dependent offset.}
+  \label{fig:S3}
+\end{figure}
+
+\clearpage
+\section{Supplementary Tables}
+
+All errors are in kcal/mol.
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Forward-barrier errors on the 1,192 test reactions.} CI, 95\% bootstrap confidence interval of the MAE.}
+\label{tab:S2}
+\small
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrrrr}
+\toprule
+\textbf{Method} & \textbf{N} & \textbf{MAE} & \textbf{CI low} & \textbf{CI high} & \textbf{RMSE} & \textbf{Mean signed error} & \textbf{Median} & \textbf{95th percentile} & \textbf{\% < 1} & \textbf{\% < 2} \\
+\midrule
+UMA-FT & 1192 & 0.84 & 0.79 & 0.89 & 1.23 & -0.08 & 0.59 & 2.48 & 71.64 & 91.19 \\
+Pretrained UMA & 1192 & 1.90 & 1.80 & 2.00 & 2.60 & 0.75 & 1.39 & 5.58 & 38.51 & 66.44 \\
+First fine-tuning run & 1192 & 2.10 & 1.99 & 2.22 & 2.90 & -0.84 & 1.49 & 6.09 & 34.65 & 61.49 \\
+Uni-Mol2 & 1192 & 6.49 & 5.98 & 7.01 & 11.10 & -0.88 & 3.23 & 24.92 & 19.46 & 34.98 \\
+AIQM1 & 1192 & 8.63 & 8.25 & 8.99 & 10.93 & 2.55 & 7.30 & 21.32 & 7.05 & 14.35 \\
+GFN2-xTB & 1192 & 7.71 & 7.31 & 8.13 & 10.38 & 0.74 & 5.96 & 21.79 & 8.98 & 17.95 \\
+ODM2 & 1192 & 11.53 & 11.05 & 12.02 & 14.42 & 1.32 & 10.02 & 27.60 & 6.46 & 11.16 \\
+ANI-1ccx & 1192 & 13.76 & 13.14 & 14.38 & 17.53 & -1.95 & 11.42 & 34.32 & 5.12 & 9.98 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+}
+\end{table}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Backward-barrier errors on the 1,192 test reactions.} }
+\label{tab:S3}
+\small
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrrrr}
+\toprule
+\textbf{Method} & \textbf{N} & \textbf{MAE} & \textbf{CI low} & \textbf{CI high} & \textbf{RMSE} & \textbf{Mean signed error} & \textbf{Median} & \textbf{95th percentile} & \textbf{\% < 1} & \textbf{\% < 2} \\
+\midrule
+UMA-FT & 1192 & 0.88 & 0.83 & 0.94 & 1.28 & -0.11 & 0.64 & 2.56 & 69.63 & 91.02 \\
+Pretrained UMA & 1192 & 1.84 & 1.74 & 1.94 & 2.56 & 0.41 & 1.33 & 5.53 & 39.77 & 68.37 \\
+First fine-tuning run & 1192 & 2.07 & 1.96 & 2.19 & 2.88 & -0.47 & 1.48 & 6.14 & 35.40 & 60.49 \\
+AIQM1 & 1192 & 8.45 & 8.08 & 8.82 & 10.81 & 4.63 & 6.93 & 21.53 & 7.72 & 15.52 \\
+GFN2-xTB & 1192 & 10.21 & 9.72 & 10.70 & 13.50 & -4.99 & 7.77 & 27.60 & 5.37 & 12.42 \\
+ODM2 & 1192 & 10.80 & 10.33 & 11.29 & 13.63 & 5.39 & 9.16 & 27.31 & 7.13 & 12.58 \\
+ANI-1ccx & 1192 & 13.01 & 12.45 & 13.59 & 16.64 & -4.17 & 10.69 & 32.79 & 5.20 & 10.15 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+}
+\end{table}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Forward-barrier MAE in subsets of the test set.} By reliability tier:}
+\label{tab:S4}
+\small
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Tier} & \textbf{N} & \textbf{UMA-FT} & \textbf{Pretrained UMA} & \textbf{First fine-tuning run} & \textbf{Uni-Mol2} & \textbf{AIQM1} & \textbf{GFN2-xTB} & \textbf{ODM2} & \textbf{ANI-1ccx} \\
+\midrule
+easy & 585 & 0.76 & 1.22 & 1.89 & 5.32 & 7.27 & 7.48 & 10.28 & 12.29 \\
+intermediate & 460 & 0.80 & 2.01 & 2.27 & 7.11 & 8.79 & 7.68 & 12.08 & 14.23 \\
+difficult & 147 & 1.27 & 4.22 & 2.35 & 9.19 & 13.51 & 8.69 & 14.82 & 18.14 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+}
+
+\par\medskip\noindent Backward barriers by reliability tier:\par\smallskip
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Tier} & \textbf{N} & \textbf{UMA-FT} & \textbf{Pretrained UMA} & \textbf{First fine-tuning run} & \textbf{AIQM1} & \textbf{GFN2-xTB} & \textbf{ODM2} & \textbf{ANI-1ccx} \\
+\midrule
+easy & 440 & 0.82 & 1.36 & 2.00 & 7.00 & 9.95 & 10.81 & 11.35 \\
+intermediate & 519 & 0.83 & 1.72 & 2.08 & 8.44 & 10.56 & 10.09 & 12.76 \\
+difficult & 233 & 1.13 & 2.98 & 2.21 & 11.20 & 9.93 & 12.33 & 16.71 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+}
+
+\par\medskip\noindent By reference barrier height:\par\smallskip
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Barrier range} & \textbf{N} & \textbf{UMA-FT} & \textbf{Pretrained UMA} & \textbf{First fine-tuning run} & \textbf{Uni-Mol2} & \textbf{AIQM1} & \textbf{GFN2-xTB} & \textbf{ODM2} & \textbf{ANI-1ccx} \\
+\midrule
+(0, 40] & 16 & 1.13 & 3.17 & 2.02 & 18.81 & 9.85 & 12.95 & 8.88 & 10.35 \\
+(40, 60] & 143 & 0.76 & 2.04 & 2.14 & 6.11 & 7.38 & 9.58 & 11.05 & 11.45 \\
+(60, 80] & 358 & 0.71 & 1.63 & 1.70 & 5.03 & 7.32 & 6.86 & 10.29 & 10.40 \\
+(80, 100] & 418 & 0.76 & 1.78 & 1.95 & 5.03 & 9.11 & 7.67 & 12.09 & 15.40 \\
+(100, 120] & 190 & 1.17 & 2.22 & 2.81 & 8.18 & 10.55 & 7.59 & 12.71 & 17.32 \\
+(120, 200] & 66 & 1.19 & 2.49 & 3.01 & 15.99 & 9.40 & 7.61 & 13.14 & 17.16 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+}
+
+\par\medskip\noindent By number of heavy atoms:\par\smallskip
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Heavy atoms} & \textbf{N} & \textbf{UMA-FT} & \textbf{Pretrained UMA} & \textbf{First fine-tuning run} & \textbf{Uni-Mol2} & \textbf{AIQM1} & \textbf{GFN2-xTB} & \textbf{ODM2} & \textbf{ANI-1ccx} \\
+\midrule
+3 & 1 & 0.16 & 1.65 & 1.73 & 2.42 & 11.87 & 8.54 & 10.79 & 18.62 \\
+4 & 10 & 0.59 & 1.76 & 2.23 & 3.64 & 9.13 & 10.98 & 10.30 & 19.18 \\
+5 & 62 & 0.64 & 2.04 & 1.64 & 5.01 & 7.90 & 8.78 & 9.81 & 15.52 \\
+6 & 560 & 0.78 & 1.81 & 2.05 & 5.90 & 8.36 & 7.48 & 11.27 & 13.61 \\
+7 & 559 & 0.93 & 1.97 & 2.19 & 7.31 & 8.96 & 7.75 & 12.02 & 13.61 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+}
+
+\par\medskip\noindent By number of product fragments:\par\smallskip
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrrr}
+\toprule
+\textbf{Fragments} & \textbf{N} & \textbf{UMA-FT} & \textbf{Pretrained UMA} & \textbf{First fine-tuning run} & \textbf{Uni-Mol2} & \textbf{AIQM1} & \textbf{GFN2-xTB} & \textbf{ODM2} & \textbf{ANI-1ccx} \\
+\midrule
+1 & 845 & 0.83 & 1.91 & 2.08 & 6.35 & 8.53 & 7.23 & 11.62 & 12.25 \\
+2 & 325 & 0.85 & 1.88 & 2.14 & 6.89 & 8.66 & 8.85 & 11.43 & 16.48 \\
+3 & 22 & 0.95 & 1.67 & 2.05 & 5.86 & 11.92 & 9.08 & 9.96 & 31.53 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+}
+\end{table}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Fast methods on all 23,838 barriers of rRDB7.} MAE by reliability tier:}
+\label{tab:S5}
+\small
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Tier} & \textbf{N} & \textbf{AIQM1} & \textbf{ODM2} & \textbf{GFN2-xTB} & \textbf{ANI-1ccx} \\
+\midrule
+easy & 10411 & 7.22 & 10.21 & 8.27 & 11.73 \\
+intermediate & 9755 & 8.87 & 10.78 & 9.12 & 13.45 \\
+difficult & 3672 & 12.84 & 13.11 & 9.70 & 18.69 \\
+all & 23838 & 8.76 & 10.89 & 8.84 & 13.51 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+
+\par\medskip\noindent Percentage of barriers with an absolute error above 20 kcal/mol:\par\smallskip
+
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrr}
+\toprule
+\textbf{Tier} & \textbf{AIQM1} & \textbf{ODM2} & \textbf{GFN2-xTB} & \textbf{ANI-1ccx} \\
+\midrule
+easy & 2.8 & 10.0 & 8.2 & 18.4 \\
+intermediate & 7.1 & 12.8 & 9.1 & 22.7 \\
+difficult & 20.2 & 23.3 & 10.2 & 42.3 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Pathway selectivity of fast methods on the full data set.} Pairwise ranking accuracy (\%) in bins of the reference difference $\Delta\Delta E^{\ddagger}$:}
+\label{tab:S6}
+\small
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrr}
+\toprule
+\textbf{$\Delta\Delta E^{\ddagger}$ range} & \textbf{Pairs} & \textbf{AIQM1} & \textbf{ODM2} & \textbf{GFN2-xTB} & \textbf{ANI-1ccx} \\
+\midrule
+(0, 1] & 2379 & 51.1 & 51.4 & 53.8 & 51.7 \\
+(1, 2] & 2069 & 54.3 & 53.7 & 56.3 & 52.1 \\
+(2, 5] & 6203 & 61.6 & 60.6 & 62.3 & 58.1 \\
+(5, 10] & 9791 & 72.4 & 68.5 & 74.1 & 63.9 \\
+(10, 20] & 16858 & 84.9 & 81.8 & 86.9 & 71.9 \\
+(20, 500] & 35212 & 97.5 & 96.6 & 97.3 & 89.3 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrr}
+\toprule
+ & \textbf{Reactants} & \textbf{AIQM1} & \textbf{ODM2} & \textbf{GFN2-xTB} & \textbf{ANI-1ccx} \\
+\midrule
+Top-1 accuracy (\%) & 1139 & 64.7 & 57.9 & 65.6 & 47.0 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Pathway selectivity on the test set.} Pairwise ranking accuracy (\%):}
+\label{tab:S7}
+\small
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{$\Delta\Delta E^{\ddagger}$ range} & \textbf{Pairs} & \textbf{UMA-FT} & \textbf{Pretrained UMA} & \textbf{Uni-Mol2} & \textbf{AIQM1} & \textbf{GFN2-xTB} \\
+\midrule
+(0, 2] & 40 & 67.5 & 67.5 & 62.5 & 50.0 & 62.5 \\
+(2, 5] & 64 & 96.9 & 93.8 & 65.6 & 62.5 & 59.4 \\
+(5, 10] & 101 & 100.0 & 98.0 & 75.2 & 71.3 & 74.3 \\
+(10, 500] & 504 & 100.0 & 100.0 & 93.5 & 94.0 & 91.7 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrr}
+\toprule
+ & \textbf{Reactants} & \textbf{UMA-FT} & \textbf{Pretrained UMA} & \textbf{Uni-Mol2} & \textbf{AIQM1} & \textbf{GFN2-xTB} \\
+\midrule
+Top-1 accuracy (\%) & 308 & 98.4 & 97.1 & 85.1 & 82.1 & 81.2 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+}
+
+\par\medskip\noindent The reactant groups of the test set contain two to four pathways, so these top-1 accuracies are not comparable with those of Table~\ref{tab:S6}.\par\smallskip
+\end{table}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Decomposition of the energy errors.} MAE and standard deviation (s.d.) of the energy errors of reactants (R), transition states (TS) and products (P) after removal of the composition-dependent offset, and Pearson correlation r between the errors.}
+\label{tab:S8}
+\small
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Model} & \textbf{MAE R} & \textbf{MAE TS} & \textbf{MAE P} & \textbf{s.d. R} & \textbf{s.d. TS} & \textbf{r(R,TS)} & \textbf{r(P,TS)} & \textbf{Reaction-energy MAE} \\
+\midrule
+UMA-FT & 0.21 & 0.85 & 0.41 & 0.27 & 1.22 & 0.12 & 0.14 & 0.43 \\
+Pretrained UMA & 0.96 & 1.97 & 1.35 & 1.21 & 2.53 & 0.31 & 0.39 & 1.39 \\
+First fine-tuning run & 0.42 & 2.00 & 0.94 & 0.57 & 2.76 & 0.08 & 0.21 & 1.04 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+}
+\end{table}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Identification of difficult-tier barriers.} Area under the receiver operating characteristic curve.}
+\label{tab:S9}
+\small
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lr}
+\toprule
+\textbf{Score} & \textbf{AUC} \\
+\midrule
+$\Delta$ (signed), no reference needed & 0.861 \\
+Absolute value of $\Delta$, no reference needed & 0.794 \\
+Absolute error of pretrained UMA & 0.835 \\
+Absolute error of UMA-FT & 0.645 \\
+Absolute error of AIQM1 & 0.704 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Rate error factors exp(MAE/RT).} }
+\label{tab:S10}
+\small
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrr}
+\toprule
+\textbf{T (K)} & \textbf{UMA-FT} & \textbf{Pretrained UMA} & \textbf{Uni-Mol2} \\
+\midrule
+298 & 4.1 & 24.6 & 57280.5 \\
+500 & 2.3 & 6.7 & 687.4 \\
+1000 & 1.5 & 2.6 & 26.2 \\
+1500 & 1.3 & 1.9 & 8.8 \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+\end{table}
+\FloatBarrier
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Wall times of CCSD(T)-F12/cc-pVDZ-F12 single points on ten cores.} }
+\label{tab:S11}
+\small
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{System} & \textbf{Atoms} & \textbf{Basis functions} & \textbf{RHF reference, reactant} & \textbf{RHF reference, TS} & \textbf{UHF reference, singlet TS} & \textbf{UHF reference, triplet TS} \\
+\midrule
+rxn000022 & 9 & 243 & 8.1 min & 9.1 min & 31.5 min & 30.7 min \\
+rxn000242 & 10 & 252 & 8.0 min & 8.6 min & 38.4 min & 34.2 min \\
+ts010399 & 19 & 360 & 50.1 min & 61.4 min & 200.4 min & 184.8 min \\
+\bottomrule
+\end{tabular}\end{adjustbox}
+}
+\end{table}
+\FloatBarrier
+
+\FloatBarrier
+\bibliography{refs}
+
+\end{document}

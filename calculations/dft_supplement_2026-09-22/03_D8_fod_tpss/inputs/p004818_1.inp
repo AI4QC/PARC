@@ -1,0 +1,14 @@
+# rRDB7 supplement: fod; neutral singlet; fixed geometry
+! FOD TPSS def2-TZVP def2/J RI TightSCF DEFGRID3
+%pal nprocs 8 end
+%maxcore 3000
+%scf
+  MaxIter 500
+  SmearTemp 5000
+end
+
+* xyz 0 1
+C -0.0960923109 1.9896863867 -1.0021041395
+N -0.9964106160 2.2787383931 -1.6454000342
+H 0.7447802469 1.7194250102 -0.4011069063
+*

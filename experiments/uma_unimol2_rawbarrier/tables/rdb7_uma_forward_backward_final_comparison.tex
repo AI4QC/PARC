@@ -1,0 +1,62 @@
+\begin{table*}[t]
+\centering
+\caption{Forward and backward reaction barrier prediction performance on the
+RDB7 test set. All methods are evaluated on the same 1,192 reactions.
+MAE, RMSE, and bias are reported in kcal/mol.}
+\label{tab:rdb7_uma_forward_backward}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccccccc}
+\toprule
+& & \multicolumn{4}{c}{Forward Barrier}
+& \multicolumn{4}{c}{Backward Barrier} \\
+\cmidrule(lr){3-6}
+\cmidrule(lr){7-10}
+Method
+& $N$
+& MAE $\downarrow$
+& RMSE $\downarrow$
+& $R^2$ $\uparrow$
+& Bias
+& MAE $\downarrow$
+& RMSE $\downarrow$
+& $R^2$ $\uparrow$
+& Bias \\
+\midrule
+
+UMA-S-1p1 pretrained
+& 1192
+& 1.8966
+& 2.6004
+& 0.9864
+& +0.7459
+& 1.8360
+& 2.5585
+& 0.9916
+& +0.4118 \\
+
+Previous UMA fine-tune
+& 1192
+& 2.0952
+& 2.8984
+& 0.9831
+& -0.8402
+& 2.0744
+& 2.8819
+& 0.9894
+& -0.4746 \\
+
+\textbf{Reaction-aware UMA final}
+& \textbf{1192}
+& \textbf{0.8396}
+& \textbf{1.2260}
+& \textbf{0.9970}
+& \textbf{-0.0844}
+& \textbf{0.8845}
+& \textbf{1.2803}
+& \textbf{0.9979}
+& \textbf{-0.1111} \\
+
+\bottomrule
+\end{tabular}
+\end{table*}

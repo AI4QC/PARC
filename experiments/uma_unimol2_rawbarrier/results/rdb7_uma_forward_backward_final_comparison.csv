@@ -1,0 +1,4 @@
+method,test_n,forward_mae,forward_rmse,forward_r2,forward_bias,backward_mae,backward_rmse,backward_r2,backward_bias
+UMA-S-1p1 pretrained,1192,1.896587,2.600404,0.986384,0.745906,1.836039,2.558519,0.991627,0.411791
+Previous UMA fine-tune,1192,2.095153,2.898420,0.983084,-0.840171,2.074427,2.881912,0.989377,-0.474647
+Reaction-aware UMA final,1192,0.839568,1.225981,0.996973,-0.084371,0.884493,1.280262,0.997903,-0.111086

@@ -1,0 +1,5 @@
+method,target,test_n,mae_kcal_mol,rmse_kcal_mol,r2,bias_kcal_mol
+UMA-S-1p1 pretrained,E_TS-E_R,1192,1.896587,2.600404,0.986384,0.745906
+Previous UMA fine-tune,E_TS-E_R,1192,2.095153,2.898420,0.983084,-0.840171
+Reaction-aware UMA final,E_TS-E_R,1192,0.839568,1.225981,0.996973,-0.084371
+Uni-Mol2 raw-barrier,E_TS-E_R,1192,6.491100,11.096820,0.752050,-0.875989

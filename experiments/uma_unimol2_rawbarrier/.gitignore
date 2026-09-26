@@ -1,0 +1,8 @@
+*.pt
+*.pth
+*.ckpt
+*.tar
+*.tar.gz
+*.lmdb
+.DS_Store
+__pycache__/

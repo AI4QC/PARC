@@ -1,0 +1,18 @@
+# rRDB7 supplement: rks; neutral singlet; fixed geometry
+! RKS wB97M-V def2-TZVPD def2/J RIJCOSX TightSCF DEFGRID3
+%pal nprocs 8 end
+%maxcore 3000
+%scf
+  MaxIter 500
+  Thresh 1e-12
+  TCut 1e-13
+  STABPerform true
+  STABRestartUHFifUnstable false
+end
+
+* xyz 0 1
+O -1.2834271708 -1.6988417340 1.4677418411
+C -1.8189865385 -1.2590662818 0.4931971413
+H -1.7959700412 -1.7898916070 -0.4779480947
+H -2.3670285496 -0.2973922973 0.5093185123
+*

@@ -205,3 +205,36 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+__MACOSX/
+
+# Quantum-chemistry scratch / restart files.
+# These are regenerable from the .inp + .out pairs and are large: the 18 .gbw
+# and 18 .densities files already committed under UCCSDpT_F12_demo/ account
+# for 75 MB of the folder's 78 MB. Adding them here stops new ones from being
+# committed; the ones already tracked stay tracked until they are removed
+# explicitly.
+*.gbw
+*.densities
+*.densitiesinfo
+*.tmp
+*.cpcm
+*.bibtex
+*.hostnames
+*.engrad
+*.opt
+*.interp
+*.trj
+*.nbo
+*.qcin.*
+qchem*.0
+scratch/
+
+# Regenerable archive of calculations/dft_supplement_2026-09-22/
+DFT_supplement_2026-09-22.tar.gz
+DFT_supplement_2026-09-22.tar.gz.sha256

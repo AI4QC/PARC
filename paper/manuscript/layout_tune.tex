@@ -1,0 +1,48 @@
+% ======================================================================
+% layout_tune.tex -- tune the sn-jnl text block + vertical density so the
+% per-page content distribution reproduces the original revtex version.
+% Reference revtex metrics: textwidth 468pt (164.5mm), textheight 665.5pt
+% (234mm), baselineskip 21pt, font 12pt  ==>  ~70 chars/line, 31.7 lines/pg.
+% sn-jnl uses a smaller body font, so width is scaled down to keep ~70
+% chars/line, and \linespread loosens the leading to ~21pt to match lines/pg.
+% ======================================================================
+
+% --- horizontal: width scaled for sn-jnl's font; centred; no binding shift
+\geometry{textwidth=137mm, textheight=234mm, top=26mm,
+          hmarginratio=1:1, bindingoffset=0pt,
+          marginparwidth=0pt, marginparsep=0pt}
+
+% --- vertical leading (the main lever for lines-per-page); tuned empirically
+% to ~21pt baselineskip, matching the revtex reference.
+\linespread{1.74}
+
+% --- float / caption spacing; tight fig-to-caption gap (abovecaptionskip).
+% Negative pulls the caption up to absorb trailing whitespace in the figures.
+\setlength{\abovecaptionskip}{-4pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\textfloatsep}{12pt}
+\setlength{\floatsep}{10pt}
+\setlength{\intextsep}{10pt}
+
+% --- tighten the reference list: sn-nature sets \bibsep=1em (a blank line
+% between entries); reduce it so references sit close together.
+\AtBeginDocument{\setlength{\bibsep}{1pt plus 0.3pt}}
+
+% The loose body \linespread above would otherwise bleed into captions and
+% stretch them. Reset captions to single spacing in a clean, sn-style caption
+% (small font, bold run-in label, left-justified) -- NOT the squished 0.9.
+\makeatletter
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \begingroup
+    \small \linespread{1.0}\selectfont
+    \leftskip\z@ \rightskip\z@ \parfillskip\z@ plus 1fil\relax
+    \sbox\@tempboxa{\textbf{#1}\quad #2}%
+    \ifdim \wd\@tempboxa >\hsize
+      \textbf{#1}\quad #2\par
+    \else
+      \hb@xt@\hsize{\textbf{#1}\quad #2\hfil}%
+    \fi
+  \endgroup
+  \vskip\belowcaptionskip}
+\makeatother

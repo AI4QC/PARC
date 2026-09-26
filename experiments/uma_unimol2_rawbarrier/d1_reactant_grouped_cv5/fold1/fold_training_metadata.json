@@ -1,0 +1,30 @@
+{
+  "fold": 1,
+  "manifest": "/root/projects/rdb7_uma_cv5_fold1/fold1_manifest.csv",
+  "dataset": "/root/projects/rdb7_uma_cv5_fold1/dataset",
+  "element_refs": {
+    "H": -16.618595183603475,
+    "C": -1034.245559249343,
+    "N": -1487.7892729454575,
+    "O": -2044.778435225406
+  },
+  "historical_scaling": {
+    "mean_not_used": -416.99200517162325,
+    "rmsd_used": 98.9766698772955,
+    "indexing": "elem_refs[Z-1]"
+  },
+  "correct_reference_diagnostic": {
+    "mean": 0.024400748482674133,
+    "std": 0.19722230347881395,
+    "indexing": "elem_refs[Z]"
+  },
+  "training": {
+    "epochs": 10,
+    "batch_size": 16,
+    "lr": "1e-4",
+    "weight_decay": "1e-3",
+    "max_neighbors": 300,
+    "seed": 0,
+    "checkpoint_retention": 2
+  }
+}

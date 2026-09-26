@@ -1,0 +1,17 @@
+# rRDB7 supplement: uhf; neutral singlet; fixed geometry
+! UHF GUESSMIX def2-TZVP NORI TightSCF
+%pal nprocs 8 end
+%maxcore 3000
+%scf
+  MaxIter 500
+  STABPerform true
+  STABRestartUHFifUnstable true
+end
+
+* xyz 0 1
+C -2.0109096523 0.8701546714 1.1109971472
+C -1.6488356195 -0.3554365577 1.3876536151
+O -1.3280494059 -1.4386277553 1.6294764544
+H -1.6793482710 1.3199119657 0.1883769853
+H -2.6325412113 1.4108927458 1.8071406080
+*

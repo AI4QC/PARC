@@ -1,0 +1,46 @@
+\begin{table}[t]
+\centering
+\caption{Performance on the RDB7 forward reaction barrier prediction task.
+All methods are evaluated on the same 1,192 test reactions using the raw
+forward barrier target, $E_{\mathrm{TS}}-E_{\mathrm{R}}$.
+MAE, RMSE, and bias are reported in kcal/mol.}
+\label{tab:rdb7_forward_barrier}
+\begin{tabular}{lccccc}
+\toprule
+Method
+& $N$
+& MAE $\downarrow$
+& RMSE $\downarrow$
+& $R^2$ $\uparrow$
+& Bias \\
+\midrule
+UMA-S-1p1 pretrained
+& 1192
+& 1.8966
+& 2.6004
+& 0.9864
+& +0.7459 \\
+
+Previous UMA fine-tune
+& 1192
+& 2.0952
+& 2.8984
+& 0.9831
+& -0.8402 \\
+
+\textbf{Reaction-aware UMA final}
+& \textbf{1192}
+& \textbf{0.8396}
+& \textbf{1.2260}
+& \textbf{0.9970}
+& \textbf{-0.0844} \\
+
+Uni-Mol2 raw-barrier
+& 1192
+& 6.4911
+& 11.0968
+& 0.7521
+& -0.8760 \\
+\bottomrule
+\end{tabular}
+\end{table}

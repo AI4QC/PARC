@@ -1,0 +1,15 @@
+{
+  "structure_records": 3945,
+  "unique_structures": 3475,
+  "test_reactions": 1192,
+  "batch_counts": {
+    "d2": 3475,
+    "uhf": 3475,
+    "fod": 3475,
+    "force": 150,
+    "rks": 3475,
+    "xtb": 3475
+  },
+  "verified_files": 17675,
+  "environment_checked": false
+}
