@@ -1,0 +1,7 @@
+direction,tier,N,unstable,percent
+forward,easy,578,6,1.0380622837370241
+forward,intermediate,449,21,4.67706013363029
+forward,difficult,144,137,95.13888888888889
+backward,easy,437,5,1.1441647597254005
+backward,intermediate,506,25,4.940711462450593
+backward,difficult,228,163,71.49122807017544

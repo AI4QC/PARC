@@ -1,0 +1,1205 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        6
+      ]
+    ],
+    "date-time": "2026-10-06T21:52:27Z",
+    "timestamp": 1791323547071,
+    "version": "4.3.1"
+  },
+  "reference-count": 88,
+  "publisher": "Royal Society of Chemistry (RSC)",
+  "issue": "43",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2020,
+            10,
+            6
+          ]
+        ],
+        "date-time": "2020-10-06T00:00:00Z",
+        "timestamp": 1601942400000
+      },
+      "content-version": "vor",
+      "delay-in-days": 279,
+      "URL": "http://creativecommons.org/licenses/by/3.0/"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100000923",
+      "name": "Australian Research Council",
+      "doi-asserted-by": "crossref",
+      "award": [
+        "DP160104322"
+      ],
+      "award-info": [
+        {
+          "award-number": [
+            "DP160104322"
+          ]
+        }
+      ],
+      "id": [
+        {
+          "id": "10.13039/501100000923",
+          "id-type": "DOI",
+          "asserted-by": "crossref"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [
+      "rsc.org"
+    ],
+    "crossmark-restriction": true
+  },
+  "short-container-title": [
+    "Chem. Sci."
+  ],
+  "abstract": "<p>\n                    Cycloadditions of deuterium-labeled 1,3-butadiene with monosubstituted alkenic dienophiles challenge the widespread assumption of\n                    <italic>endo</italic>\n                    -selectivity in prototypical Diels\u2013Alder reactions.\n                  </p>",
+  "DOI": "10.1039/d0sc04553e",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2020,
+        10,
+        7
+      ]
+    ],
+    "date-time": "2020-10-07T08:09:34Z",
+    "timestamp": 1602058174000
+  },
+  "page": "11915-11926",
+  "update-policy": "https://doi.org/10.1039/rsc_crossmark_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 43,
+  "title": [
+    "The simplest Diels\u2013Alder reactions are not\n                    <i>endo</i>\n                    -selective"
+  ],
+  "prefix": "10.1039",
+  "volume": "11",
+  "author": [
+    {
+      "given": "William J.",
+      "family": "Lording",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Research School of Chemistry"
+        },
+        {
+          "name": "Australian National University"
+        },
+        {
+          "name": "Canberra"
+        },
+        {
+          "name": "Australia"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Thomas",
+      "family": "Fallon",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Research School of Chemistry"
+        },
+        {
+          "name": "Australian National University"
+        },
+        {
+          "name": "Canberra"
+        },
+        {
+          "name": "Australia"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0001-5098-0703",
+      "authenticated-orcid": false,
+      "given": "Michael S.",
+      "family": "Sherburn",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Research School of Chemistry"
+        },
+        {
+          "name": "Australian National University"
+        },
+        {
+          "name": "Canberra"
+        },
+        {
+          "name": "Australia"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Michael N.",
+      "family": "Paddon-Row",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "School of Chemistry"
+        },
+        {
+          "name": "University of New South Wales"
+        },
+        {
+          "name": "Australia"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "292",
+  "published-online": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "D0SC04553E-(cit1)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "98",
+      "DOI": "10.1002/jlac.19284600106",
+      "volume": "460",
+      "author": "Diels",
+      "year": "1928",
+      "journal-title": "Justus Liebigs Ann. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit3)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "779",
+      "DOI": "10.1002/anie.198007791",
+      "volume": "19",
+      "author": "Sauer",
+      "year": "1980",
+      "journal-title": "Angew. Chem., Int. Ed."
+    },
+    {
+      "key": "D0SC04553E-(cit4)/*[position()=1]",
+      "volume-title": "The Diels\u2013Alder Reaction: Selected Practical Methods",
+      "author": "Fringuelli",
+      "year": "2002",
+      "unstructured": "F. Fringuelli   and  A.Taticchi ,  The Diels\u2013Alder Reaction: Selected Practical Methods ,  John Wiley & Sons ,  Chichester ,  2002"
+    },
+    {
+      "key": "D0SC04553E-(cit5a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "781",
+      "DOI": "10.1002/anie.196907811",
+      "volume": "8",
+      "author": "Woodward",
+      "year": "1969",
+      "journal-title": "Angew. Chem., Int. Ed."
+    },
+    {
+      "key": "D0SC04553E-(cit5b)/*[position()=1]",
+      "volume-title": "The Conservation of Orbital Symmetry",
+      "author": "Woodward",
+      "year": "1970",
+      "unstructured": "R. B. Woodward   and  R.Hoffmann ,  The Conservation of Orbital Symmetry ,  Verlag Chemie ,  Weinheim ,  1970"
+    },
+    {
+      "key": "D0SC04553E-(cit6a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "57",
+      "DOI": "10.1021/ar50038a003",
+      "volume": "4",
+      "author": "Fukui",
+      "year": "1971",
+      "journal-title": "Acc. Chem. Res."
+    },
+    {
+      "key": "D0SC04553E-(cit6b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "747",
+      "DOI": "10.1126/science.218.4574.747",
+      "volume": "218",
+      "author": "Fukui",
+      "year": "1982",
+      "journal-title": "Science"
+    },
+    {
+      "key": "D0SC04553E-(cit7a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1650",
+      "DOI": "10.1002/1521-3773(20020517)41:10<1650::AID-ANIE1650>3.0.CO;2-B",
+      "volume": "41",
+      "author": "Corey",
+      "year": "2002",
+      "journal-title": "Angew. Chem., Int. Ed."
+    },
+    {
+      "key": "D0SC04553E-(cit7b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1668",
+      "DOI": "10.1002/1521-3773(20020517)41:10<1668::AID-ANIE1668>3.0.CO;2-Z",
+      "volume": "41",
+      "author": "Nicolaou",
+      "year": "2002",
+      "journal-title": "Angew. Chem., Int. Ed."
+    },
+    {
+      "key": "D0SC04553E-(cit7c)/*[position()=1]",
+      "volume-title": "Cycloaddition Reactions in Organic Synthesis",
+      "author": "Jorgensen",
+      "year": "2002",
+      "unstructured": "K. A. Jorgensen  , in  Cycloaddition Reactions in Organic Synthesis , ed.  S. Kobayashi  and  K. A. Jorgensen ,  Wiley VCH ,  Weinheim ,  2002 ,  pp. 151\u2013183"
+    },
+    {
+      "key": "D0SC04553E-(cit8a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1",
+      "DOI": "10.1002/jlac.19345140102",
+      "volume": "514",
+      "author": "Alder",
+      "year": "1934",
+      "journal-title": "Justus Liebigs Ann. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit8b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "510",
+      "DOI": "10.1002/ange.19370502804",
+      "volume": "50",
+      "author": "Alder",
+      "year": "1937",
+      "journal-title": "Angew. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit9)/*[position()=1]",
+      "volume-title": "Frontier Orbital and Organic Chemical Reactions",
+      "author": "Fleming",
+      "year": "1976",
+      "unstructured": "I. Fleming  ,  Frontier Orbital and Organic Chemical Reactions ,  Wiley ,  London ,  1976"
+    },
+    {
+      "key": "D0SC04553E-(cit10)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "4388",
+      "DOI": "10.1021/ja00947a033",
+      "volume": "87",
+      "author": "Woodward",
+      "year": "1965",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit11a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "553",
+      "DOI": "10.1021/ja01005a002",
+      "volume": "90",
+      "author": "Salem",
+      "year": "1968",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit11b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "2621",
+      "DOI": "10.1016/S0040-4039(01)98296-6",
+      "author": "Houk",
+      "year": "1970",
+      "journal-title": "Tetrahedron Lett."
+    },
+    {
+      "key": "D0SC04553E-(cit12a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1130",
+      "DOI": "10.1021/ja016622h",
+      "volume": "124",
+      "author": "Caramella",
+      "year": "2002",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit12b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "8785",
+      "DOI": "10.1016/S0040-4039(02)02014-2",
+      "volume": "43",
+      "author": "Quadrelli",
+      "year": "2002",
+      "journal-title": "Tetrahedron Lett."
+    },
+    {
+      "key": "D0SC04553E-(cit13a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "658",
+      "DOI": "10.1021/ar0000152",
+      "volume": "33",
+      "author": "Garcia",
+      "year": "2000",
+      "journal-title": "Acc. Chem. Res."
+    },
+    {
+      "key": "D0SC04553E-(cit13b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "344",
+      "DOI": "10.1002/jcc.20532",
+      "volume": "28",
+      "author": "Wannere",
+      "year": "2007",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit14)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "297",
+      "DOI": "10.1021/ja00861a033",
+      "volume": "84",
+      "author": "Berson",
+      "year": "1962",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit15)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "645",
+      "DOI": "10.1021/ja01232a042",
+      "volume": "66",
+      "author": "Woodward",
+      "year": "1944",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit16a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "828",
+      "DOI": "10.1039/jr9350000828",
+      "author": "Wassermann",
+      "year": "1935",
+      "journal-title": "J. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit16b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1511",
+      "DOI": "10.1039/jr9350001511",
+      "author": "Wassermann",
+      "year": "1935",
+      "journal-title": "J. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit16c)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "432",
+      "DOI": "10.1039/jr9360000432",
+      "author": "Wassermann",
+      "year": "1936",
+      "journal-title": "J. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit16d)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "385",
+      "DOI": "10.1039/a707086a",
+      "author": "Suarez",
+      "year": "1998",
+      "journal-title": "Chem. Commun."
+    },
+    {
+      "key": "D0SC04553E-(cit17a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "3940",
+      "DOI": "10.1021/acs.joc.8b03090",
+      "volume": "84",
+      "author": "Wang",
+      "year": "2019",
+      "journal-title": "J. Org. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit17b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "35147",
+      "DOI": "10.1038/srep35147",
+      "volume": "6",
+      "author": "Ho",
+      "year": "2016",
+      "journal-title": "Sci. Rep."
+    },
+    {
+      "key": "D0SC04553E-(cit17c)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1877",
+      "DOI": "10.1021/jacs.5b09689",
+      "volume": "138",
+      "author": "Liu",
+      "year": "2016",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit17d)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "10078",
+      "DOI": "10.1021/ja073528d",
+      "volume": "129",
+      "author": "Min",
+      "year": "2007",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit17e)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "2795",
+      "DOI": "10.1021/ol0609208",
+      "volume": "8",
+      "author": "Qi",
+      "year": "2006",
+      "journal-title": "Org. Lett."
+    },
+    {
+      "key": "D0SC04553E-(cit17f)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1927",
+      "DOI": "10.1021/ol0060026",
+      "volume": "2",
+      "author": "Ge",
+      "year": "2000",
+      "journal-title": "Org. Lett."
+    },
+    {
+      "key": "D0SC04553E-(cit17g)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "853",
+      "DOI": "10.1002/anie.199408531",
+      "volume": "33",
+      "author": "Yoon",
+      "year": "1994",
+      "journal-title": "Angew. Chem., Int. Ed. Engl."
+    },
+    {
+      "key": "D0SC04553E-(cit17h)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "3380",
+      "DOI": "10.1021/jo00038a028",
+      "volume": "57",
+      "author": "Roush",
+      "year": "1992",
+      "journal-title": "J. Org. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit17i)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "7305",
+      "DOI": "10.1016/S0040-4039(00)70683-6",
+      "volume": "30",
+      "author": "Roush",
+      "year": "1989",
+      "journal-title": "Tetrahedron Lett."
+    },
+    {
+      "key": "D0SC04553E-(cit18)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "4863",
+      "DOI": "10.1016/S0040-4039(00)97753-0",
+      "volume": "31",
+      "author": "Fotiadu",
+      "year": "1990",
+      "journal-title": "Tetrahedron Lett."
+    },
+    {
+      "key": "D0SC04553E-(cit19)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "6548",
+      "DOI": "10.1021/ja00725a028",
+      "volume": "92",
+      "author": "Furukawa",
+      "year": "1970",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit20)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "10839",
+      "DOI": "10.1016/S0040-4020(01)85696-9",
+      "volume": "50",
+      "author": "Takeda",
+      "year": "1994",
+      "journal-title": "Tetrahedron"
+    },
+    {
+      "key": "D0SC04553E-(cit21)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1947",
+      "DOI": "10.1021/ja8079548",
+      "volume": "131",
+      "author": "Lam",
+      "year": "2009",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit22a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "12115",
+      "DOI": "10.1021/ja00105a087",
+      "volume": "116",
+      "author": "Maruoka",
+      "year": "1994",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit22b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "8638",
+      "DOI": "10.1002/anie.201102013",
+      "volume": "50",
+      "author": "Jia",
+      "year": "2011",
+      "journal-title": "Angew. Chem., Int. Ed."
+    },
+    {
+      "key": "D0SC04553E-(cit22c)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "4432",
+      "DOI": "10.1021/acs.orglett.5b02066",
+      "volume": "17",
+      "author": "Zhou",
+      "year": "2015",
+      "journal-title": "Org. Lett."
+    },
+    {
+      "key": "D0SC04553E-(cit22d)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1390",
+      "DOI": "10.1039/C7QO00154A",
+      "volume": "4",
+      "author": "Yepes",
+      "year": "2017",
+      "journal-title": "Org. Chem. Front."
+    },
+    {
+      "key": "D0SC04553E-(cit22e)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "10869",
+      "DOI": "10.1021/acssuschemeng.8b02099",
+      "volume": "6",
+      "author": "Bakos",
+      "year": "2018",
+      "journal-title": "ACS Sustainable Chem. Eng."
+    },
+    {
+      "key": "D0SC04553E-(cit23a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "5909",
+      "DOI": "10.1021/ja00853a043",
+      "volume": "97",
+      "author": "Stephenson",
+      "year": "1975",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit23b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "7646",
+      "DOI": "10.1021/ja00096a023",
+      "volume": "116",
+      "author": "Kl\u00e4rner",
+      "year": "1994",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit24)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "4170",
+      "DOI": "10.1021/jo00142a035",
+      "volume": "47",
+      "author": "Stephenson",
+      "year": "1982",
+      "journal-title": "J. Org. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit25)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "5264",
+      "DOI": "10.1021/jo00283a018",
+      "volume": "54",
+      "author": "Baldwin",
+      "year": "1989",
+      "journal-title": "J. Org. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit26a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "5375",
+      "DOI": "10.1021/ja00124a027",
+      "volume": "117",
+      "author": "Apeloig",
+      "year": "1995",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit26b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "6178",
+      "DOI": "10.1021/jo0158478",
+      "volume": "66",
+      "author": "Arrieta",
+      "year": "2001",
+      "journal-title": "J. Org. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit27a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "10070",
+      "DOI": "10.1002/anie.201701486",
+      "volume": "56",
+      "author": "Bickelhaupt",
+      "year": "2017",
+      "journal-title": "Angew. Chem., Int. Ed."
+    },
+    {
+      "key": "D0SC04553E-(cit27b)/*[position()=1]",
+      "first-page": "324",
+      "volume": "5",
+      "author": "Wolters",
+      "year": "2015",
+      "journal-title": "Wiley Interdiscip. Rev.: Comput. Mol. Sci."
+    },
+    {
+      "key": "D0SC04553E-(cit27c)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "10646",
+      "DOI": "10.1021/ja0734086",
+      "volume": "129",
+      "author": "Ess",
+      "year": "2007",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit28a)/*[position()=1]",
+      "first-page": "43",
+      "volume": "2",
+      "author": "von Hopffgarten",
+      "year": "2012",
+      "journal-title": "Wiley Interdiscip. Rev.: Comput. Mol. Sci."
+    },
+    {
+      "key": "D0SC04553E-(cit28b)/*[position()=1]",
+      "first-page": "1",
+      "author": "Bickelhaupt",
+      "year": "2007",
+      "journal-title": "Rev. Comput. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit29)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "371",
+      "DOI": "10.1002/jcc.23500",
+      "volume": "35",
+      "author": "Fern\u00e1ndez",
+      "year": "2014",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit30)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "16731",
+      "DOI": "10.1021/jacs.6b10463",
+      "volume": "138",
+      "author": "Levandowski",
+      "year": "2016",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit31)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1129",
+      "DOI": "10.1021/jo00266a026",
+      "volume": "54",
+      "author": "Loncharich",
+      "year": "1989",
+      "journal-title": "J. Org. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit32)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "10418",
+      "DOI": "10.1021/ja0010249",
+      "volume": "122",
+      "author": "Kong",
+      "year": "2000",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit33)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "4127",
+      "DOI": "10.1021/ja00167a005",
+      "volume": "112",
+      "author": "Birney",
+      "year": "1990",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit34)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "11680",
+      "DOI": "10.1021/ja962767q",
+      "volume": "118",
+      "author": "Garc\u00eda",
+      "year": "1996",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit35)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "2415",
+      "DOI": "10.1021/ja9722279",
+      "volume": "120",
+      "author": "Garc\u00eda",
+      "year": "1998",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit36)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "4094",
+      "DOI": "10.1021/ja00793a070",
+      "volume": "95",
+      "author": "Houk",
+      "year": "1973",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit37)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "6201",
+      "DOI": "10.1002/anie.201914582",
+      "volume": "59",
+      "author": "Vermeeren",
+      "year": "2020",
+      "journal-title": "Angew. Chem., Int. Ed."
+    },
+    {
+      "key": "D0SC04553E-(cit38)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "9172",
+      "DOI": "10.1021/ja00208a006",
+      "volume": "111",
+      "author": "Houk",
+      "year": "1989",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit39)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "8027",
+      "DOI": "10.1016/S0040-4039(00)74708-3",
+      "volume": "33",
+      "author": "Karcher",
+      "year": "1992",
+      "journal-title": "Tetrahedron Lett."
+    },
+    {
+      "key": "D0SC04553E-(cit40)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "3183",
+      "DOI": "10.1002/cber.19640971129",
+      "volume": "97",
+      "author": "Sauer",
+      "year": "1964",
+      "journal-title": "Chem. Ber."
+    },
+    {
+      "key": "D0SC04553E-(cit41)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "10841",
+      "DOI": "10.1021/jo051973q",
+      "volume": "70",
+      "author": "Paddon-Row",
+      "year": "2005",
+      "journal-title": "J. Org. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit43a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "409",
+      "DOI": "10.1021/ja01030a034",
+      "volume": "91",
+      "author": "Bartlett",
+      "year": "1969",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "D0SC04553E-(cit43b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "212",
+      "DOI": "10.1021/jo00422a006",
+      "volume": "42",
+      "author": "Stephenson",
+      "year": "1977",
+      "journal-title": "J. Org. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit44a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "130",
+      "DOI": "10.1070/MC1997v007n04ABEH000715",
+      "volume": "7",
+      "author": "Mitchenko",
+      "year": "1997",
+      "journal-title": "Mendeleev Commun."
+    },
+    {
+      "key": "D0SC04553E-(cit44b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "636",
+      "DOI": "10.1023/A:1019646619165",
+      "volume": "38",
+      "author": "Ananikov",
+      "year": "2002",
+      "journal-title": "Russ. J. Org. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit44c)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "2021",
+      "DOI": "10.1055/s-0030-1261166",
+      "volume": "22",
+      "author": "Ananikov",
+      "year": "2011",
+      "journal-title": "Synlett"
+    },
+    {
+      "key": "D0SC04553E-(cit45)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "2481",
+      "DOI": "10.1002/1521-3773(20000717)39:14<2481::AID-ANIE2481>3.0.CO;2-J",
+      "volume": "39",
+      "author": "Kitagawa",
+      "year": "2000",
+      "journal-title": "Angew. Chem., Int. Ed."
+    },
+    {
+      "key": "D0SC04553E-(cit48a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "2822",
+      "DOI": "10.1063/1.477924",
+      "volume": "110",
+      "author": "Montgomery Jr",
+      "year": "1999",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "D0SC04553E-(cit48b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "6532",
+      "DOI": "10.1063/1.481224",
+      "volume": "112",
+      "author": "Montgomery Jr",
+      "year": "2000",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "D0SC04553E-(cit49a)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1843",
+      "DOI": "10.1063/1.442208",
+      "volume": "75",
+      "author": "Nyden",
+      "year": "1981",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "D0SC04553E-(cit49b)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "6081",
+      "DOI": "10.1063/1.460447",
+      "volume": "94",
+      "author": "Petersson",
+      "year": "1991",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "D0SC04553E-(cit49c)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "6091",
+      "DOI": "10.1063/1.460448",
+      "volume": "94",
+      "author": "Petersson",
+      "year": "1991",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "D0SC04553E-(cit49d)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "10570",
+      "DOI": "10.1063/1.477794",
+      "volume": "109",
+      "author": "Petersson",
+      "year": "1998",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "D0SC04553E-(cit50)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "11445",
+      "DOI": "10.1021/jp035501w",
+      "volume": "107",
+      "author": "Guner",
+      "year": "2003",
+      "journal-title": "J. Phys. Chem. A"
+    },
+    {
+      "key": "D0SC04553E-(cit51)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "13906",
+      "DOI": "10.1021/jp207563h",
+      "volume": "115",
+      "author": "Lan",
+      "year": "2011",
+      "journal-title": "J. Phys. Chem. A"
+    },
+    {
+      "key": "D0SC04553E-(cit52)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "1470",
+      "DOI": "10.1002/ange.200502677",
+      "volume": "118",
+      "author": "Pieniazek",
+      "year": "2006",
+      "journal-title": "Angew. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit53)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "126",
+      "DOI": "10.1002/asia.200800352",
+      "volume": "4",
+      "author": "Paddon-Row",
+      "year": "2009",
+      "journal-title": "Chem.\u2013Asian J."
+    },
+    {
+      "key": "D0SC04553E-(cit54)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "117",
+      "DOI": "10.1016/0301-0104(81)85090-2",
+      "volume": "55",
+      "author": "Miertu\u0161",
+      "year": "1981",
+      "journal-title": "Chem. Phys."
+    },
+    {
+      "key": "D0SC04553E-(cit55)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "211",
+      "DOI": "10.1016/S0166-1280(98)00553-3",
+      "volume": "464",
+      "author": "Tomasi",
+      "year": "1999",
+      "journal-title": "J. Mol. Struct.: THEOCHEM"
+    },
+    {
+      "key": "D0SC04553E-(cit57)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "3014",
+      "DOI": "10.1002/ejoc.200800218",
+      "author": "Mal",
+      "year": "2008",
+      "journal-title": "Eur. J. Org. Chem."
+    },
+    {
+      "key": "D0SC04553E-(cit58)/*[position()=1]",
+      "doi-asserted-by": "crossref",
+      "first-page": "6375",
+      "DOI": "10.1021/ja01509a045",
+      "volume": "82",
+      "author": "Wiberg",
+      "year": "1960",
+      "journal-title": "J. Am. Chem. Soc."
+    }
+  ],
+  "container-title": [
+    "Chemical Science"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "http://pubs.rsc.org/en/content/articlepdf/2020/SC/D0SC04553E",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        7,
+        2
+      ]
+    ],
+    "date-time": "2026-07-02T04:20:55Z",
+    "timestamp": 1782966055000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://pubs.rsc.org/sc/article/11/43/11915-11926/706112"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "references-count": 88,
+  "journal-issue": {
+    "issue": "43",
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          11,
+          11
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1039/d0sc04553e",
+  "relation": {},
+  "ISSN": [
+    "2041-6520",
+    "2041-6539"
+  ],
+  "issn-type": [
+    {
+      "value": "2041-6520",
+      "type": "print"
+    },
+    {
+      "value": "2041-6539",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "assertion": [
+    {
+      "value": "This document is Similarity Check deposited",
+      "name": "similarity_check",
+      "explanation": {
+        "URL": "https://www.crossref.org/services/similarity-check/"
+      },
+      "group": {
+        "name": "similarity_check",
+        "label": "SIMILARITY CHECK"
+      }
+    },
+    {
+      "value": "Supplementary Information",
+      "URL": "https://doi.org/10.1039/D0SC04553E",
+      "name": "related_data",
+      "group": {
+        "name": "related_data",
+        "label": "RELATED DATA"
+      }
+    },
+    {
+      "value": "Crystal Structure Data",
+      "URL": "http://xlink.rsc.org?ccdc=true&msid=D0SC04553E",
+      "name": "related_data"
+    },
+    {
+      "value": "Thomas Fallon (ResearcherID)",
+      "URL": "http://www.researcherid.com/rid/0000-0002-6495-5282",
+      "name": "identifier",
+      "group": {
+        "name": "author_identifiers",
+        "label": "IDENTIFIERS"
+      }
+    },
+    {
+      "value": "Michael S. Sherburn (ORCID)",
+      "URL": "http://orcid.org/0000-0001-5098-0703",
+      "name": "identifier",
+      "group": {
+        "name": "author_identifiers",
+        "label": "IDENTIFIERS"
+      }
+    },
+    {
+      "value": "Michael S. Sherburn (ResearcherID)",
+      "URL": "http://www.researcherid.com/rid/I-2322-2014",
+      "name": "identifier",
+      "group": {
+        "name": "author_identifiers",
+        "label": "IDENTIFIERS"
+      }
+    },
+    {
+      "value": "Single-blind",
+      "order": 2,
+      "name": "peer_review_method",
+      "group": {
+        "name": "peer_review_method",
+        "label": "PEER REVIEW METHOD"
+      }
+    },
+    {
+      "value": "Received 19 August 2020; Accepted 30 September 2020;  Accepted Manuscript published 6 October 2020;  Advance Article published 15 October 2020;  Version of Record published 11 November 2020",
+      "order": 1,
+      "name": "history",
+      "group": {
+        "name": "publication_history",
+        "label": "PUBLICATION HISTORY"
+      }
+    }
+  ]
+}

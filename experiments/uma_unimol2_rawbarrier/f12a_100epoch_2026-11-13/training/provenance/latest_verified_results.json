@@ -1,0 +1,7 @@
+{
+  "canonical_evaluation": "<EXPERIMENT_ROOT>/baselines/evaluation/final_verified",
+  "canonical_pretrained": "<EXPERIMENT_ROOT>/baselines/evaluation/uma_pretrained_spin1",
+  "pretrained_multiplicity": 1,
+  "PARC_training_and_evaluation_unchanged": true,
+  "old_evaluation_preserved": "<EXPERIMENT_ROOT>/baselines/evaluation/final"
+}

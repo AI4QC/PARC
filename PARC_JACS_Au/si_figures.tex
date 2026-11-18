@@ -1,0 +1,56 @@
+
+\clearpage
+\section*{S11. Supplementary figures}
+Figures~\ref{fig:S1}--\ref{fig:S7} use the common F12a electronic references. Cohorts are specified separately in each caption. The panel data, including all measured learning-curve points, accompany the manuscript in \path{figure_source_data/}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/FigS1.pdf}
+\caption{\textbf{Errors of fast methods by reliability tier.} Signed forward-barrier errors of AIQM1, ODM2, GFN2-xTB, and ANI-1ccx on the complete 11,916-reaction cohort. The easy, intermediate, and difficult tiers contain 5,984, 4,510, and 1,422 forward barriers, respectively. Labels report the MAE within each tier.}
+\label{fig:S1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/FigS2.pdf}
+\caption{\textbf{Reactant-grouped fivefold performance and comparison with the historical model.} (a,b) Forward and backward barrier MAEs of historical PARC and F12a-trained PARC for each held-out reactant geometry-group fold. (c) Forward-barrier MAEs on the separate reaction-level test and grouped out-of-fold cohorts, including F12a-trained Uni-Mol2. Each out-of-fold prediction is made by the model that did not train on that reactant group. Historical predictions are rescored against the same F12a references while retaining their distinct training labels and budgets.}
+\label{fig:S2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{figures/FigS3.pdf}
+\caption{\textbf{Validation learning curves for F12a training.} (a) PARC total-energy MAE per structure in eV, plotted against fractional epoch on a logarithmic scale. (b) Forward and backward barrier MAEs for the random split. (c) Mean forward/backward barrier MAEs for the five reactant-grouped folds. (d) Uni-Mol2 forward-barrier validation MAEs for the random split and five folds. Barrier errors are in kcal~mol$^{-1}$. Isolated points at epoch 10 in (b,c) are retrospective checkpoint evaluations; continuous barrier logging began at the recorded continuation point near epochs 13--14. Earlier unmeasured barrier errors are not interpolated. Stars mark validation-selected checkpoints. All runs reached 100 epochs; the patience-20 early-stopping criterion was not triggered. No test errors were used for checkpoint selection.}
+\label{fig:S3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/FigS4.pdf}
+\caption{\textbf{Reactant and transition-state energy errors.} Composition-detrended reactant and transition-state energy errors for pretrained UMA, the archived first fine-tuning run, and PARC on the 1,192-reaction test set. Each panel reports Pearson correlation and the standard deviations of the two residuals. Detrending follows Section S5. The first fine-tuning run is a separate historical model, not a checkpoint of the current 100-epoch training.}
+\label{fig:S4}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/FigS5.pdf}
+\caption{\textbf{Dependence of error on barrier height and molecular size.} Forward-barrier MAEs of Uni-Mol2, GFN2-xTB, AIQM1, pretrained UMA, and PARC on the 1,192-reaction test set, grouped by (a) reference barrier and (b) number of heavy atoms. Labels give the number of reactions in each bin.}
+\label{fig:S5}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\textwidth]{figures/FigS6.pdf}
+\caption{\textbf{Supplementary DFT comparison on 1,171 matched reactions.} (a) Forward and backward MAEs; error bars are 95\% reactant-cluster bootstrap intervals. (b) Directional RKS-instability counts by reliability tier. (c) Paired RKS/UKS errors within the indicated subsets (F, forward; B, backward). (d) Forward pretrained-UMA--PARC gap against the RKS--UKS barrier shift, retaining every observation admitted by the frozen mask in Section S7. Difficulty labels are the published diagnostic tiers.}
+\label{fig:S6}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/FigS7.pdf}
+\caption{\textbf{Reliability tiers and electronic descriptors on the matched cohort.} (a,b) Forward and backward MAEs by tier for the same 1,171 reactions. (c,d) Difficult-tier ROC curves for the signed pretrained-UMA--PARC gap, maximum UHF $\langle S^2\rangle$, maximum electron-normalized FOD, and binary directional RKS instability. Legends give AUCs. RKS-instability points are connected to the ROC endpoints; they do not represent a continuously tunable score. The classification target is the published difficult-tier label.}
+\label{fig:S7}
+\end{figure}
+
+
+\FloatBarrier

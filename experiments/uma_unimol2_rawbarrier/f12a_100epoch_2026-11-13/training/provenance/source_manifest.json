@@ -1,0 +1,57 @@
+{
+  "git_commit": "2aa01d212e019e7ed576860615c221069e5ab7ce",
+  "files": {
+    "data/geometries/RDB7_xyz.zip": {
+      "bytes": 21941493,
+      "sha256": "69dc4eb9fcee9619ee5bd5760fdd29bea09342d3b1116b011abadcb6e062087c"
+    },
+    "experiments/uma_unimol2_rawbarrier/data/rdb7_uma_reaction_aware_manifest.csv": {
+      "bytes": 5037266,
+      "sha256": "2d80a6b577896c08304fc3a1445f05cccc024d82b8746c8d0f3c1f3d9f953b75"
+    },
+    "experiments/uma_unimol2_rawbarrier/data/rdb7_uma_reaction_aware_manifest_f12a.csv": {
+      "bytes": 4997410,
+      "sha256": "69bfa3f4b602653bdd4aa0a976930ddece4bfeccb5c58d699a9e1959250daa46"
+    },
+    "experiments/uma_unimol2_rawbarrier/data/rdb7_uma_reaction_aware_manifest_f12a_provenance.json": {
+      "bytes": 942,
+      "sha256": "e5e713631f929dfefac6074a6b289b1abbc4560ed3b35a7196429ea4ab8bcd9b"
+    },
+    "experiments/uma_unimol2_rawbarrier/configs/uma_rdb7_reaction_aware_FINAL_train.yaml": {
+      "bytes": 3363,
+      "sha256": "35d365d2eb8b17a909ff97a937b3125924a5ba907d94e6da8cb62f5286a93f88"
+    },
+    "experiments/uma_unimol2_rawbarrier/configs/uma_rdb7_reaction_aware_FINAL_data.yaml": {
+      "bytes": 2136,
+      "sha256": "edcd95fe14f6c245040c668e034ef0690de14a8af1bc282665baf9cbb33a9969"
+    },
+    "experiments/uma_unimol2_rawbarrier/d1_reactant_grouped_cv5/splits/reactant_grouped_cv5_fold1.json": {
+      "bytes": 203442,
+      "sha256": "4b1fe5203e46fab7a2b5aef106df11acd6a8703f07a55fbee0dff1d5fa1eb790"
+    },
+    "experiments/uma_unimol2_rawbarrier/d1_reactant_grouped_cv5/splits/reactant_grouped_cv5_fold2.json": {
+      "bytes": 203442,
+      "sha256": "c7768205f7ad7b41708e95eabf3baa803b98f3cd4b7c9374468b7972021360f0"
+    },
+    "experiments/uma_unimol2_rawbarrier/d1_reactant_grouped_cv5/splits/reactant_grouped_cv5_fold3.json": {
+      "bytes": 203442,
+      "sha256": "50bcb3f2a1028b1225ecc019f856d19f5c12f4558d577162ab9a90a3342dbe5b"
+    },
+    "experiments/uma_unimol2_rawbarrier/d1_reactant_grouped_cv5/splits/reactant_grouped_cv5_fold4.json": {
+      "bytes": 203442,
+      "sha256": "d2260726a5484481a0965ab11b6aaff2f4d96115f49105afecdd0db1cead8d7f"
+    },
+    "experiments/uma_unimol2_rawbarrier/d1_reactant_grouped_cv5/splits/reactant_grouped_cv5_fold5.json": {
+      "bytes": 203442,
+      "sha256": "b024014ef8fc77ffe0f8b6ab15b56ace7252a2aa87ef063490221b375044bb34"
+    },
+    "experiments/uma_unimol2_rawbarrier/d1_f12a_reactant_grouped_cv5/scripts/prepare_cv5_fold.py": {
+      "bytes": 4636,
+      "sha256": "a8e4e00a75d08e93b84722d099eaa551307c09ecf5681fc786d0fa5373627214"
+    },
+    "experiments/uma_unimol2_rawbarrier/d1_f12a_reactant_grouped_cv5/scripts/build_cv5_fold_training_artifacts.py": {
+      "bytes": 7877,
+      "sha256": "0b09fc2081519cc0eb9fdb0263e635d4efd2675c4a655fb0be1d2a5b19a6abf6"
+    }
+  }
+}

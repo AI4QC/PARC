@@ -1,0 +1,98 @@
+[
+  {
+    "source": "data/experimental_records.csv",
+    "source_sha256": "d81f9b7fa1491d4bab3a559b32a4f5ef9ac6ae98b07472b9dfa3a6718b3fe4f0",
+    "packaged": "inputs/data/experimental_records.csv",
+    "rows": 65,
+    "filter": {
+      "reaction_index": [
+        8,
+        9,
+        10,
+        13
+      ]
+    }
+  },
+  {
+    "source": "results/electronic_barriers.csv",
+    "source_sha256": "c4741d50491aebcf7097c1d3c33b6ea2957bd298ddf5c3681e4bfce8baa2c861",
+    "packaged": "inputs/results/electronic_barriers.csv",
+    "rows": 7,
+    "filter": {
+      "reaction": [
+        8,
+        9,
+        10,
+        13
+      ]
+    }
+  },
+  {
+    "source": "results/published_methods_per_reaction.csv",
+    "source_sha256": "0d6917ff3d1fb838be2f07e2b52c065c2d7437eb841213e85429c55dec61ad34",
+    "packaged": "inputs/results/published_methods_per_reaction.csv",
+    "rows": 28,
+    "filter": {
+      "reaction": [
+        8,
+        9,
+        10,
+        13
+      ]
+    },
+    "excluded_methods": [
+      "M062X"
+    ]
+  },
+  {
+    "source": "results/condition_predictions_source_audited.csv",
+    "source_sha256": "653b43cef0bcd366ff07db8b0a8f1206ad269957190b4267878f8a6a89bd86f0",
+    "packaged": "inputs/results/condition_predictions_source_audited.csv",
+    "rows": 780,
+    "filter": {
+      "reaction": [
+        8,
+        9,
+        10,
+        13
+      ]
+    }
+  },
+  {
+    "source": "results/published_methods_metrics.csv",
+    "source_sha256": "be87891c2d40f70957c825b091f50605123e37f610bb80c5369ff1f055923f6b",
+    "packaged": "inputs/results/published_methods_metrics.csv",
+    "rows": 126,
+    "filter": null,
+    "excluded_methods": [
+      "M062X"
+    ]
+  },
+  {
+    "source": "results/parc_structure_predictions.csv",
+    "source_sha256": "c04b2a8b9dd3e7acead0474d344cd8d89ebe4b853743b20fcd06946e1751103f",
+    "packaged": "inputs/results/parc_structure_predictions.csv",
+    "rows": 59,
+    "filter": null
+  },
+  {
+    "source": "results/published_methods_condition_comparison.csv",
+    "source_sha256": "781a88439567c1b16f6a8278347644d3fdf0b5aa07eef7c797470624b9a37ddd",
+    "packaged": "inputs/results/published_methods_condition_comparison.csv",
+    "rows": 2730,
+    "filter": {
+      "reaction": [
+        8,
+        9,
+        10,
+        13
+      ]
+    },
+    "dropped_columns": [
+      "includes_quarantined_R12"
+    ],
+    "excluded_methods": [
+      "M062X"
+    ]
+  }
+]

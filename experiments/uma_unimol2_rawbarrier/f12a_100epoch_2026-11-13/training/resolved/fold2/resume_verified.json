@@ -1,0 +1,56 @@
+{
+  "loaded_from": "<EXPERIMENT_ROOT>/runs/fold2/handoff100_20261111_161004/checkpoints/pre_transition",
+  "progress": {
+    "num_epochs_completed": 13,
+    "num_steps_completed": 23000,
+    "num_steps_completed_in_epoch": 666
+  },
+  "fingerprints": {
+    "model": [
+      -0.46448835730552673,
+      -0.4760177731513977,
+      -0.10210621356964111,
+      -0.17788006365299225,
+      0.34538906812667847,
+      0.28550729155540466,
+      -0.1303921639919281,
+      -0.8612096309661865
+    ],
+    "optimizer": {
+      "step": [
+        23000.0
+      ],
+      "exp_avg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "exp_avg_sq": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "lr": [
+    1.0000000000000002e-06
+  ],
+  "scheduler_last_epoch": 23000,
+  "optimizer_state_entries": 144,
+  "created_unix": 1794384634.1120234,
+  "checkpoint": "<EXPERIMENT_ROOT>/runs/fold2/extend20_20261111_152730/best/step_23000",
+  "restored_unix": 1794384646.4332342,
+  "rng_restored": true,
+  "optimizer_restored": true,
+  "scheduler_restored": true
+}

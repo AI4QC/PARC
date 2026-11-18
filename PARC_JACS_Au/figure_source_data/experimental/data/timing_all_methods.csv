@@ -1,0 +1,6 @@
+method,label,published_protocol,timed_xc,timed_basis,substitution,n_records,pass_seconds,median_seconds,gpu,source,repeat_median_seconds,ratio_to_PARC
+B3LYP,B3LYP,"B3LYP/6-31G(2df,p)",b3lyp,"6-31g(2df,p)",,21,28.564;28.591,28.57756104139844,NVIDIA RTX 6000D,results/timing_summary.json; repeat in results/dft_timing_protocols.json,25.38928536506137,22.54243145582281
+BVP86,BVP86,BVP86/TZVP/DGA1,"b88,p86vwn",def2-tzvp,def2-TZVP with the default fitting basis replaces Ahlrichs TZVP/DGA1,21,39.574;39.776,39.67522990415455,NVIDIA RTX 6000D,results/dft_timing_protocols.json,,31.296447912849917
+wB97XD,ωB97X-D,omegaB97X-D/def2-TZVP,HYB_GGA_XC_WB97X_D,def2-tzvp,dispersion term not evaluated,21,82.631;81.735,82.18296725756954,NVIDIA RTX 6000D,results/dft_timing_protocols.json,,64.82722243357807
+wB97XD3,ωB97X-D3,omegaB97X-D3/def2-TZVP,HYB_GGA_XC_WB97X_D3,def2-tzvp,dispersion term not evaluated,21,80.348;80.872,80.60983020509593,NVIDIA RTX 6000D,results/dft_timing_protocols.json,,63.586307083082296
+PARC,PARC,"PARC, resident model, batch size 1",,,,21,1.268;1.252;1.281,1.2677230979898013,NVIDIA RTX 6000D,results/timing_summary.json,,1.0

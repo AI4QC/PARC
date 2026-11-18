@@ -1,0 +1,23 @@
+{
+  "reference": "CCSD(T)-F12a",
+  "unit": "kcal/mol",
+  "main_UMA_source": "Original pretrained UMA predictions, independently reproduced with UMA-S-1p1 charge=0 multiplicity=1, rescored against F12a",
+  "diagnostic_only_UMA_source": "UMA_current_spin0; excluded from manuscript figures after controlled reproduction",
+  "full_N": 11916,
+  "full_groups": 1155,
+  "full_top1_groups": 1139,
+  "full_pairs": 72509,
+  "test_top1_groups": 308,
+  "test_pairs": 709,
+  "test_close_pair_accuracy": 0.984375,
+  "test_forward_tiers": {
+    "easy": 585,
+    "intermediate": 460,
+    "difficult": 147
+  },
+  "full_forward_tiers": {
+    "easy": 5984,
+    "intermediate": 4510,
+    "difficult": 1422
+  }
+}

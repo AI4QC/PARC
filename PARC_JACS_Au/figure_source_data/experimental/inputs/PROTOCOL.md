@@ -1,0 +1,19 @@
+# Frozen external experimental evaluation, 2026-11-14
+
+This protocol is fixed before PARC inference on these structures. The primary external cohort is the three Diels–Alder reactions (8–10) and all 46 absolute-rate records in the Chung–Green compilation. The broader exploratory cohort consists of the six neutral, closed-shell CHNO reactions (8–13), 84 records. Repeated solvents/temperatures are conditions, not independent reactions. Reaction 12 is a two-step reaction represented by the published rate-limiting first step; it is kept separate from the primary elementary cycloadditions. Molecular size and solution conditions extend beyond PARC's RDB7 fine-tuning domain.
+
+Use the validation-selected random-split PARC EMA checkpoint from the completed F12a run (epoch 100). Do not select checkpoints, reaction subsets, conformers, or solvent methods using experimental prediction errors. Reuse published B3LYP/6-31G(2df,p) structures, frequencies, gas-phase kinetics, and COSMO-RS activation-solvation corrections from DOI 10.1021/acs.jpca.3c01825 / Zenodo 7747557. This B3LYP level differs from the earlier gas-phase pilot's def2-TZVP level and must be named explicitly.
+
+The primary comparison isolates replacement of the electronic energy for each published reaction path. Select each species' archived lowest B3LYP electronic-energy conformer before PARC inference. Let delta(path) be the PARC electronic barrier minus the B3LYP electronic barrier on these identical geometries. Hold the published path-specific thermal, hindered-rotor, tunneling, symmetry and concentration conventions fixed:
+
+    k(PARC,solution,T) = sum_path k(B3LYP,gas,path,T)
+                        * exp[-delta(path)/(RT)]
+                        * exp[-DeltaDeltaG_solv(T)/(RT)].
+
+The total published gas-phase rate is a sum over endo/exo paths where present. The solvation correction is the published reaction-level value, applied equally to both methods. BP-TZVP with conformer-energy files is the primary common correction; BP-TZVPD-FINE and BP-TZVP-G16 and the no-energy-file alternatives are sensitivity checks. The original published B3LYP solution rate table must first be reproduced within its numerical rounding. This is a fixed-correction electronic-energy substitution test, not a fully reoptimized PARC solution free-energy calculation or a recalculation of its conformer/rotor partition functions.
+
+Convert bimolecular absolute rates (M^-1 s^-1) to effective activation free energies at c0 = 1 M using DeltaG_eff = RT ln[(kB T/h)/(k*c0)]. This rate-derived quantity includes any kinetic prefactors already in the rates. Use kcal/mol consistently, R=8.31446261815324/4184 kcal mol^-1 K^-1. Differences in effective DeltaG equal -RT ln(k_pred/k_exp), so the unit check is independent of the Eyring prefactor. No extra 1-atm-to-1-M correction is added to already concentration-based gas rates. No experimental fit is used. Relative solvent rates with the shared correction cannot distinguish these two gas-energy models.
+
+Validate neutral charge, singlet multiplicity, CHNO elements, normal termination, atom balance, reactant identities, and one imaginary TS frequency. Report all failures and source ambiguities, regardless of eventual error size. Retain all admitted observations without outlier removal. Report per-reaction and per-condition errors, reaction-balanced MAE and paired uncertainty with reaction-level resampling. With only three/six independent reactions, do not claim large-scale validation from 46/84 conditions. Published structures are reused; a new IRC validation is not implied.
+
+All six reaction identities and 84 original condition records, their raw-source references, and the checkpoint identifier are saved with the outputs. The 1970–1988 original experimental sources are traced through the authors' published compilation; any full text not accessible is recorded as not independently transcribed.

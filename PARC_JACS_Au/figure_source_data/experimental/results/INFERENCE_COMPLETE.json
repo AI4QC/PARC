@@ -1,0 +1,62 @@
+{
+  "n_structures": 59,
+  "checkpoint_sha256": "5711d8d247066ce49124106becef4e3aaa4d9205ef77dcbefe80f3dbb39a279e",
+  "selection": {
+    "policy": {
+      "patience": 20,
+      "min_delta": 0.001,
+      "best_score": 0.5966139391541616,
+      "best_epoch": 100.0,
+      "reference_score": 0.5966139391541616,
+      "last_improvement_epoch": 100.0,
+      "last_observed_epoch": 100.0
+    },
+    "best_checkpoint": "<EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/barrier_best/step_197800",
+    "monitor": "mean_forward_backward_barrier_mae_kcal_mol",
+    "baseline_metrics": {
+      "n_structures": 3918,
+      "energy_mae_ev_manifest64": 0.016526059746167433,
+      "energy_mae_ev_training_target": 0.016521995937405356,
+      "n_reactions": 1190,
+      "forward_mae_kcal_mol": 0.7810269136687628,
+      "backward_mae_kcal_mol": 0.8137168990037973,
+      "official_energy_mae_ev": 0.01652197581406057,
+      "official_reproduction_difference_ev": 2.012334478565525e-08
+    },
+    "latest_metrics": {
+      "n_structures": 3918,
+      "n_reactions": 1190,
+      "forward_mae_kcal_mol": 0.5837944694990492,
+      "forward_rmse_kcal_mol": 1.0093782445201913,
+      "forward_bias_kcal_mol": -0.08943102717094618,
+      "backward_mae_kcal_mol": 0.609433408809274,
+      "backward_rmse_kcal_mol": 1.0393558399595022,
+      "backward_bias_kcal_mol": -0.05371552427123719,
+      "mean_barrier_mae_kcal_mol": 0.5966139391541616,
+      "energy_mae_eV_training_target": 0.011892495751047448,
+      "manifest_sha256": "7c9aca373467c2f1579a5a58ef1c9cb52cb33274cfd8d2ccd6fdba2d95e2ed89",
+      "official_energy_mae_eV": 0.01189247016565052,
+      "official_reproduction_difference_eV": 2.558539692783246e-08
+    },
+    "latest_epoch": 100.0,
+    "latest_step": 197800,
+    "stop_requested": false,
+    "best_predictions": "<EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/barrier_predictions/step_197800.csv"
+  },
+  "spin": 0,
+  "charge": 0,
+  "control_energy_differences_ev": {
+    "p008053": -1.430511474609375e-06,
+    "ts011101": -1.430511474609375e-06,
+    "p004813": -3.5762786865234375e-07,
+    "p008101": 2.592802047729492e-06,
+    "ts007678": 1.0728836059570312e-06,
+    "ts007032": 7.15257556294091e-07,
+    "r004143": 4.7683624870842323e-07,
+    "p004568_2": -3.5762786865234375e-07
+  },
+  "script_sha256": "4f9ad9d600643daac59c49914cd269b7197d5c771f2d7a2308f5dc3e4465467b",
+  "manifest_sha256": "8f44e8c34b745e7ccd047af7408ad2dd60df5145e7bf3eff571ab4b919645aea",
+  "torch": "2.8.0+cu128",
+  "completed_unix": 1794648584.3041718
+}

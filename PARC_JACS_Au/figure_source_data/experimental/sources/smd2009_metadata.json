@@ -1,0 +1,1541 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        11,
+        13
+      ]
+    ],
+    "date-time": "2026-11-13T23:40:42Z",
+    "timestamp": 1794613242145,
+    "version": "4.9.1"
+  },
+  "reference-count": 137,
+  "publisher": "American Chemical Society (ACS)",
+  "issue": "18",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2015,
+            7,
+            28
+          ]
+        ],
+        "date-time": "2015-07-28T00:00:00Z",
+        "timestamp": 1438041600000
+      },
+      "content-version": "vor",
+      "delay-in-days": 2296,
+      "URL": "https://pubs.acs.org/page/policy/authorchoice_termsofuse.html"
+    }
+  ],
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [],
+  "published-print": {
+    "date-parts": [
+      [
+        2009,
+        5,
+        7
+      ]
+    ]
+  },
+  "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>We present a new continuum solvation model based on the quantum mechanical charge density of a solute molecule interacting with a continuum description of the solvent. The model is called SMD, where the \u201cD\u201d stands for \u201cdensity\u201d to denote that the full solute electron density is used without defining partial atomic charges. \u201cContinuum\u201d denotes that the solvent is not represented explicitly but rather as a dielectric medium with surface tension at the solute\u2212solvent boundary. SMD is a universal solvation model, where \u201cuniversal\u201d denotes its applicability to any charged or uncharged solute in any solvent or liquid medium for which a few key descriptors are known (in particular, dielectric constant, refractive index, bulk surface tension, and acidity and basicity parameters). The model separates the observable solvation free energy into two main components. The first component is the bulk electrostatic contribution arising from a self-consistent reaction field treatment that involves the solution of the nonhomogeneous Poisson equation for electrostatics in terms of the integral-equation-formalism polarizable continuum model (IEF-PCM). The cavities for the bulk electrostatic calculation are defined by superpositions of nuclear-centered spheres. The second component is called the cavity-dispersion-solvent-structure term and is the contribution arising from short-range interactions between the solute and solvent molecules in the first solvation shell. This contribution is a sum of terms that are proportional (with geometry-dependent proportionality constants called atomic surface tensions) to the solvent-accessible surface areas of the individual atoms of the solute. The SMD model has been parametrized with a training set of 2821 solvation data including 112 aqueous ionic solvation free energies, 220 solvation free energies for 166 ions in acetonitrile, methanol, and dimethyl sulfoxide, 2346 solvation free energies for 318 neutral solutes in 91 solvents (90 nonaqueous organic solvents and water), and 143 transfer free energies for 93 neutral solutes between water and 15 organic solvents. The elements present in the solutes are H, C, N, O, F, Si, P, S, Cl, and Br. The SMD model employs a single set of parameters (intrinsic atomic Coulomb radii and atomic surface tension coefficients) optimized over six electronic structure methods: M05-2X/MIDI!6D, M05-2X/6-31G*, M05-2X/6-31+G**, M05-2X/cc-pVTZ, B3LYP/6-31G*, and HF/6-31G*. Although the SMD model has been parametrized using the IEF-PCM protocol for bulk electrostatics, it may also be employed with other algorithms for solving the nonhomogeneous Poisson equation for continuum solvation calculations in which the solute is represented by its electron density in real space. This includes, for example, the conductor-like screening algorithm. With the 6-31G* basis set, the SMD model achieves mean unsigned errors of 0.6\u22121.0 kcal/mol in the solvation free energies of tested neutrals and mean unsigned errors of 4 kcal/mol on average for ions with either Gaussian03 or GAMESS.</jats:p>",
+  "DOI": "10.1021/jp810292n",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2009,
+        4,
+        14
+      ]
+    ],
+    "date-time": "2009-04-14T15:51:29Z",
+    "timestamp": 1239724289000
+  },
+  "page": "6378-6396",
+  "source": "Crossref",
+  "is-referenced-by-count": 17836,
+  "title": [
+    "Universal Solvation Model Based on Solute Electron Density and on a Continuum Model of the Solvent Defined by the Bulk Dielectric Constant and Atomic Surface Tensions"
+  ],
+  "prefix": "10.1021",
+  "volume": "113",
+  "author": [
+    {
+      "given": "Aleksandr V.",
+      "family": "Marenich",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Department of Chemistry and Supercomputing Institute, University of Minnesota, 207 Pleasant Street SE, Minneapolis, Minnesota 55455-0431"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Christopher J.",
+      "family": "Cramer",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Chemistry and Supercomputing Institute, University of Minnesota, 207 Pleasant Street SE, Minneapolis, Minnesota 55455-0431"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "given": "Donald G.",
+      "family": "Truhlar",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Chemistry and Supercomputing Institute, University of Minnesota, 207 Pleasant Street SE, Minneapolis, Minnesota 55455-0431"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "316",
+  "published-online": {
+    "date-parts": [
+      [
+        2009,
+        4,
+        14
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "2026090218461820600_cit1",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1007/978-1-4757-9634-6",
+      "volume-title": "Chemical Applications of Atomic and Molecular Electrostatic Potentials",
+      "author": "Politzer",
+      "year": "1981"
+    },
+    {
+      "key": "2026090218461820600_cit2",
+      "doi-asserted-by": "crossref",
+      "first-page": "117",
+      "DOI": "10.1016/0301-0104(81)85090-2",
+      "volume": "55",
+      "author": "Miertus\u030c",
+      "year": "1981",
+      "journal-title": "Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit3",
+      "doi-asserted-by": "crossref",
+      "first-page": "239",
+      "DOI": "10.1016/0301-0104(82)85072-6",
+      "volume": "65",
+      "author": "Miertus\u030c",
+      "year": "1982",
+      "journal-title": "Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit4",
+      "doi-asserted-by": "crossref",
+      "first-page": "3032",
+      "DOI": "10.1063/1.474659",
+      "volume": "107",
+      "author": "Cance\u0300s",
+      "year": "1997",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit5",
+      "doi-asserted-by": "crossref",
+      "first-page": "5151",
+      "DOI": "10.1063/1.473558",
+      "volume": "106",
+      "author": "Mennucci",
+      "year": "1997",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit6",
+      "doi-asserted-by": "crossref",
+      "first-page": "10506",
+      "DOI": "10.1021/jp971959k",
+      "volume": "101",
+      "author": "Mennucci",
+      "year": "1997",
+      "journal-title": "J. Phys. Chem. B"
+    },
+    {
+      "key": "2026090218461820600_cit7",
+      "doi-asserted-by": "crossref",
+      "first-page": "211",
+      "DOI": "10.1016/S0166-1280(98)00553-3",
+      "volume": "464",
+      "author": "Tomasi",
+      "year": "1999",
+      "journal-title": "J. Mol. Struct. (Theochem)"
+    },
+    {
+      "key": "2026090218461820600_cit8",
+      "doi-asserted-by": "crossref",
+      "first-page": "327",
+      "DOI": "10.1016/0009-2614(96)00349-1",
+      "volume": "255",
+      "author": "Cossi",
+      "year": "1996",
+      "journal-title": "Chem. Phys. Lett."
+    },
+    {
+      "key": "2026090218461820600_cit9",
+      "volume": "799",
+      "author": "Klamt",
+      "year": "1993",
+      "journal-title": "J. Chem. Soc., Perkin Trans. 2"
+    },
+    {
+      "key": "2026090218461820600_cit10",
+      "doi-asserted-by": "crossref",
+      "first-page": "253",
+      "DOI": "10.1016/0009-2614(95)00541-B",
+      "volume": "240",
+      "author": "Truong",
+      "year": "1995",
+      "journal-title": "Chem. Phys. Lett."
+    },
+    {
+      "key": "2026090218461820600_cit11",
+      "doi-asserted-by": "crossref",
+      "first-page": "6622",
+      "DOI": "10.1063/1.473662",
+      "volume": "106",
+      "author": "Baldridge",
+      "year": "1997",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit12",
+      "doi-asserted-by": "crossref",
+      "first-page": "1995",
+      "DOI": "10.1021/jp9716997",
+      "volume": "102",
+      "author": "Barone",
+      "year": "1998",
+      "journal-title": "J. Phys. Chem. A"
+    },
+    {
+      "key": "2026090218461820600_cit13",
+      "doi-asserted-by": "crossref",
+      "first-page": "669",
+      "DOI": "10.1002/jcc.10189",
+      "volume": "24",
+      "author": "Cossi",
+      "year": "2003",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit14",
+      "doi-asserted-by": "crossref",
+      "first-page": "4112",
+      "DOI": "10.1002/hlca.200390340",
+      "volume": "86",
+      "author": "Gregerson",
+      "year": "2003",
+      "journal-title": "Helv. Chim. Acta"
+    },
+    {
+      "key": "2026090218461820600_cit15",
+      "doi-asserted-by": "crossref",
+      "first-page": "10604",
+      "DOI": "10.1021/jp804092v",
+      "volume": "112",
+      "author": "Ginovska",
+      "year": "2008",
+      "journal-title": "J. Phys. Chem. A"
+    },
+    {
+      "key": "2026090218461820600_cit16",
+      "doi-asserted-by": "crossref",
+      "first-page": "4744",
+      "DOI": "10.1063/1.1349091",
+      "volume": "114",
+      "author": "Cance\u0300s",
+      "year": "2001",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit17",
+      "doi-asserted-by": "crossref",
+      "first-page": "5558",
+      "DOI": "10.1063/1.481133",
+      "volume": "112",
+      "author": "Chipman",
+      "year": "2000",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit18",
+      "doi-asserted-by": "crossref",
+      "first-page": "351",
+      "DOI": "10.1063/1.1749489",
+      "volume": "2",
+      "author": "Kirkwood",
+      "year": "1934",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit19",
+      "doi-asserted-by": "crossref",
+      "first-page": "16098",
+      "DOI": "10.1021/jp960488j",
+      "volume": "100",
+      "author": "Foresman",
+      "year": "1996",
+      "journal-title": "J. Phys. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit20",
+      "doi-asserted-by": "crossref",
+      "first-page": "139",
+      "DOI": "10.1142/9789812830364_0004",
+      "article-title": "In",
+      "volume-title": "Computational Chemistry: Reviews of Current Trends",
+      "author": "Rivail",
+      "year": "1996"
+    },
+    {
+      "key": "2026090218461820600_cit21",
+      "doi-asserted-by": "crossref",
+      "first-page": "487",
+      "DOI": "10.1002/recl.19560750502",
+      "volume": "75",
+      "author": "Hoijtink",
+      "year": "1956",
+      "journal-title": "Recl. Trav. Chim. Pays-Bas Belg."
+    },
+    {
+      "key": "2026090218461820600_cit22",
+      "first-page": "393",
+      "volume": "17",
+      "author": "Peradejordi",
+      "year": "1963",
+      "journal-title": "Cahiers Phys."
+    },
+    {
+      "key": "2026090218461820600_cit23",
+      "first-page": "103",
+      "volume": "261",
+      "author": "Jano",
+      "year": "1965",
+      "journal-title": "C. R. Acad. Sci."
+    },
+    {
+      "key": "2026090218461820600_cit24",
+      "first-page": "25",
+      "volume-title": "Quantum Theory of Chemical Reactions",
+      "author": "Tapia",
+      "year": "1981"
+    },
+    {
+      "key": "2026090218461820600_cit25",
+      "doi-asserted-by": "crossref",
+      "first-page": "164",
+      "DOI": "10.1016/0009-2614(89)87227-6",
+      "volume": "157",
+      "author": "Tucker",
+      "year": "1989",
+      "journal-title": "Chem. Phys. Lett."
+    },
+    {
+      "key": "2026090218461820600_cit26",
+      "doi-asserted-by": "crossref",
+      "first-page": "6127",
+      "DOI": "10.1021/ja00172a038",
+      "volume": "112",
+      "author": "Still",
+      "year": "1990",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "2026090218461820600_cit27",
+      "doi-asserted-by": "crossref",
+      "first-page": "8305",
+      "DOI": "10.1021/ja00022a017",
+      "volume": "113",
+      "author": "Cramer",
+      "year": "1991",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "2026090218461820600_cit28",
+      "doi-asserted-by": "crossref",
+      "first-page": "2027",
+      "DOI": "10.1021/cr00031a013",
+      "volume": "94",
+      "author": "Tomasi",
+      "year": "1994",
+      "journal-title": "Chem. Rev."
+    },
+    {
+      "key": "2026090218461820600_cit29",
+      "doi-asserted-by": "crossref",
+      "first-page": "2161",
+      "DOI": "10.1021/cr960149m",
+      "volume": "99",
+      "author": "Cramer",
+      "year": "1999",
+      "journal-title": "Chem. Rev."
+    },
+    {
+      "key": "2026090218461820600_cit30",
+      "doi-asserted-by": "crossref",
+      "first-page": "2999",
+      "DOI": "10.1021/cr9904009",
+      "volume": "105",
+      "author": "Tomasi",
+      "year": "2005",
+      "journal-title": "Chem. Rev."
+    },
+    {
+      "key": "2026090218461820600_cit31",
+      "doi-asserted-by": "crossref",
+      "first-page": "877",
+      "DOI": "10.1021/ct800029c",
+      "volume": "4",
+      "author": "Marenich",
+      "year": "2008",
+      "journal-title": "J. Chem. Theory Comput."
+    },
+    {
+      "key": "2026090218461820600_cit32",
+      "doi-asserted-by": "crossref",
+      "first-page": "3325",
+      "DOI": "10.1021/j100323a006",
+      "volume": "92",
+      "author": "Stone",
+      "year": "1988",
+      "journal-title": "J. Phys. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit33",
+      "doi-asserted-by": "crossref",
+      "first-page": "1721",
+      "DOI": "10.1021/ct700046j",
+      "volume": "3",
+      "author": "Tschampel",
+      "year": "2007",
+      "journal-title": "J. Chem. Theory Comput."
+    },
+    {
+      "key": "2026090218461820600_cit34",
+      "doi-asserted-by": "crossref",
+      "first-page": "4817",
+      "DOI": "10.1063/1.1595641",
+      "volume": "119",
+      "author": "Grycuk",
+      "year": "2003",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit35",
+      "doi-asserted-by": "crossref",
+      "first-page": "87",
+      "DOI": "10.1007/BF00117280",
+      "volume": "9",
+      "author": "Storer",
+      "year": "1995",
+      "journal-title": "J. Comput.-Aided Mol. Des."
+    },
+    {
+      "key": "2026090218461820600_cit36",
+      "doi-asserted-by": "crossref",
+      "first-page": "2055",
+      "DOI": "10.1021/ct7001539",
+      "volume": "3",
+      "author": "Marenich",
+      "year": "2007",
+      "journal-title": "J. Chem. Theory Comput."
+    },
+    {
+      "key": "2026090218461820600_cit37",
+      "doi-asserted-by": "crossref",
+      "first-page": "16066",
+      "DOI": "10.1021/jp063552y",
+      "volume": "110",
+      "author": "Kelly",
+      "year": "2006",
+      "journal-title": "J. Phys. Chem. B"
+    },
+    {
+      "key": "2026090218461820600_cit38",
+      "doi-asserted-by": "crossref",
+      "first-page": "6253",
+      "DOI": "10.1039/b706153f",
+      "volume": "9",
+      "author": "Pethica",
+      "year": "2007",
+      "journal-title": "Phys. Chem. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit39",
+      "doi-asserted-by": "crossref",
+      "first-page": "13735",
+      "DOI": "10.1021/j100102a046",
+      "volume": "98",
+      "author": "Smith",
+      "year": "1994",
+      "journal-title": "J. Phys. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit40",
+      "doi-asserted-by": "crossref",
+      "first-page": "25",
+      "DOI": "10.1002/prot.340200105",
+      "volume": "20",
+      "author": "Boresch",
+      "year": "1994",
+      "journal-title": "Proteins: Struct., Funct., Genet."
+    },
+    {
+      "key": "2026090218461820600_cit41",
+      "doi-asserted-by": "crossref",
+      "first-page": "112",
+      "DOI": "10.1201/b12251-8",
+      "volume-title": "Trends and Perspectives in Modern Computational Science",
+      "author": "Cramer",
+      "year": "2006"
+    },
+    {
+      "key": "2026090218461820600_cit42",
+      "doi-asserted-by": "crossref",
+      "first-page": "2011",
+      "DOI": "10.1021/ct7001418",
+      "volume": "3",
+      "author": "Marenich",
+      "year": "2007",
+      "journal-title": "J. Chem. Theory Comput."
+    },
+    {
+      "key": "2026090218461820600_cit43",
+      "doi-asserted-by": "crossref",
+      "first-page": "760",
+      "DOI": "10.1021/ar800019z",
+      "volume": "41",
+      "author": "Cramer",
+      "year": "2008",
+      "journal-title": "Acc. Chem. Res."
+    },
+    {
+      "key": "2026090218461820600_cit43b",
+      "doi-asserted-by": "publisher",
+      "author": "Cramer",
+      "journal-title": "Acc. Chem. Res.",
+      "DOI": "10.1021/ar900004j"
+    },
+    {
+      "key": "2026090218461820600_cit44",
+      "doi-asserted-by": "crossref",
+      "first-page": "8552",
+      "DOI": "10.1021/ja00022a069",
+      "volume": "113",
+      "author": "Cramer",
+      "year": "1991",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "2026090218461820600_cit45",
+      "doi-asserted-by": "crossref",
+      "first-page": "213",
+      "DOI": "10.1126/science.256.5054.213",
+      "volume": "256",
+      "author": "Cramer",
+      "year": "1992",
+      "journal-title": "Science"
+    },
+    {
+      "key": "2026090218461820600_cit46",
+      "doi-asserted-by": "crossref",
+      "first-page": "1089",
+      "DOI": "10.1002/jcc.540130907",
+      "volume": "13",
+      "author": "Cramer",
+      "year": "1992",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit47",
+      "doi-asserted-by": "crossref",
+      "first-page": "3257",
+      "DOI": "10.1021/jp973306+",
+      "volume": "102",
+      "author": "Hawkins",
+      "year": "1998",
+      "journal-title": "J. Phys. Chem. B"
+    },
+    {
+      "key": "2026090218461820600_cit48",
+      "doi-asserted-by": "crossref",
+      "first-page": "1057",
+      "DOI": "10.1021/ja00108a023",
+      "volume": "117",
+      "author": "Giesen",
+      "year": "1995",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "2026090218461820600_cit49",
+      "doi-asserted-by": "crossref",
+      "first-page": "16385",
+      "DOI": "10.1021/jp9610776",
+      "volume": "100",
+      "author": "Chambers",
+      "year": "1996",
+      "journal-title": "J. Phys. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit50",
+      "doi-asserted-by": "crossref",
+      "first-page": "9117",
+      "DOI": "10.1063/1.476521",
+      "volume": "109",
+      "author": "Zhu",
+      "year": "1998",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit51",
+      "doi-asserted-by": "crossref",
+      "first-page": "293",
+      "DOI": "10.1016/S0009-2614(98)00194-8",
+      "volume": "288",
+      "author": "Li",
+      "year": "1998",
+      "journal-title": "Chem. Phys. Lett."
+    },
+    {
+      "key": "2026090218461820600_cit52",
+      "doi-asserted-by": "crossref",
+      "first-page": "9",
+      "DOI": "10.1007/s002140050513",
+      "volume": "103",
+      "author": "Li",
+      "year": "1999",
+      "journal-title": "Theor. Chem. Acc."
+    },
+    {
+      "key": "2026090218461820600_cit53",
+      "doi-asserted-by": "crossref",
+      "first-page": "340",
+      "DOI": "10.1002/(SICI)1096-987X(20000415)21:5<340::AID-JCC2>3.0.CO;2-M",
+      "volume": "21",
+      "author": "Dolney",
+      "year": "2000",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit54",
+      "doi-asserted-by": "crossref",
+      "first-page": "6532",
+      "DOI": "10.1021/jp0496295",
+      "volume": "108",
+      "author": "Thompson",
+      "year": "2004",
+      "journal-title": "J. Phys. Chem. A"
+    },
+    {
+      "key": "2026090218461820600_cit55",
+      "doi-asserted-by": "crossref",
+      "first-page": "1133",
+      "DOI": "10.1021/ct050164b",
+      "volume": "1",
+      "author": "Kelly",
+      "year": "2005",
+      "journal-title": "J. Chem. Theory Comput."
+    },
+    {
+      "key": "2026090218461820600_cit56",
+      "unstructured": "Kelly, C. P\n          . Ph.D. Thesis, University of Minnesota, Minneapolis, 2007."
+    },
+    {
+      "key": "2026090218461820600_cit57",
+      "doi-asserted-by": "crossref",
+      "first-page": "2046",
+      "DOI": "10.1021/ct7001607",
+      "volume": "3",
+      "author": "Olson",
+      "year": "2007",
+      "journal-title": "J. Chem. Theory Comput."
+    },
+    {
+      "key": "2026090218461820600_cit58",
+      "doi-asserted-by": "crossref",
+      "first-page": "1833",
+      "DOI": "10.1063/1.1740588",
+      "volume": "23",
+      "author": "Mulliken",
+      "year": "1955",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit59",
+      "doi-asserted-by": "crossref",
+      "first-page": "365",
+      "DOI": "10.1063/1.1747632",
+      "volume": "18",
+      "author": "Lo\u0308wdin",
+      "year": "1950",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit60",
+      "doi-asserted-by": "crossref",
+      "first-page": "117",
+      "DOI": "10.1039/b206369g",
+      "volume": "5",
+      "author": "Thompson",
+      "year": "2002",
+      "journal-title": "PhysChemComm"
+    },
+    {
+      "key": "2026090218461820600_cit61",
+      "doi-asserted-by": "crossref",
+      "first-page": "422",
+      "DOI": "10.1002/jcc.540160405",
+      "volume": "16",
+      "author": "Liotard",
+      "year": "1995",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit62",
+      "volume-title": "Gaussian03, Revisions C.01, C.02, D.02, and E.01",
+      "author": "Frisch",
+      "year": "2004"
+    },
+    {
+      "key": "2026090218461820600_cit63",
+      "doi-asserted-by": "crossref",
+      "first-page": "1347",
+      "DOI": "10.1002/jcc.540141112",
+      "volume": "14",
+      "author": "Schmidt",
+      "year": "1993",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit64",
+      "doi-asserted-by": "crossref",
+      "first-page": "1167",
+      "DOI": "10.1016/B978-044451719-7/50084-6",
+      "volume-title": "Theory and Applications of Computational Chemistry: The First Forty Years",
+      "author": "Gordon",
+      "year": "2005"
+    },
+    {
+      "key": "2026090218461820600_cit66",
+      "volume-title": "NWChem, A Computational Chemistry Package for Parallel Computers, Version 4.7",
+      "author": "Bylaska",
+      "year": "2006"
+    },
+    {
+      "key": "2026090218461820600_cit67",
+      "doi-asserted-by": "crossref",
+      "first-page": "3210",
+      "DOI": "10.1063/1.474671",
+      "volume": "107",
+      "author": "Barone",
+      "year": "1997",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit68",
+      "doi-asserted-by": "crossref",
+      "first-page": "29",
+      "DOI": "10.1016/j.theochem.2005.02.029",
+      "volume": "727",
+      "author": "Soteras",
+      "year": "2005",
+      "journal-title": "J. Mol. Struct. (Theochem)"
+    },
+    {
+      "key": "2026090218461820600_cit69",
+      "doi-asserted-by": "crossref",
+      "first-page": "11322",
+      "DOI": "10.1021/jp054673l",
+      "volume": "109",
+      "author": "Shimizu",
+      "year": "2005",
+      "journal-title": "J. Phys. Chem. A"
+    },
+    {
+      "key": "2026090218461820600_cit70",
+      "doi-asserted-by": "crossref",
+      "first-page": "1769",
+      "DOI": "10.1002/jcc.20480",
+      "volume": "27",
+      "author": "Curutchet",
+      "year": "2006",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit71",
+      "doi-asserted-by": "crossref",
+      "first-page": "4034",
+      "DOI": "10.1021/jp053520v",
+      "volume": "110",
+      "author": "de O. Mendes",
+      "year": "2006",
+      "journal-title": "J. Phys. Chem. A"
+    },
+    {
+      "key": "2026090218461820600_cit72",
+      "doi-asserted-by": "crossref",
+      "first-page": "552",
+      "DOI": "10.1002/jcc.20332",
+      "volume": "27",
+      "author": "Basilevsky",
+      "year": "2006",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit73",
+      "doi-asserted-by": "crossref",
+      "first-page": "101",
+      "DOI": "10.1016/j.chemphys.2007.12.006",
+      "volume": "344",
+      "author": "Bo\u0308es",
+      "year": "2008",
+      "journal-title": "Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit74",
+      "doi-asserted-by": "crossref",
+      "DOI": "10.1007/978-1-4757-6550-2",
+      "volume-title": "Solvation Thermodynamics",
+      "author": "Ben-Naim",
+      "year": "1987"
+    },
+    {
+      "key": "2026090218461820600_cit75",
+      "first-page": "179",
+      "volume-title": "Electromagnetic Fields",
+      "author": "Wangsness",
+      "year": "1979"
+    },
+    {
+      "key": "2026090218461820600_cit76",
+      "first-page": "63",
+      "volume-title": "Free Energy Calculations in Rational Drug Design",
+      "author": "Cramer",
+      "year": "2001"
+    },
+    {
+      "key": "2026090218461820600_cit77",
+      "volume-title": "The Boundary Element Method",
+      "author": "Wrobel",
+      "year": "2002"
+    },
+    {
+      "key": "2026090218461820600_cit78",
+      "doi-asserted-by": "crossref",
+      "first-page": "1047",
+      "DOI": "10.1002/jcc.540110907",
+      "volume": "11",
+      "author": "Pascual-Ahuir",
+      "year": "1990",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit79",
+      "doi-asserted-by": "crossref",
+      "first-page": "1262",
+      "DOI": "10.1002/jcc.1083",
+      "volume": "22",
+      "author": "Pomelli",
+      "year": "2001",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit80",
+      "doi-asserted-by": "crossref",
+      "first-page": "375",
+      "DOI": "10.1002/jcc.10381",
+      "volume": "25",
+      "author": "Frediani",
+      "year": "2004",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit81",
+      "first-page": "469",
+      "volume": "2",
+      "author": "Scalmani",
+      "year": "2002",
+      "journal-title": "J. Comput. Methods Sci. Eng."
+    },
+    {
+      "key": "2026090218461820600_cit82",
+      "doi-asserted-by": "crossref",
+      "first-page": "379",
+      "DOI": "10.1016/0022-2836(71)90324-X",
+      "volume": "55",
+      "author": "Lee",
+      "year": "1971",
+      "journal-title": "J. Mol. Biol."
+    },
+    {
+      "key": "2026090218461820600_cit83",
+      "doi-asserted-by": "crossref",
+      "first-page": "2754",
+      "DOI": "10.1021/j100663a023",
+      "volume": "76",
+      "author": "Hermann",
+      "year": "1972",
+      "journal-title": "J. Phys. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit84",
+      "doi-asserted-by": "crossref",
+      "first-page": "441",
+      "DOI": "10.1021/j100785a001",
+      "volume": "68",
+      "author": "Bondi",
+      "year": "1964",
+      "journal-title": "J. Phys. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit85",
+      "volume": "699",
+      "author": "Abraham",
+      "year": "1989",
+      "journal-title": "J. Chem. Soc., Perkin Trans. 2"
+    },
+    {
+      "key": "2026090218461820600_cit86",
+      "doi-asserted-by": "crossref",
+      "first-page": "73",
+      "DOI": "10.1039/cs9932200073",
+      "volume": "22",
+      "author": "Abraham",
+      "year": "1993",
+      "journal-title": "Chem. Soc. Rev."
+    },
+    {
+      "key": "2026090218461820600_cit87",
+      "doi-asserted-by": "crossref",
+      "first-page": "660",
+      "DOI": "10.1002/poc.610061204",
+      "volume": "6",
+      "author": "Abraham",
+      "year": "1993",
+      "journal-title": "J. Phys. Org. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit88",
+      "first-page": "83",
+      "volume-title": "Quantitative Treatment of Solute/Solvent Interactions; Theoretical and Computational Chemistry Series",
+      "author": "Abraham",
+      "year": "1994"
+    },
+    {
+      "key": "2026090218461820600_cit89",
+      "volume-title": "Minnesota Solvation Database version 2009",
+      "author": "Marenich",
+      "year": "2009"
+    },
+    {
+      "key": "2026090218461820600_cit89b",
+      "volume-title": "Minnesota Solvent Descriptor Database version 1999",
+      "author": "Winget",
+      "year": "1999"
+    },
+    {
+      "key": "2026090218461820600_cit90",
+      "doi-asserted-by": "crossref",
+      "first-page": "408",
+      "DOI": "10.1021/jp065403l",
+      "volume": "111",
+      "author": "Kelly",
+      "year": "2007",
+      "journal-title": "J. Phys. Chem. B"
+    },
+    {
+      "key": "2026090218461820600_cit91",
+      "doi-asserted-by": "crossref",
+      "first-page": "7787",
+      "DOI": "10.1021/jp982638r",
+      "volume": "102",
+      "author": "Tissandier",
+      "year": "1998",
+      "journal-title": "J. Phys. Chem. A"
+    },
+    {
+      "key": "2026090218461820600_cit92",
+      "doi-asserted-by": "crossref",
+      "first-page": "9868",
+      "DOI": "10.1021/la7038976",
+      "volume": "24",
+      "author": "Fawcett",
+      "year": "2008",
+      "journal-title": "Langmuir"
+    },
+    {
+      "key": "2026090218461820600_cit93",
+      "doi-asserted-by": "crossref",
+      "first-page": "9709",
+      "DOI": "10.1021/jp802665d",
+      "volume": "112",
+      "author": "Bryantsev",
+      "year": "2008",
+      "journal-title": "J. Phys. Chem. B"
+    },
+    {
+      "key": "2026090218461820600_cit94",
+      "doi-asserted-by": "crossref",
+      "first-page": "108",
+      "DOI": "10.1063/1.1750387",
+      "volume": "7",
+      "author": "Latimer",
+      "year": "1939",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit95",
+      "doi-asserted-by": "crossref",
+      "first-page": "3596",
+      "DOI": "10.1021/jp9701404",
+      "volume": "101",
+      "author": "Hyun",
+      "year": "1997",
+      "journal-title": "J. Phys. Chem. B"
+    },
+    {
+      "key": "2026090218461820600_cit96",
+      "doi-asserted-by": "crossref",
+      "first-page": "43",
+      "DOI": "10.1063/1.1480445",
+      "volume": "117",
+      "author": "Cossi",
+      "year": "2002",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit97",
+      "doi-asserted-by": "crossref",
+      "first-page": "225",
+      "DOI": "10.1016/S0009-2614(99)00714-9",
+      "volume": "310",
+      "author": "Babu",
+      "year": "1999",
+      "journal-title": "Chem. Phys. Lett."
+    },
+    {
+      "key": "2026090218461820600_cit98",
+      "doi-asserted-by": "crossref",
+      "first-page": "364",
+      "DOI": "10.1021/ct0502763",
+      "volume": "2",
+      "author": "Zhao",
+      "year": "2006",
+      "journal-title": "J. Chem. Theory Comput."
+    },
+    {
+      "key": "2026090218461820600_cit99",
+      "volume-title": "Ab Initio Molecular Orbital Theory;",
+      "author": "Hehre",
+      "year": "1986"
+    },
+    {
+      "key": "2026090218461820600_cit100",
+      "unstructured": "Jaguar 6.5, Release 112\n          ; Schro\u0308dinger, Inc.: Portland, OR,\n          2005."
+    },
+    {
+      "key": "2026090218461820600_cit101",
+      "doi-asserted-by": "crossref",
+      "first-page": "43",
+      "DOI": "10.1016/S0378-3812(00)00357-5",
+      "volume": "172",
+      "author": "Klamt",
+      "year": "2000",
+      "journal-title": "Fluid Phase Equilib."
+    },
+    {
+      "key": "2026090218461820600_cit102",
+      "doi-asserted-by": "crossref",
+      "first-page": "65",
+      "DOI": "10.1016/0009-2614(95)00898-E",
+      "volume": "244",
+      "author": "Stefanovich",
+      "year": "1995",
+      "journal-title": "Chem. Phys. Lett."
+    },
+    {
+      "key": "2026090218461820600_cit103",
+      "doi-asserted-by": "crossref",
+      "first-page": "281",
+      "DOI": "10.1007/BF01127507",
+      "volume": "93",
+      "author": "Easton",
+      "year": "1996",
+      "journal-title": "Theor. Chim. Acta"
+    },
+    {
+      "key": "2026090218461820600_cit104",
+      "doi-asserted-by": "crossref",
+      "first-page": "192",
+      "DOI": "10.1007/s002140050323",
+      "volume": "99",
+      "author": "Li",
+      "year": "1998",
+      "journal-title": "Theor. Chem. Acc."
+    },
+    {
+      "key": "2026090218461820600_cit105",
+      "doi-asserted-by": "crossref",
+      "first-page": "1007",
+      "DOI": "10.1063/1.456153",
+      "volume": "90",
+      "author": "Dunning",
+      "year": "1989",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit106",
+      "doi-asserted-by": "crossref",
+      "first-page": "3098",
+      "DOI": "10.1103/PhysRevA.38.3098",
+      "volume": "38",
+      "author": "Becke",
+      "year": "1988",
+      "journal-title": "Phys. Rev. A"
+    },
+    {
+      "key": "2026090218461820600_cit107",
+      "doi-asserted-by": "crossref",
+      "first-page": "785",
+      "DOI": "10.1103/PhysRevB.37.785",
+      "volume": "37",
+      "author": "Lee",
+      "year": "1988",
+      "journal-title": "Phys. Rev. B"
+    },
+    {
+      "key": "2026090218461820600_cit108",
+      "doi-asserted-by": "crossref",
+      "first-page": "11623",
+      "DOI": "10.1021/j100096a001",
+      "volume": "98",
+      "author": "Stephens",
+      "year": "1994",
+      "journal-title": "J. Phys. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit109",
+      "volume-title": "MN-GSM, version 2008",
+      "author": "Olson",
+      "year": "2008"
+    },
+    {
+      "key": "2026090218461820600_cit110",
+      "doi-asserted-by": "crossref",
+      "first-page": "664",
+      "DOI": "10.1063/1.475428",
+      "volume": "108",
+      "author": "Adamo",
+      "year": "1998",
+      "journal-title": "J. Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit111",
+      "doi-asserted-by": "crossref",
+      "first-page": "616",
+      "DOI": "10.1002/jcc.540100504",
+      "volume": "10",
+      "author": "Floris",
+      "year": "1989",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit112",
+      "doi-asserted-by": "crossref",
+      "first-page": "784",
+      "DOI": "10.1002/jcc.540120703",
+      "volume": "12",
+      "author": "Floris",
+      "year": "1991",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit113",
+      "doi-asserted-by": "crossref",
+      "first-page": "11",
+      "DOI": "10.1016/0301-0104(93)80036-9",
+      "volume": "169",
+      "author": "Floris",
+      "year": "1993",
+      "journal-title": "Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit114",
+      "doi-asserted-by": "crossref",
+      "first-page": "3266",
+      "DOI": "10.1107/S0567740878010638",
+      "volume": "B34",
+      "author": "Caillet",
+      "year": "1978",
+      "journal-title": "Acta Crystallogr."
+    },
+    {
+      "key": "2026090218461820600_cit115",
+      "doi-asserted-by": "crossref",
+      "first-page": "151",
+      "DOI": "10.1007/978-94-015-6918-7_10",
+      "volume-title": "Quantum Theory of Chemical Reactions",
+      "author": "Claverie",
+      "year": "1982"
+    },
+    {
+      "key": "2026090218461820600_cit116",
+      "doi-asserted-by": "crossref",
+      "first-page": "24",
+      "DOI": "10.1021/ja00235a003",
+      "volume": "109",
+      "author": "Vigne\u0301-Maeder",
+      "year": "1987",
+      "journal-title": "J. Am. Chem. Soc."
+    },
+    {
+      "key": "2026090218461820600_cit117",
+      "doi-asserted-by": "crossref",
+      "first-page": "1840",
+      "DOI": "10.1021/j100803a024",
+      "volume": "67",
+      "author": "Pierotti",
+      "year": "1963",
+      "journal-title": "J. Phys. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit118",
+      "doi-asserted-by": "crossref",
+      "first-page": "717",
+      "DOI": "10.1021/cr60304a002",
+      "volume": "76",
+      "author": "Pierotti",
+      "year": "1976",
+      "journal-title": "Chem. Rev."
+    },
+    {
+      "key": "2026090218461820600_cit119",
+      "first-page": "69",
+      "volume-title": "Intermolecular Interactions: From Diatomics to Biomolecules",
+      "author": "Claverie",
+      "year": "1978"
+    },
+    {
+      "key": "2026090218461820600_cit120",
+      "doi-asserted-by": "crossref",
+      "first-page": "237",
+      "DOI": "10.1007/s00214-003-0541-4",
+      "volume": "111",
+      "author": "Barone",
+      "year": "2004",
+      "journal-title": "Theor. Chem. Acc."
+    },
+    {
+      "key": "2026090218461820600_cit121",
+      "doi-asserted-by": "crossref",
+      "first-page": "446",
+      "DOI": "10.1002/jcc.540150408",
+      "volume": "15",
+      "author": "Bachs",
+      "year": "1994",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit122",
+      "doi-asserted-by": "crossref",
+      "first-page": "847",
+      "DOI": "10.1002/jcc.540150806",
+      "volume": "15",
+      "author": "Luque",
+      "year": "1994",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit123",
+      "doi-asserted-by": "crossref",
+      "first-page": "563",
+      "DOI": "10.1002/jcc.540160505",
+      "volume": "16",
+      "author": "Orozco",
+      "year": "1995",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit124",
+      "doi-asserted-by": "crossref",
+      "first-page": "1180",
+      "DOI": "10.1002/jcc.1076",
+      "volume": "22",
+      "author": "Curutchet",
+      "year": "2001",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit125",
+      "doi-asserted-by": "crossref",
+      "first-page": "4269",
+      "DOI": "10.1021/jp9529331",
+      "volume": "100",
+      "author": "Luque",
+      "year": "1996",
+      "journal-title": "J. Phys. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit126",
+      "doi-asserted-by": "crossref",
+      "first-page": "806",
+      "DOI": "10.1002/(SICI)1096-987X(199605)17:7<806::AID-JCC5>3.0.CO;2-W",
+      "volume": "17",
+      "author": "Luque",
+      "year": "1996",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit127",
+      "doi-asserted-by": "crossref",
+      "first-page": "3565",
+      "DOI": "10.1021/jp047197s",
+      "volume": "109",
+      "author": "Curutchet",
+      "year": "2005",
+      "journal-title": "J. Phys. Chem. B"
+    },
+    {
+      "key": "2026090218461820600_cit128",
+      "doi-asserted-by": "crossref",
+      "first-page": "244",
+      "DOI": "10.1016/0009-2614(94)01044-7",
+      "volume": "229",
+      "author": "Amovilli",
+      "year": "1994",
+      "journal-title": "Chem. Phys. Lett."
+    },
+    {
+      "key": "2026090218461820600_cit129",
+      "doi-asserted-by": "crossref",
+      "first-page": "1051",
+      "DOI": "10.1021/jp9621991",
+      "volume": "101",
+      "author": "Amovilli",
+      "year": "1997",
+      "journal-title": "J. Phys. Chem. B"
+    },
+    {
+      "key": "2026090218461820600_cit130",
+      "doi-asserted-by": "crossref",
+      "first-page": "289",
+      "DOI": "10.1016/0009-2614(93)85403-B",
+      "volume": "203",
+      "author": "Tun\u0303o\u0301n",
+      "year": "1993",
+      "journal-title": "Chem. Phys. Lett."
+    },
+    {
+      "key": "2026090218461820600_cit131",
+      "doi-asserted-by": "crossref",
+      "first-page": "15830",
+      "DOI": "10.1021/jp031189e",
+      "volume": "108",
+      "author": "Alexandrovsky",
+      "year": "2004",
+      "journal-title": "J. Phys. Chem. B"
+    },
+    {
+      "key": "2026090218461820600_cit132",
+      "doi-asserted-by": "crossref",
+      "first-page": "490",
+      "DOI": "10.1002/(SICI)1096-987X(199604)17:5/6<490::AID-JCC1>3.0.CO;2-P",
+      "volume": "17",
+      "author": "Halgren",
+      "year": "1996",
+      "journal-title": "J. Comput. Chem."
+    },
+    {
+      "key": "2026090218461820600_cit133",
+      "doi-asserted-by": "crossref",
+      "first-page": "142",
+      "DOI": "10.1016/j.chemphys.2006.08.028",
+      "volume": "331",
+      "author": "Bo\u0308es",
+      "year": "2006",
+      "journal-title": "Chem. Phys."
+    },
+    {
+      "key": "2026090218461820600_cit134",
+      "doi-asserted-by": "crossref",
+      "first-page": "362",
+      "DOI": "10.1016/j.cplett.2007.01.063",
+      "volume": "436",
+      "author": "Bo\u0308es",
+      "year": "2007",
+      "journal-title": "Chem. Phys. Lett."
+    },
+    {
+      "key": "2026090218461820600_cit135",
+      "doi-asserted-by": "crossref",
+      "first-page": "2061",
+      "DOI": "10.1021/jp963080v",
+      "volume": "101",
+      "author": "Giesen",
+      "year": "1997",
+      "journal-title": "J. Phys. Chem. B"
+    },
+    {
+      "key": "2026090218461820600_cit136",
+      "volume-title": "GESOL-version 2008",
+      "author": "Marenich",
+      "year": "2008"
+    }
+  ],
+  "container-title": [
+    "The Journal of Physical Chemistry B"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://pubs.acs.org/doi/pdf/10.1021/jp810292n",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "unspecified"
+    },
+    {
+      "URL": "https://pubs.acs.org/jpcbfk/article-pdf/113/18/6378/15003106/jp810292n.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "syndication"
+    },
+    {
+      "URL": "https://pubs.acs.org/jpcbfk/article-pdf/113/18/6378/15003106/jp810292n.pdf",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2026,
+        9,
+        2
+      ]
+    ],
+    "date-time": "2026-09-02T22:46:37Z",
+    "timestamp": 1788389197000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://pubs.acs.org/jpcbfk/article/113/18/6378/1427431/Universal-Solvation-Model-Based-on-Solute-Electron"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2009,
+        4,
+        14
+      ]
+    ]
+  },
+  "references-count": 137,
+  "journal-issue": {
+    "issue": "18",
+    "published-online": {
+      "date-parts": [
+        [
+          2009,
+          4,
+          14
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2009,
+          5,
+          7
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1021/jp810292n",
+  "relation": {
+    "has-part": [
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1021/jp810292n.s001",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1021/jp810292n.s002",
+        "asserted-by": "subject"
+      },
+      {
+        "id-type": "doi",
+        "id": "https://doi.org/10.1021/jp810292n.s003",
+        "asserted-by": "subject"
+      }
+    ]
+  },
+  "ISSN": [
+    "1520-6106",
+    "1520-5207"
+  ],
+  "issn-type": [
+    {
+      "value": "1520-6106",
+      "type": "print"
+    },
+    {
+      "value": "1520-5207",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2009,
+        4,
+        14
+      ]
+    ]
+  }
+}

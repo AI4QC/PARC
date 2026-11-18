@@ -1,0 +1,94 @@
+{
+  "settings": {
+    "xc": "b3lypg",
+    "basis": "6-31g(2df,p)",
+    "density_fit": true,
+    "conv_tol": 1e-10,
+    "SMD_solvent": "benzene",
+    "geometry": "fixed published gas TS",
+    "pyscf": "2.15.0",
+    "gpu4pyscf": "1.9.2"
+  },
+  "rows": [
+    {
+      "name": "rxn9_path1_TS_conf0",
+      "reaction": 9,
+      "path": 1,
+      "grid_level": 3,
+      "solvent": "gas",
+      "energy_hartree": -425.338887821459,
+      "converged": true,
+      "seconds": 18.296218545990996
+    },
+    {
+      "name": "rxn9_path1_TS_conf0",
+      "reaction": 9,
+      "path": 1,
+      "grid_level": 3,
+      "solvent": "benzene",
+      "energy_hartree": -425.3504207243757,
+      "converged": true,
+      "seconds": 12.336354707018472
+    },
+    {
+      "name": "rxn9_path2_TS_conf0",
+      "reaction": 9,
+      "path": 2,
+      "grid_level": 3,
+      "solvent": "gas",
+      "energy_hartree": -425.33912946129215,
+      "converged": true,
+      "seconds": 2.2459659359883517
+    },
+    {
+      "name": "rxn9_path2_TS_conf0",
+      "reaction": 9,
+      "path": 2,
+      "grid_level": 3,
+      "solvent": "benzene",
+      "energy_hartree": -425.35032197509065,
+      "converged": true,
+      "seconds": 4.288648092013318
+    },
+    {
+      "name": "rxn9_path1_TS_conf0",
+      "reaction": 9,
+      "path": 1,
+      "grid_level": 5,
+      "solvent": "gas",
+      "energy_hartree": -425.3388932807693,
+      "converged": true,
+      "seconds": 4.497456661018077
+    },
+    {
+      "name": "rxn9_path1_TS_conf0",
+      "reaction": 9,
+      "path": 1,
+      "grid_level": 5,
+      "solvent": "benzene",
+      "energy_hartree": -425.35042607444745,
+      "converged": true,
+      "seconds": 6.324600564024877
+    },
+    {
+      "name": "rxn9_path2_TS_conf0",
+      "reaction": 9,
+      "path": 2,
+      "grid_level": 5,
+      "solvent": "gas",
+      "energy_hartree": -425.3391155591239,
+      "converged": true,
+      "seconds": 4.189474227023311
+    },
+    {
+      "name": "rxn9_path2_TS_conf0",
+      "reaction": 9,
+      "path": 2,
+      "grid_level": 5,
+      "solvent": "benzene",
+      "energy_hartree": -425.35030831321035,
+      "converged": true,
+      "seconds": 6.193923453043681
+    }
+  ]
+}

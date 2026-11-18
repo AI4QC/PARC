@@ -1,0 +1,8 @@
+reaction,path,B3LYP_electronic_barrier_kcal,PARC_electronic_barrier_kcal,delta_PARC_minus_B3LYP_kcal,structures
+8,1,17.856034970783742,17.043695801469394,-0.8123391693143489,rxn8_path1_TS_conf0;rxn8_path1_reactant1_conf0;rxn8_path1_reactant2_conf0
+8,2,15.93979171960978,14.145647526132962,-1.7941441934768196,rxn8_path2_TS_conf0;rxn8_path2_reactant1_conf0;rxn8_path2_reactant2_conf0
+9,1,14.830745280316924,10.350683731779206,-4.4800615485377175,rxn9_path1_TS_conf0;rxn9_path1_reactant1_conf0;rxn9_path1_reactant2_conf0
+9,2,14.554241388196171,11.067007122983544,-3.4872342652126296,rxn9_path2_TS_conf0;rxn9_path2_reactant1_conf0;rxn9_path2_reactant2_conf0
+10,1,16.83391365390748,14.235527111837046,-2.5983865420704344,rxn10_path1_TS_conf0;rxn10_path1_reactant1_conf0;rxn10_path1_reactant2_conf0
+10,2,16.47657085379671,14.407118910504884,-2.069451943291826,rxn10_path2_TS_conf0;rxn10_path2_reactant1_conf0;rxn10_path2_reactant2_conf0
+13,1,13.137428534846558,12.445822369951443,-0.6916061648951128,rxn13_TS_conf0;rxn13_reactant1_conf0;rxn13_reactant2_conf0

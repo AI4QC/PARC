@@ -1,0 +1,7 @@
+run,PARC_best_epoch,UniMol2_best_epoch
+random,100.0,97
+fold1,99.0,98
+fold2,100.0,98
+fold3,100.0,89
+fold4,100.0,95
+fold5,100.0,100

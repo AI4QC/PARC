@@ -1,0 +1,62 @@
+[
+  {
+    "cohort": "primary_Diels_Alder",
+    "use": "frozen_primary_published_compilation",
+    "n_reactions": 3,
+    "n_conditions": 46,
+    "delta_condition_MAE_kcal": -2.021142478806641,
+    "delta_reaction_balanced_MAE_kcal": -2.68188532952194,
+    "reaction_balanced_delta_bootstrap95": [
+      -3.61824341454315,
+      -1.8679878018884215
+    ],
+    "condition_weighted_delta_cluster_bootstrap95": [
+      -3.7277111074659746,
+      -1.754265932527121
+    ],
+    "bootstrap_resamples": 27,
+    "bootstrap_interpretation": "descriptive; very few independent reactions",
+    "conditions_PARC_better": 46,
+    "reactions_PARC_better": 3
+  },
+  {
+    "cohort": "source_audited_expanded",
+    "use": "posthoc_source_admission_published_compilation",
+    "n_reactions": 4,
+    "n_conditions": 65,
+    "delta_condition_MAE_kcal": -1.2281851829553594,
+    "delta_reaction_balanced_MAE_kcal": -1.8385124559176766,
+    "reaction_balanced_delta_bootstrap95": [
+      -3.4154211997376276,
+      -0.06429488200365707
+    ],
+    "condition_weighted_delta_cluster_bootstrap95": [
+      -3.3582576438514433,
+      0.31534652123080303
+    ],
+    "bootstrap_resamples": 256,
+    "bootstrap_interpretation": "descriptive; very few independent reactions",
+    "conditions_PARC_better": 46,
+    "reactions_PARC_better": 3
+  },
+  {
+    "cohort": "published_coverage_including_R12",
+    "use": "provisional_sensitivity_includes_quarantined_R12",
+    "n_reactions": 5,
+    "n_conditions": 71,
+    "delta_condition_MAE_kcal": -1.089854440357801,
+    "delta_reaction_balanced_MAE_kcal": -1.3890642438443257,
+    "reaction_balanced_delta_bootstrap95": [
+      -2.8703334855616234,
+      0.0922049978729713
+    ],
+    "condition_weighted_delta_cluster_bootstrap95": [
+      -2.3698694319737283,
+      0.45641100851515704
+    ],
+    "bootstrap_resamples": 3125,
+    "bootstrap_interpretation": "descriptive; very few independent reactions",
+    "conditions_PARC_better": 46,
+    "reactions_PARC_better": 3
+  }
+]

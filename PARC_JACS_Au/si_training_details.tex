@@ -1,0 +1,20 @@
+
+Measured PARC validation histories are plotted in Figure~\ref{fig:S3}a--c. The energy metric is the total-energy MAE per structure in eV; barrier errors are in kcal~mol$^{-1}$. The epoch-10 barrier values were evaluated retrospectively. Continuous barrier monitoring began at the recorded continuation point near epochs 13--14, and no values are supplied for unmeasured early epochs. The patience-20 condition did not stop any run before the 100-epoch limit.
+
+Uni-Mol2 uses the 84M backbone and source revisions associated with the archived September 11 experiment. Fine-tuning on the rRDB7 F12a targets starts from the official pretrained weights. It predicts the F12a electronic forward barrier from the transition-state geometry, with a separate training-set target mean and standard deviation for each split. This initialization is distinct from the historical RDB7 dE0-fine-tuned checkpoint. The initialization file and SHA256 are documented in \path{training/unimol_initialization.json}.
+
+Uni-Mol2 training uses Adam with learning rate $10^{-4}$, $\beta_1=0.9$, $\beta_2=0.99$, and $\epsilon=10^{-6}$. Batches contain 16 reactions, with two-batch gradient accumulation, normalized smooth-L1 loss, and gradient-norm clipping at 1. Mixed precision uses FP16 autocasting with FP32 master weights. The learning-rate schedule uses a 6\% warm-up fraction and a $10^{-6}$ floor. Seed 0 is used. Each run has a 100-epoch maximum and validation-based early stopping with patience 20 and minimum improvement 0.001 kcal~mol$^{-1}$. All six runs reached 100 epochs; selected checkpoints and validation scores are listed in Table~\ref{tab:unimol-selection}, and the measured histories are in Figure~\ref{fig:S3}d.
+\begin{table}[!htbp]\centering
+
+\caption{Selected Uni-Mol2 checkpoints. Validation MAEs refer to forward electronic barriers in kcal~mol$^{-1}$.}
+\label{tab:unimol-selection}
+\begin{tabular}{lrrr}\toprule
+Run & Epoch & Validation reactions & MAE \\\midrule
+Random & 97 & 1,190 & 5.58304 \\
+Fold1 & 98 & 1,168 & 6.13820 \\
+Fold2 & 98 & 1,157 & 6.47108 \\
+Fold3 & 89 & 1,166 & 5.30780 \\
+Fold4 & 95 & 1,085 & 5.70860 \\
+Fold5 & 100 & 1,207 & 6.10869 \\
+\bottomrule\end{tabular}
+\end{table}

@@ -7,6 +7,37 @@ Read this before comparing numbers against an older clone. The geometry set was
 replaced wholesale once, two data files spent time truncated to placeholders,
 and the top-level layout has been regrouped.
 
+## 2026-11-15 — manuscript retitled, F12a results are the reported ones
+
+The manuscript is now *Fast Reaction Energetics and Pathway Ranking at
+Coupled-Cluster Accuracy* and lives in `PARC_JACS_Au/` (JACS Au template).
+`paper/` holds the September draft and is no longer updated.
+
+**Headline numbers changed.** PARC was retrained to 100 epochs on CCSD(T)-F12a
+total energies (`experiments/uma_unimol2_rawbarrier/f12a_100epoch_2026-11-13/`).
+Forward and backward barrier MAEs on the 1 192-reaction test split are now 0.59
+and 0.63 kcal/mol; the earlier model gave 0.84 and 0.88 (0.85 and 0.89 when
+rescored against F12a). Reactant-grouped five-fold cross-validation over 11 916
+reactions gives 0.72 and 0.73.
+
+Added since September:
+
+* Figure 5 and SI Section S12: comparison with experimental solution-phase rate
+  constants (four reactions, 65 conditions), a Diels–Alder *endo*/*exo*
+  application, and single-point timings on one GPU. Data and scripts are in
+  `PARC_JACS_Au/figure_source_data/experimental/`. The DFT comparison covers
+  B3LYP, BVP86, ωB97X-D and ωB97X-D3.
+* SI Figures S1–S7, complete baseline and per-fold tables, and the six recovered
+  training configurations.
+* Figure 2 has six panels (d was split into d and e; the old e is f). Source
+  data files were renamed to match: `fig2d.csv`, `fig2e.csv`, `fig2f.csv`.
+* Plotting scripts for Figures 1–4 and the SI figures are in
+  `PARC_JACS_Au/figure_source_data/main_figure_scripts/`.
+* SI figures are numbered in the order the main text cites them. Old → new:
+  S2 → S5, S3 → S4, S4 → S7, S5 (`FigDFT.pdf`) → S6, S6 → S3, S7 → S2; S1 is
+  unchanged. Figure files and source data were renamed to match
+  (`figS2a/b.csv` → `figS5a/b.csv`, `figS3.csv` → `figS4.csv`).
+
 ## 2026-09-22 — top-level layout regrouped
 
 Twelve top-level entries became seven directories. **Directories moved; no file

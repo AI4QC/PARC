@@ -1,0 +1,89 @@
+{
+  "n_reactions": 4,
+  "n_conditions": 65,
+  "n_paths": 7,
+  "n_PARCreaction_improved_vs_B3": 3,
+  "MAE": {
+    "B3LYP": 3.757972058869233,
+    "BVP86": 2.97173160184886,
+    "CBS-QB3": 2.4117579442730714,
+    "DLPNO-CCSD(T)-F12_SinglePoint": 1.7701890804620406,
+    "PARC": 1.919859261764934,
+    "wB97XD": 3.137523742858738,
+    "wB97XD3": 4.467620289630751
+  },
+  "R_kcal": 0.0019872042586408316,
+  "T_selectivity": 353.15,
+  "selectivity": [
+    {
+      "reaction": 9,
+      "method": "B3LYP",
+      "correction": "Common correction",
+      "temperature_K": 353.15,
+      "endo_fraction": 0.5110782157310687,
+      "exo_fraction": 0.4889217842689313,
+      "experiment_endo_fraction": 0.79,
+      "gap_exo_minus_endo_kcal": 0.03110302364189229,
+      "absolute_fraction_error": 0.2789217842689313,
+      "experiment_doi": "10.1039/D0SC04553E",
+      "experiment_solvent": "benzene",
+      "experiment_table_product": "4CPD",
+      "source": "Chung2023 gas Arrhenius",
+      "differential_solvation_kcal": 0.0
+    },
+    {
+      "reaction": 9,
+      "method": "PARC",
+      "correction": "Common correction",
+      "temperature_K": 353.15,
+      "endo_fraction": 0.811386562086122,
+      "exo_fraction": 0.18861343791387797,
+      "experiment_endo_fraction": 0.79,
+      "gap_exo_minus_endo_kcal": 1.02393030696698,
+      "absolute_fraction_error": 0.021386562086121996,
+      "experiment_doi": "10.1039/D0SC04553E",
+      "experiment_solvent": "benzene",
+      "experiment_table_product": "4CPD",
+      "source": "Chung2023 gas Arrhenius + frozen PARC electronic shift",
+      "differential_solvation_kcal": 0.0
+    },
+    {
+      "reaction": 9,
+      "method": "B3LYP",
+      "correction": "SMD benzene",
+      "temperature_K": 353.15,
+      "endo_fraction": 0.5862227978446054,
+      "exo_fraction": 0.4137772021553946,
+      "experiment_endo_fraction": 0.79,
+      "gap_exo_minus_endo_kcal": 0.24448108900247553,
+      "absolute_fraction_error": 0.20377720215539463,
+      "experiment_doi": "10.1039/D0SC04553E",
+      "experiment_solvent": "benzene",
+      "experiment_table_product": "4CPD",
+      "source": "Chung2023 gas Arrhenius + fixed-TS SMD benzene-minus-gas correction",
+      "differential_solvation_kcal": 0.21337806536058324
+    },
+    {
+      "reaction": 9,
+      "method": "PARC",
+      "correction": "SMD benzene",
+      "temperature_K": 353.15,
+      "endo_fraction": 0.853597126299313,
+      "exo_fraction": 0.14640287370068705,
+      "experiment_endo_fraction": 0.79,
+      "gap_exo_minus_endo_kcal": 1.2373083723275633,
+      "absolute_fraction_error": 0.06359712629931291,
+      "experiment_doi": "10.1039/D0SC04553E",
+      "experiment_solvent": "benzene",
+      "experiment_table_product": "4CPD",
+      "source": "Chung2023 gas Arrhenius + frozen PARC electronic shift + fixed-TS SMD benzene-minus-gas correction",
+      "differential_solvation_kcal": 0.21337806536058324
+    }
+  ],
+  "source_data_sha256": {
+    "results/electronic_barriers.csv": "59b6bf0f07ecbb42593561448446501ce85af62af50e07ed94fb7fab20eb0645",
+    "results/parc_structure_predictions.csv": "c07eb4c115ff30d42f6af500627f2be1cab42123f89aede9bd22106063fac034",
+    "results/published_methods_metrics.csv": "8532f952154defc53762d568ddde67328b00acc45cde7f1bd57d072d6759c57d",
+    "results/condition_predictions_source_audited.csv": "abecab2336311b039e88b4a4d20bd519301c8daf84b0607e944cf134e1357a81"
+  }
+}

@@ -1,0 +1,16 @@
+
+The archived \texttt{READY.json} records and the resolved continuation configurations have been recovered for all six runs. Their element references and normalizer scales agree exactly. Reconstructed per-run manifests reproduce the original SHA256 hashes recorded at data preparation. The checks establish agreement between the archived preparation records and the resolved configurations used for training. Table~\ref{tab:normalizer-values} reports the numerical values used by the models. The full 100-element arrays and full-precision values are provided in \path{training/resolved/}. Absolute machine-specific experiment-root prefixes in the portable configuration copies are replaced by \texttt{<EXPERIMENT\_ROOT>}; numerical settings are unchanged.
+\begin{table}[!htbp]\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{Element reference energies in eV and normalizer scale $s$ for each run. Values are rounded only for display; the archived configurations retain full precision.}
+\label{tab:normalizer-values}
+\begin{tabular}{lrrrrr}\toprule
+Run & $e_{\rm H}$ & $e_{\rm C}$ & $e_{\rm N}$ & $e_{\rm O}$ & $s$ \\\midrule
+Random & -16.63164471 & -1034.33206946 & -1487.89555523 & -2044.93454422 & 98.87815095 \\
+Fold1 & -16.63252871 & -1034.33137514 & -1487.90275811 & -2044.92985232 & 98.98298695 \\
+Fold2 & -16.63782215 & -1034.31590231 & -1487.88641241 & -2044.94006279 & 100.05213529 \\
+Fold3 & -16.65426066 & -1034.28859481 & -1487.91662456 & -2044.92928905 & 99.50142165 \\
+Fold4 & -16.61152133 & -1034.37933173 & -1487.84526749 & -2044.92974183 & 96.85840679 \\
+Fold5 & -16.62418075 & -1034.34462508 & -1487.92200870 & -2044.93680478 & 98.24431032 \\
+\bottomrule\end{tabular}
+\end{table}

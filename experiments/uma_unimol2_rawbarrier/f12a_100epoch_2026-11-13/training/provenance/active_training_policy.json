@@ -1,0 +1,17 @@
+{
+  "max_epochs": 100,
+  "patience_epochs": 20,
+  "min_delta_kcal_mol": 0.001,
+  "monitor": "mean_forward_backward_validation_barrier_mae",
+  "lr": "original scheduler retained; current floor 1e-6",
+  "phase": "extend100_stop20_20261111_161004",
+  "runs": [
+    "random",
+    "fold1",
+    "fold2",
+    "fold3",
+    "fold4",
+    "fold5"
+  ],
+  "updated_unix": 1794384885.2319245
+}

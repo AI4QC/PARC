@@ -1,0 +1,34 @@
+{
+  "n_reactions": 11916,
+  "n_structures": 39511,
+  "archived_test_reactions_compared": 1192,
+  "unit": "kcal/mol",
+  "source_checkpoint_sha256": "07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a",
+  "archived_reproduction": {
+    "pred_R": {
+      "mean_abs_difference": 3.4891998182611864e-06,
+      "max_abs_difference": 2.199225127696991e-05
+    },
+    "pred_TS": {
+      "mean_abs_difference": 8.052360010958407e-06,
+      "max_abs_difference": 5.4980540880933404e-05
+    },
+    "pred_P_sum": {
+      "mean_abs_difference": 5.142633693707613e-06,
+      "max_abs_difference": 4.398447345010936e-05
+    },
+    "pred_forward": {
+      "mean_abs_difference": 9.384944091436698e-06,
+      "max_abs_difference": 5.498059908859432e-05
+    },
+    "pred_backward": {
+      "mean_abs_difference": 1.0351911631023306e-05,
+      "max_abs_difference": 5.498059909214703e-05
+    }
+  },
+  "new_PARC_gap_AUC": 0.8767958858184423,
+  "root_cause": "Pretrained omol inference must use molecular spin multiplicity=1; the diagnostic spin=0 input caused the discrepancy. Controlled weight/geometry/runtime experiment and complete archived-cohort replay reproduce the original baseline.",
+  "PARC_conditioning": "Fine-tuned checkpoints retain spin=0 as used in training and their validated evaluation. They must not be switched to spin=1 at inference.",
+  "manuscript_baseline": "Original pretrained UMA is numerically reproduced; retain its manuscript role, with current F12a PARC.",
+  "manuscript_changed": false
+}

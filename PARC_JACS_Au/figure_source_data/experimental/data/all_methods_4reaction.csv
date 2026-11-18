@@ -1,0 +1,8 @@
+cohort,method,method_label,category,solvation,ensemble,n_reactions,n_conditions,condition_weighted_MAE_kcal,reaction_balanced_MAE_kcal,label
+source_audited_expanded,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP,with_energy_files,4,65,3.618269025311801,3.757972058869233,B3LYP
+source_audited_expanded,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP,with_energy_files,4,65,2.9897218892779467,2.97173160184886,BVP86
+source_audited_expanded,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP,with_energy_files,4,65,2.435791055436796,2.4117579442730714,
+source_audited_expanded,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP,with_energy_files,4,65,1.804550671318223,1.7701890804620406,
+source_audited_expanded,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP,with_energy_files,4,65,2.3902143394261786,1.919859261764934,PARC
+source_audited_expanded,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP,with_energy_files,4,65,2.988646742169097,3.137523742858738,ωB97X-D
+source_audited_expanded,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP,with_energy_files,4,65,4.3658385019487005,4.467620289630751,ωB97X-D3

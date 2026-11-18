@@ -1,0 +1,127 @@
+cohort,method,method_label,category,solvation,ensemble,n_reactions,n_conditions,condition_weighted_MAE_kcal,reaction_balanced_MAE_kcal
+primary_Diels_Alder,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP,with_energy_files,3,46,4.247511669872208,4.3123495902266
+primary_Diels_Alder,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP,without_energy_files,3,46,4.267910198652434,4.31788170859794
+primary_Diels_Alder,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP-G16,with_energy_files,3,46,3.8829984899796215,4.080572635162582
+primary_Diels_Alder,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP-G16,without_energy_files,3,46,4.047438235623135,4.171822833594904
+primary_Diels_Alder,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVPD-FINE,with_energy_files,3,46,4.214718251774847,4.462830467375103
+primary_Diels_Alder,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVPD-FINE,without_energy_files,3,46,4.261853101404308,4.489439344606393
+primary_Diels_Alder,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP,with_energy_files,3,46,0.7395262511116872,1.149787482255868
+primary_Diels_Alder,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP,without_energy_files,3,46,0.7840292045223329,1.1575388559095754
+primary_Diels_Alder,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP-G16,with_energy_files,3,46,0.5418450374557403,0.9828568588871152
+primary_Diels_Alder,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP-G16,without_energy_files,3,46,0.6502351622473966,1.043313287612399
+primary_Diels_Alder,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVPD-FINE,with_energy_files,3,46,0.7138671942432594,1.3125739743419391
+primary_Diels_Alder,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVPD-FINE,without_energy_files,3,46,0.7880356534856424,1.3408254780531104
+primary_Diels_Alder,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP,with_energy_files,3,46,2.6193623321314865,2.5518921480598267
+primary_Diels_Alder,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP,without_energy_files,3,46,2.6021971360322804,2.5664386814097413
+primary_Diels_Alder,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP-G16,with_energy_files,3,46,3.021994593061544,2.8940176981775303
+primary_Diels_Alder,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP-G16,without_energy_files,3,46,2.841537742978212,2.7688329983236613
+primary_Diels_Alder,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVPD-FINE,with_energy_files,3,46,2.681139800384358,2.4335893420595465
+primary_Diels_Alder,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVPD-FINE,without_energy_files,3,46,2.639993463605756,2.434691692955887
+primary_Diels_Alder,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP,with_energy_files,3,46,1.4969892646894538,1.5105277658797451
+primary_Diels_Alder,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP,without_energy_files,3,46,1.5002715424302224,1.498155666874155
+primary_Diels_Alder,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP-G16,with_energy_files,3,46,1.0814887711115673,1.1604828529519224
+primary_Diels_Alder,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP-G16,without_energy_files,3,46,1.273864561246584,1.303067566648947
+primary_Diels_Alder,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVPD-FINE,with_energy_files,3,46,1.3798280593856271,1.5576268170659322
+primary_Diels_Alder,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVPD-FINE,without_energy_files,3,46,1.4175243698789914,1.5631790909509071
+primary_Diels_Alder,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP,with_energy_files,3,46,2.2265859472289047,1.6310232527011053
+primary_Diels_Alder,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP,without_energy_files,3,46,2.2470257298376004,1.636985621122159
+primary_Diels_Alder,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP-G16,with_energy_files,3,46,1.866868338533253,1.413084287788825
+primary_Diels_Alder,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP-G16,without_energy_files,3,46,2.027776816794123,1.4945021825256677
+primary_Diels_Alder,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVPD-FINE,with_energy_files,3,46,2.180518121141949,1.740286293636779
+primary_Diels_Alder,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVPD-FINE,without_energy_files,3,46,2.226654425489776,1.7642867380812224
+primary_Diels_Alder,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP,with_energy_files,3,46,2.298636783451332,2.6302992676321755
+primary_Diels_Alder,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP,without_energy_files,3,46,2.302033693683904,2.6181044099535096
+primary_Diels_Alder,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP-G16,with_energy_files,3,46,1.8833413947505309,2.280557864474932
+primary_Diels_Alder,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP-G16,without_energy_files,3,46,2.075648788459131,2.423022978413979
+primary_Diels_Alder,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVPD-FINE,with_energy_files,3,46,2.1815345708752707,2.677697304773106
+primary_Diels_Alder,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVPD-FINE,without_energy_files,3,46,2.219089996547273,2.682712737743096
+primary_Diels_Alder,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP,with_energy_files,3,46,3.653448627971789,3.9266364258241016
+primary_Diels_Alder,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP,without_energy_files,3,46,3.655591389356904,3.9037981560702257
+primary_Diels_Alder,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP-G16,with_energy_files,3,46,3.2507721936756098,3.5728640541656875
+primary_Diels_Alder,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP-G16,without_energy_files,3,46,3.4310168953002376,3.676856466166031
+primary_Diels_Alder,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVPD-FINE,with_energy_files,3,46,3.546217738506425,3.9805269932649967
+primary_Diels_Alder,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVPD-FINE,without_energy_files,3,46,3.579348496482718,3.972497959554559
+source_audited_expanded,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP,with_energy_files,4,65,3.618269025311801,3.757972058869233
+source_audited_expanded,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP,without_energy_files,4,65,3.7980119459019095,3.9035021675749313
+source_audited_expanded,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP-G16,with_energy_files,4,65,3.675397460851902,3.853625587112872
+source_audited_expanded,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP-G16,without_energy_files,4,65,3.814300075652905,3.9413322051800552
+source_audited_expanded,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVPD-FINE,with_energy_files,4,65,3.634217393727809,3.904321416461125
+source_audited_expanded,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVPD-FINE,without_energy_files,4,65,3.83321344380114,4.065943076645266
+source_audited_expanded,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP,with_energy_files,4,65,2.9897218892779467,2.97173160184886
+source_audited_expanded,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP,without_energy_files,4,65,3.175054105986675,3.10911695089411
+source_audited_expanded,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP-G16,with_energy_files,4,65,3.1468376250523784,3.100558090289554
+source_audited_expanded,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP-G16,without_energy_files,4,65,3.238599092490145,3.158776065031394
+source_audited_expanded,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVPD-FINE,with_energy_files,4,65,3.0170066284247987,3.13268758486727
+source_audited_expanded,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVPD-FINE,without_energy_files,4,65,3.216666010315524,3.2797460902525897
+source_audited_expanded,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP,with_energy_files,4,65,2.435791055436796,2.4117579442730714
+source_audited_expanded,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP,without_energy_files,4,65,2.594611137350052,2.5688902698766274
+source_audited_expanded,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP-G16,with_energy_files,4,65,3.046212149669099,2.9467243058392056
+source_audited_expanded,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP-G16,without_energy_files,4,65,2.942527738942802,2.873382207351751
+source_audited_expanded,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVPD-FINE,with_energy_files,4,65,2.538128067804413,2.373164290618428
+source_audited_expanded,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVPD-FINE,without_energy_files,4,65,2.679706173196059,2.5199819530311136
+source_audited_expanded,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP,with_energy_files,4,65,1.804550671318223,1.7701890804620406
+source_audited_expanded,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP,without_energy_files,4,65,1.6415314866053203,1.6194990617024003
+source_audited_expanded,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP-G16,with_energy_files,4,65,1.198720878869643,1.2409986351796614
+source_audited_expanded,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP-G16,without_energy_files,4,65,1.3044080753133338,1.321889557592287
+source_audited_expanded,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVPD-FINE,with_energy_files,4,65,1.6707268668388764,1.761972160336135
+source_audited_expanded,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVPD-FINE,without_energy_files,4,65,1.5329013166556371,1.6254430625313754
+source_audited_expanded,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP,with_energy_files,4,65,2.3902143394261786,1.919859261764934
+source_audited_expanded,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP,without_energy_files,4,65,2.570005724041564,2.0657285380807244
+source_audited_expanded,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP-G16,with_energy_files,4,65,2.4507617240415627,2.0259128012386185
+source_audited_expanded,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP-G16,without_energy_files,4,65,2.5871484932723328,2.106230827554408
+source_audited_expanded,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVPD-FINE,with_energy_files,4,65,2.3967057240415635,2.035241542466689
+source_audited_expanded,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVPD-FINE,without_energy_files,4,65,2.595113262503102,2.195007928431601
+source_audited_expanded,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP,with_energy_files,4,65,2.988646742169097,3.137523742858738
+source_audited_expanded,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP,without_energy_files,4,65,2.825674492123039,2.986937413761684
+source_audited_expanded,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP-G16,with_energy_files,4,65,2.382962483935414,2.6085612575309023
+source_audited_expanded,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP-G16,without_energy_files,4,65,2.4885570114144504,2.689324621610737
+source_audited_expanded,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVPD-FINE,with_energy_files,4,65,2.854833749985304,3.129504603432228
+source_audited_expanded,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVPD-FINE,without_energy_files,4,65,2.716960072848972,2.992616986123225
+source_audited_expanded,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP,with_energy_files,4,65,4.3658385019487005,4.467620289630751
+source_audited_expanded,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP,without_energy_files,4,65,4.204379931223875,4.311105085725489
+source_audited_expanded,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP-G16,with_energy_files,4,65,3.760298669536851,3.928120311819231
+source_audited_expanded,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP-G16,without_energy_files,4,65,3.8618326696881473,3.983857433123452
+source_audited_expanded,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVPD-FINE,with_energy_files,4,65,4.214936562946945,4.4438802531100094
+source_audited_expanded,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVPD-FINE,without_energy_files,4,65,4.0766997228075,4.299576774195952
+provisional_with_R12,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP,with_energy_files,5,71,3.5007399948438223,3.451879413383532
+provisional_with_R12,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP,without_energy_files,5,71,3.7460523663032976,3.75943311819028
+provisional_with_R12,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP-G16,with_energy_files,5,71,3.47258739303422,3.3379961346921627
+provisional_with_R12,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVP-G16,without_energy_files,5,71,3.723242313043056,3.7004224077646457
+provisional_with_R12,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVPD-FINE,with_energy_files,5,71,3.4845055252318824,3.49598252314077
+provisional_with_R12,B3LYP,"B3LYP/6-31G(2df,p)",DFT,BP-TZVPD-FINE,without_energy_files,5,71,3.7460553439059727,3.8131229803245454
+provisional_with_R12,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP,with_energy_files,5,71,3.033376520523769,3.07864561994979
+provisional_with_R12,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP,without_energy_files,5,71,3.1482838036690106,3.058947999760819
+provisional_with_R12,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP-G16,with_energy_files,5,71,3.2533824609978725,3.3619701089797887
+provisional_with_R12,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVP-G16,without_energy_files,5,71,3.249506099040905,3.2005539193599417
+provisional_with_R12,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVPD-FINE,with_energy_files,5,71,3.0403327121037,3.164756458285507
+provisional_with_R12,BVP86,BVP86/TZVP/DGA1,DFT,BP-TZVPD-FINE,without_energy_files,5,71,3.1678168317571704,3.151520351677072
+provisional_with_R12,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP,with_energy_files,5,71,2.291872571212903,2.0759574871759368
+provisional_with_R12,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP,without_energy_files,5,71,2.4876206738827413,2.3208236798320114
+provisional_with_R12,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP-G16,with_energy_files,5,71,2.853916773320748,2.5115228172474224
+provisional_with_R12,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVP-G16,without_energy_files,5,71,2.7719036995197945,2.483401087035511
+provisional_with_R12,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVPD-FINE,with_energy_files,5,71,2.3841687013132344,2.0417865453598343
+provisional_with_R12,CBS-QB3,CBS-QB3,composite_wavefunction,BP-TZVPD-FINE,without_energy_files,5,71,2.546885145063248,2.237583697149785
+provisional_with_R12,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP,with_energy_files,5,71,1.9050147644720448,2.014826419097324
+provisional_with_R12,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP,without_energy_files,5,71,1.7966430700438911,1.991002960820936
+provisional_with_R12,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP-G16,with_energy_files,5,71,1.2763318687626088,1.4162224266643428
+provisional_with_R12,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVP-G16,without_energy_files,5,71,1.4511225306191475,1.6656174720269217
+provisional_with_R12,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVPD-FINE,with_energy_files,5,71,1.7816353124228663,2.0062064228521246
+provisional_with_R12,DLPNO-CCSD(T)-F12_SinglePoint,DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on omegaB97X-D geometry,coupled_cluster,BP-TZVPD-FINE,without_energy_files,5,71,1.6964103774400974,1.9939061572127843
+provisional_with_R12,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP,with_energy_files,5,71,2.411017126295255,2.063163539553996
+provisional_with_R12,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP,without_energy_files,5,71,2.656382619253,2.371009293939961
+provisional_with_R12,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP-G16,with_energy_files,5,71,2.3859893798163814,1.95758803779961
+provisional_with_R12,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVP-G16,without_energy_files,5,71,2.63432571784455,2.3140671255189087
+provisional_with_R12,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVPD-FINE,with_energy_files,5,71,2.3860872671403257,2.082404030782067
+provisional_with_R12,PARC,PARC with published B3LYP corrections,machine_learning,BP-TZVPD-FINE,without_energy_files,5,71,2.6471534643234245,2.3981908062206627
+provisional_with_R12,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP,with_energy_files,5,71,2.8008537638130977,2.663304960611609
+provisional_with_R12,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP,without_energy_files,5,71,2.6614829307825363,2.5660981342614315
+provisional_with_R12,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP-G16,with_energy_files,5,71,2.268395627738885,2.292299943146685
+provisional_with_R12,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVP-G16,without_energy_files,5,71,2.3336769111537854,2.2826215289545737
+provisional_with_R12,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVPD-FINE,with_energy_files,5,71,2.664099140821055,2.6231651910541216
+provisional_with_R12,wB97XD,omegaB97X-D/def2-TZVP,DFT,BP-TZVPD-FINE,without_energy_files,5,71,2.5515218437730307,2.54594846132198
+provisional_with_R12,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP,with_energy_files,5,71,4.0893965166703055,3.7930179002688056
+provisional_with_R12,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP,without_energy_files,5,71,3.977689154380051,3.753258549628118
+provisional_with_R12,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP-G16,with_energy_files,5,71,3.5007192575332384,3.28021804162087
+provisional_with_R12,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVP-G16,without_energy_files,5,71,3.6287753856408727,3.4078835748578413
+provisional_with_R12,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVPD-FINE,with_energy_files,5,71,3.945757979600137,3.76103553448995
+provisional_with_R12,wB97XD3,omegaB97X-D3/def2-TZVP,DFT,BP-TZVPD-FINE,without_energy_files,5,71,3.8564266624116192,3.733688454314677

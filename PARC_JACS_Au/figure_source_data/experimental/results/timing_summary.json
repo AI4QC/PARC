@@ -1,0 +1,34 @@
+{
+  "n_records": 21,
+  "dft_measured_total_seconds": [
+    28.564311726833694,
+    28.590810355963185
+  ],
+  "dft_median_seconds": 28.57756104139844,
+  "parc_b1_seconds": [
+    1.2677230979898013,
+    1.2515387919847853,
+    1.2811670370283537
+  ],
+  "parc_b8_seconds": [
+    0.32084864197531715,
+    0.320318721991498,
+    0.319211728987284
+  ],
+  "parc_b1_median_seconds": 1.2677230979898013,
+  "parc_b8_median_seconds": 0.320318721991498,
+  "b1_speedup": 22.54243145582281,
+  "b8_speedup": 89.21601854466986,
+  "PARC_model_and_data_setup_seconds": 7.019353549985681,
+  "gpu": "NVIDIA RTX 6000D",
+  "dft_settings": {
+    "xc": "b3lyp",
+    "basis": "6-31g(2df,p)",
+    "density_fit": true,
+    "grid_level": 3,
+    "conv_tol": 1e-09,
+    "spin": 0,
+    "charge": 0,
+    "threads": 2
+  }
+}

@@ -1,0 +1,734 @@
+{
+  "prediction_rows": 756839,
+  "overall_metric_rows_verified": 331,
+  "ranking_comparisons_verified": 22,
+  "oof_unique_coverage": 11916,
+  "checks": [
+    {
+      "cohort": "random_test",
+      "model": "PARC_F12a",
+      "reactions": 1192,
+      "candidate_pairs": 709,
+      "reference_ties": 0,
+      "top1": [
+        303,
+        308
+      ],
+      "pairs": {
+        "all": [
+          698,
+          709
+        ],
+        "0-1": [
+          14,
+          20
+        ],
+        "1-2": [
+          17,
+          21
+        ],
+        "2-5": [
+          63,
+          64
+        ],
+        "5+": [
+          604,
+          604
+        ]
+      }
+    },
+    {
+      "cohort": "random_test",
+      "model": "UMA_pretrained",
+      "reactions": 1192,
+      "candidate_pairs": 709,
+      "reference_ties": 0,
+      "top1": [
+        299,
+        308
+      ],
+      "pairs": {
+        "all": [
+          690,
+          709
+        ],
+        "0-1": [
+          13,
+          20
+        ],
+        "1-2": [
+          15,
+          21
+        ],
+        "2-5": [
+          60,
+          64
+        ],
+        "5+": [
+          602,
+          604
+        ]
+      }
+    },
+    {
+      "cohort": "random_test",
+      "model": "UniMol2_F12a",
+      "reactions": 1192,
+      "candidate_pairs": 709,
+      "reference_ties": 0,
+      "top1": [
+        268,
+        308
+      ],
+      "pairs": {
+        "all": [
+          619,
+          709
+        ],
+        "0-1": [
+          12,
+          20
+        ],
+        "1-2": [
+          13,
+          21
+        ],
+        "2-5": [
+          45,
+          64
+        ],
+        "5+": [
+          549,
+          604
+        ]
+      }
+    },
+    {
+      "cohort": "random_test",
+      "model": "AIQM1",
+      "reactions": 1192,
+      "candidate_pairs": 709,
+      "reference_ties": 0,
+      "top1": [
+        253,
+        308
+      ],
+      "pairs": {
+        "all": [
+          606,
+          709
+        ],
+        "0-1": [
+          8,
+          20
+        ],
+        "1-2": [
+          13,
+          21
+        ],
+        "2-5": [
+          40,
+          64
+        ],
+        "5+": [
+          545,
+          604
+        ]
+      }
+    },
+    {
+      "cohort": "random_test",
+      "model": "GFN2-xTB",
+      "reactions": 1192,
+      "candidate_pairs": 709,
+      "reference_ties": 0,
+      "top1": [
+        250,
+        308
+      ],
+      "pairs": {
+        "all": [
+          600,
+          709
+        ],
+        "0-1": [
+          15,
+          20
+        ],
+        "1-2": [
+          10,
+          21
+        ],
+        "2-5": [
+          38,
+          64
+        ],
+        "5+": [
+          537,
+          604
+        ]
+      }
+    },
+    {
+      "cohort": "random_test",
+      "model": "ODM2",
+      "reactions": 1192,
+      "candidate_pairs": 709,
+      "reference_ties": 0,
+      "top1": [
+        242,
+        308
+      ],
+      "pairs": {
+        "all": [
+          592,
+          709
+        ],
+        "0-1": [
+          9,
+          20
+        ],
+        "1-2": [
+          12,
+          21
+        ],
+        "2-5": [
+          39,
+          64
+        ],
+        "5+": [
+          532,
+          604
+        ]
+      }
+    },
+    {
+      "cohort": "random_test",
+      "model": "ANI-1ccx",
+      "reactions": 1192,
+      "candidate_pairs": 709,
+      "reference_ties": 0,
+      "top1": [
+        213,
+        308
+      ],
+      "pairs": {
+        "all": [
+          535,
+          709
+        ],
+        "0-1": [
+          14,
+          20
+        ],
+        "1-2": [
+          12,
+          21
+        ],
+        "2-5": [
+          41,
+          64
+        ],
+        "5+": [
+          468,
+          604
+        ]
+      }
+    },
+    {
+      "cohort": "cv5_oof",
+      "model": "PARC_F12a",
+      "reactions": 11916,
+      "candidate_pairs": 72512,
+      "reference_ties": 3,
+      "top1": [
+        1094,
+        1139
+      ],
+      "pairs": {
+        "all": [
+          71306,
+          72509
+        ],
+        "0-1": [
+          1629,
+          2409
+        ],
+        "1-2": [
+          1817,
+          2039
+        ],
+        "2-5": [
+          6058,
+          6224
+        ],
+        "5+": [
+          61802,
+          61837
+        ]
+      }
+    },
+    {
+      "cohort": "cv5_oof",
+      "model": "UMA_pretrained",
+      "reactions": 11916,
+      "candidate_pairs": 72512,
+      "reference_ties": 3,
+      "top1": [
+        1043,
+        1139
+      ],
+      "pairs": {
+        "all": [
+          69955,
+          72509
+        ],
+        "0-1": [
+          1459,
+          2409
+        ],
+        "1-2": [
+          1484,
+          2039
+        ],
+        "2-5": [
+          5427,
+          6224
+        ],
+        "5+": [
+          61585,
+          61837
+        ]
+      }
+    },
+    {
+      "cohort": "cv5_oof",
+      "model": "UniMol2_F12a",
+      "reactions": 11916,
+      "candidate_pairs": 72512,
+      "reference_ties": 3,
+      "top1": [
+        842,
+        1139
+      ],
+      "pairs": {
+        "all": [
+          62389,
+          72509
+        ],
+        "0-1": [
+          1243,
+          2409
+        ],
+        "1-2": [
+          1204,
+          2039
+        ],
+        "2-5": [
+          4291,
+          6224
+        ],
+        "5+": [
+          55651,
+          61837
+        ]
+      }
+    },
+    {
+      "cohort": "cv5_oof",
+      "model": "AIQM1",
+      "reactions": 11916,
+      "candidate_pairs": 72512,
+      "reference_ties": 3,
+      "top1": [
+        739,
+        1139
+      ],
+      "pairs": {
+        "all": [
+          61861,
+          72509
+        ],
+        "0-1": [
+          1228,
+          2409
+        ],
+        "1-2": [
+          1098,
+          2039
+        ],
+        "2-5": [
+          3848,
+          6224
+        ],
+        "5+": [
+          55687,
+          61837
+        ]
+      }
+    },
+    {
+      "cohort": "cv5_oof",
+      "model": "GFN2-xTB",
+      "reactions": 11916,
+      "candidate_pairs": 72512,
+      "reference_ties": 3,
+      "top1": [
+        748,
+        1139
+      ],
+      "pairs": {
+        "all": [
+          62447,
+          72509
+        ],
+        "0-1": [
+          1294,
+          2409
+        ],
+        "1-2": [
+          1153,
+          2039
+        ],
+        "2-5": [
+          3866,
+          6224
+        ],
+        "5+": [
+          56134,
+          61837
+        ]
+      }
+    },
+    {
+      "cohort": "cv5_oof",
+      "model": "ODM2",
+      "reactions": 11916,
+      "candidate_pairs": 72512,
+      "reference_ties": 3,
+      "top1": [
+        661,
+        1139
+      ],
+      "pairs": {
+        "all": [
+          60578,
+          72509
+        ],
+        "0-1": [
+          1232,
+          2409
+        ],
+        "1-2": [
+          1073,
+          2039
+        ],
+        "2-5": [
+          3787,
+          6224
+        ],
+        "5+": [
+          54486,
+          61837
+        ]
+      }
+    },
+    {
+      "cohort": "cv5_oof",
+      "model": "ANI-1ccx",
+      "reactions": 11916,
+      "candidate_pairs": 72512,
+      "reference_ties": 3,
+      "top1": [
+        539,
+        1139
+      ],
+      "pairs": {
+        "all": [
+          55753,
+          72509
+        ],
+        "0-1": [
+          1249,
+          2409
+        ],
+        "1-2": [
+          1050,
+          2039
+        ],
+        "2-5": [
+          3629,
+          6224
+        ],
+        "5+": [
+          49825,
+          61837
+        ]
+      }
+    },
+    {
+      "cohort": "matched_dft",
+      "model": "PARC_F12a",
+      "reactions": 1171,
+      "candidate_pairs": 686,
+      "reference_ties": 0,
+      "top1": [
+        301,
+        306
+      ],
+      "pairs": {
+        "all": [
+          676,
+          686
+        ],
+        "0-1": [
+          14,
+          19
+        ],
+        "1-2": [
+          17,
+          21
+        ],
+        "2-5": [
+          62,
+          63
+        ],
+        "5+": [
+          583,
+          583
+        ]
+      }
+    },
+    {
+      "cohort": "matched_dft",
+      "model": "UMA_pretrained",
+      "reactions": 1171,
+      "candidate_pairs": 686,
+      "reference_ties": 0,
+      "top1": [
+        297,
+        306
+      ],
+      "pairs": {
+        "all": [
+          667,
+          686
+        ],
+        "0-1": [
+          12,
+          19
+        ],
+        "1-2": [
+          15,
+          21
+        ],
+        "2-5": [
+          59,
+          63
+        ],
+        "5+": [
+          581,
+          583
+        ]
+      }
+    },
+    {
+      "cohort": "matched_dft",
+      "model": "UniMol2_F12a",
+      "reactions": 1171,
+      "candidate_pairs": 686,
+      "reference_ties": 0,
+      "top1": [
+        266,
+        306
+      ],
+      "pairs": {
+        "all": [
+          598,
+          686
+        ],
+        "0-1": [
+          11,
+          19
+        ],
+        "1-2": [
+          13,
+          21
+        ],
+        "2-5": [
+          44,
+          63
+        ],
+        "5+": [
+          530,
+          583
+        ]
+      }
+    },
+    {
+      "cohort": "matched_dft",
+      "model": "DFT_wB97M-V",
+      "reactions": 1171,
+      "candidate_pairs": 686,
+      "reference_ties": 0,
+      "top1": [
+        297,
+        306
+      ],
+      "pairs": {
+        "all": [
+          667,
+          686
+        ],
+        "0-1": [
+          12,
+          19
+        ],
+        "1-2": [
+          15,
+          21
+        ],
+        "2-5": [
+          59,
+          63
+        ],
+        "5+": [
+          581,
+          583
+        ]
+      }
+    },
+    {
+      "cohort": "matched_dft",
+      "model": "AIQM1",
+      "reactions": 1171,
+      "candidate_pairs": 686,
+      "reference_ties": 0,
+      "top1": [
+        252,
+        306
+      ],
+      "pairs": {
+        "all": [
+          588,
+          686
+        ],
+        "0-1": [
+          8,
+          19
+        ],
+        "1-2": [
+          13,
+          21
+        ],
+        "2-5": [
+          39,
+          63
+        ],
+        "5+": [
+          528,
+          583
+        ]
+      }
+    },
+    {
+      "cohort": "matched_dft",
+      "model": "GFN2-xTB",
+      "reactions": 1171,
+      "candidate_pairs": 686,
+      "reference_ties": 0,
+      "top1": [
+        247,
+        306
+      ],
+      "pairs": {
+        "all": [
+          579,
+          686
+        ],
+        "0-1": [
+          15,
+          19
+        ],
+        "1-2": [
+          10,
+          21
+        ],
+        "2-5": [
+          38,
+          63
+        ],
+        "5+": [
+          516,
+          583
+        ]
+      }
+    },
+    {
+      "cohort": "matched_dft",
+      "model": "ODM2",
+      "reactions": 1171,
+      "candidate_pairs": 686,
+      "reference_ties": 0,
+      "top1": [
+        240,
+        306
+      ],
+      "pairs": {
+        "all": [
+          575,
+          686
+        ],
+        "0-1": [
+          9,
+          19
+        ],
+        "1-2": [
+          12,
+          21
+        ],
+        "2-5": [
+          39,
+          63
+        ],
+        "5+": [
+          515,
+          583
+        ]
+      }
+    },
+    {
+      "cohort": "matched_dft",
+      "model": "ANI-1ccx",
+      "reactions": 1171,
+      "candidate_pairs": 686,
+      "reference_ties": 0,
+      "top1": [
+        210,
+        306
+      ],
+      "pairs": {
+        "all": [
+          519,
+          686
+        ],
+        "0-1": [
+          13,
+          19
+        ],
+        "1-2": [
+          12,
+          21
+        ],
+        "2-5": [
+          41,
+          63
+        ],
+        "5+": [
+          453,
+          583
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "pdf": "<WORKDIR>/parc_workspaces/parc_fig5_20261114/PARC_JACS_Au/figure_source_data/experimental/figures/Fig5.pdf",
+  "auditable": true,
+  "verdict": "PASS",
+  "page_count": 1,
+  "visible_text_box_count": 95,
+  "rotated_text_box_count": 0,
+  "text_trace_count": 97,
+  "stroke_path_count": 230,
+  "filled_region_count": 146,
+  "image_region_count": 0,
+  "summary": {
+    "fail": 0,
+    "warn": 0,
+    "contained_fill_overlays": 25,
+    "contained_image_overlays": 0
+  },
+  "thresholds": {
+    "text_inset_pt": 0.6,
+    "min_overlap_ratio": 0.05,
+    "clipping_tolerance_pt": 0.5,
+    "rotation_tolerance_deg": 0.5
+  },
+  "findings": []
+}

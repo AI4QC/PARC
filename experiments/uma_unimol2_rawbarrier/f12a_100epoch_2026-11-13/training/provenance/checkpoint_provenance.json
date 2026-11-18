@@ -1,0 +1,8 @@
+{
+  "name": "uma-s-1p1.pt",
+  "source": "facebook/UMA/checkpoints/uma-s-1p1.pt",
+  "local_cache": "~/.cache/fairchem/models--facebook--UMA/blobs/07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a",
+  "sha256": "07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a",
+  "md5": "36a2f071350be0ee4c15e7ebdd16dde1",
+  "bytes": 1173759575
+}

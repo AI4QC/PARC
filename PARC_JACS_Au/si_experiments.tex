@@ -1,0 +1,111 @@
+
+\section*{S12. Experimental rate comparison and a product-selectivity application}
+
+\subsection*{S12.1. Sources, cohort definition, and experimental units}
+The absolute-rate comparison uses the experimental compilation and quantum-chemical results of Chung and Green, \textit{J. Phys. Chem. A} 2023, 127, 5637--5651 (DOI: \url{https://doi.org/10.1021/acs.jpca.3c01825}), with data archived at Zenodo 7747557. Experimental values, units, and identifiers were cross-checked against the ACS supporting archive and the later RxnSolvKSE compilation (Zenodo 8423911). The archived comparison is tied to this published compilation; original historical rate articles were not all independently retranscribed. Original attributions are retained in the accompanying condition table.
+
+The four-reaction accuracy cohort comprises R8--R10 and R13, with 65 conditions. R8--R10 form the initial 46-condition Diels--Alder subset. All admitted conditions are retained, including those for R13, where PARC has a higher error than B3LYP. Two other candidates are outside the absolute-rate evaluation: R11 lacks the source authors' partition functions needed to reproduce its absolute-rate calculation, and R12 has an unresolved original experimental attribution. Their 13 and 6 records, respectively, are not part of the reported four-reaction statistics. The inclusion decisions were applied to the same experimental records for every method. Multiple solvent and temperature measurements of a reaction do not provide independent reaction samples.
+
+\begin{table}[!htbp]\centering\small
+\caption{Experimental comparison cohort. Reaction labels follow the source compilation.}
+\begin{tabular}{lp{6.4cm}rrr}\toprule
+ID & Reactants & Conditions & Solvents & $T$ (K) \\\midrule
+R8 & Isoprene + maleic anhydride & 38 & 10 & 273--373 \\
+R9 & Cyclopentadiene + methyl vinyl ketone & 5 & 5 & 293 \\
+R10 & Cyclopentadiene + acrylonitrile & 3 & 3 & 303 \\
+R13 & Cyclohexene + perbenzoic acid & 19 & 8 & 283--313 \\\bottomrule
+\end{tabular}\label{tab:experiment-cohort}
+\end{table}
+The source attributes R8 to Dewar and Pyron (DOI: 10.1021/ja00713a030), R9 to Breslow and Guo (10.1021/ja00225a003), R10 to Rideout and Breslow (10.1021/ja00546a048), and R13 to Curci et al. (10.1021/jo00828a044) and the cited peracid monograph (10.1002/9783527632220).
+
+All admitted experimental rates are bimolecular rate constants in M$^{-1}$~s$^{-1}$. We define
+\begin{equation}
+\Delta G_{\rm eff}^{\ddagger}(T)=RT\ln\!\left[\frac{k_{\rm B}T/h}{k_2(T)c^{\circ}}\right],\qquad c^{\circ}=1~\mathrm M.
+\end{equation}
+The logarithm has a dimensionless argument. Thus the signed error is $-RT\ln(k_{\rm pred}/k_{\rm exp})$. These effective activation free energies include the effects already present in the experimental or calculated rates. They are distinct from gas-phase electronic barriers. We use $R=8.31446261815324$~J~mol$^{-1}$~K$^{-1}$ and 4184~J per kcal.
+
+\subsection*{S12.2. Fixed electronic model and retained corrections}
+All experimental comparisons use the random-split epoch-100 EMA checkpoint selected on the rRDB7 validation set, with SHA256
+\begin{quote}\small\path{5711d8d247066ce49124106becef4e3aaa4d9205ef77dcbefe80f3dbb39a279e}.\end{quote}
+No experimental rate or product ratio was used for training, checkpoint selection, or fitting a correction. Gas-phase electronic barriers were evaluated on the selected published B3LYP/6-31G(2df,p) geometries, using neutral singlet inputs. The external comparison uses these supplied structures and the fixed electronic model to evaluate rates and a product ratio.
+
+For pathway $p$, define $\delta_p=\Delta E^{\ddagger}_{{\rm PARC},p}-\Delta E^{\ddagger}_{{\rm B3LYP},p}$. The solution rate is
+\begin{equation}
+k_{\rm PARC,liq}(T)=\exp[-\Delta\Delta G_{\rm solv}^{\ddagger}(T)/RT]\sum_p k_{{\rm B3LYP,gas},p}(T)\exp[-\delta_p/RT].
+\end{equation}
+The published gas rates retain their zero-point, thermal, internal-rotation, and tunneling treatment. The main comparison uses the published COSMO-RS BP-TZVP setting with energy files. Its reaction-level correction is applied equally to all paths. Consequently PARC and B3LYP have identical predicted solvent-to-solvent rate ratios at a fixed temperature in this comparison. Source alternatives, BP-TZVPD-FINE and BP-TZVP-G16, with and without energy files, are included in the accompanying sensitivity tables.
+
+B3LYP rates reconstructed from the parameter files agree with the published rounded rates to within 0.00382~kcal~mol$^{-1}$ in effective free energy. The all-method comparison uses the published rounded quantum-chemical rate tables and precisely recomputed PARC rates. The matched B3LYP/PARC rate panel uses the common-parameter reconstruction. This small rounding distinction does not alter the four-reaction ordering or conclusions.
+
+The DFT functionals compared here are B3LYP/6-31G(2df,p), BVP86/TZVP/DGA1, $\omega$B97X-D/def2-TZVP, and $\omega$B97X-D3/def2-TZVP, taken from the same compilation. Each functional retains its published geometry, basis set, thermal treatment, and COSMO-RS results. Thus, the accuracy comparison is between the functionals with their complete published settings. CBS-QB3 and DLPNO-CCSD(T)-F12/cc-pVTZ-F12 on $\omega$B97X-D geometries are also reported below as wavefunction comparators, separately from the four DFT functionals.
+
+The reaction-balanced MAE first averages absolute errors across conditions for each reaction and then weights the reactions equally. The condition-weighted MAE instead averages over all 65 conditions. For the matched B3LYP/PARC reconstruction, the four-reaction difference in reaction-balanced MAE is $-1.839$~kcal~mol$^{-1}$, with a descriptive exact reaction-bootstrap 95\% interval of $[-3.415,-0.064]$. The condition-weighted difference is $-1.228$ with interval $[-3.358,+0.315]$. These descriptive intervals enumerate all $4^4=256$ ordered resamples of the four reactions and have limited inferential value with only four independent reactions.
+\begin{table}[!htbp]\centering\small
+\caption{Effective-activation-free-energy MAEs (kcal~mol$^{-1}$) for the published methods. The three-reaction column is the initial 46-condition Diels--Alder cohort. The other two columns use all four reactions and 65 conditions.}
+\begin{tabular}{lrrr}\toprule
+Method & Three-reaction balanced & Four-reaction balanced & Condition weighted \\\midrule
+B3LYP & 4.312 & 3.758 & 3.618 \\
+BVP86 & 1.150 & 2.972 & 2.990 \\
+$\omega$B97X-D & 2.630 & 3.138 & 2.989 \\
+$\omega$B97X-D3 & 3.927 & 4.468 & 4.366 \\
+PARC & 1.631 & 1.920 & 2.390 \\
+CBS-QB3 & 2.552 & 2.412 & 2.436 \\
+DLPNO-CCSD(T)-F12 & 1.511 & 1.770 & 1.805 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[!htbp]\centering\small
+\caption{Per-reaction effective-activation-free-energy MAEs (kcal~mol$^{-1}$).}
+\begin{tabular}{lrrrr}\toprule
+Method & R8 & R9 & R10 & R13 \\\midrule
+B3LYP & 4.173 & 5.264 & 3.500 & 2.095\\
+BVP86 & 0.547 & 2.259 & 0.643 & 8.438\\
+$\omega$B97X-D & 2.158 & 3.267 & 2.466 & 4.659\\
+$\omega$B97X-D3 & 3.526 & 4.650 & 3.604 & 6.091\\
+PARC & 2.433 & 1.292 & 1.168 & 2.786\\
+CBS-QB3 & 2.652 & 2.343 & 2.660 & 1.991\\
+DLPNO-CCSD(T)-F12 & 1.467 & 1.959 & 1.105 & 2.549\\
+\bottomrule\end{tabular}\end{table}
+
+\subsection*{S12.3. Methyl vinyl ketone cycloaddition and product selectivity}
+The application concerns cyclopentadiene plus methyl vinyl ketone. Its five absolute experimental rates are drawn from the compilation above. The separate product-ratio measurement is from Lording et al., \textit{Chem. Sci.} 2020, 11, 11915--11926 (DOI: \url{https://doi.org/10.1039/D0SC04553E}), Table 1, products 4CPD-n and 4CPD-x. The reported conditions are benzene, 80~$^\circ$C (353.15~K), a 1:1 reactant ratio with 1~M solutions, and a 20~min reaction time. The experimental \textit{endo}:\textit{exo} ratio is 79:21. The same article reports control experiments supporting kinetic control. This ratio was checked in the original full text and is separate from the 293~K absolute-rate measurements.
+
+The original path labels were assigned using the supplied transition structures and product stereochemistry. Path 1 is \textit{endo}, with carbonyl-carbon distances of 3.410 and 3.022~\AA\ to the two inner diene carbons. The corresponding path-2 distances are 4.303 and 3.914~\AA, identifying the \textit{exo} path. The selected electronic barriers are 14.83075 and 14.55424~kcal~mol$^{-1}$ for B3LYP and 10.35068 and 11.06701 for PARC, for \textit{endo} and \textit{exo}, respectively. Thus the PARC-minus-B3LYP shifts are $-4.48006$ and $-3.48723$~kcal~mol$^{-1}$, giving a relative \textit{endo} stabilization of 0.99283~kcal~mol$^{-1}$.
+
+The published path-specific Arrhenius fits cover 250--500~K, including 353.15~K. Prefactors reported in cm$^3$~mol$^{-1}$~s$^{-1}$ are divided by 1000 to give M$^{-1}$~s$^{-1}$, and activation energies are converted from kJ to J before evaluating $k_p=A_p\exp(-E_{a,p}/RT)$. The predicted fraction is $f_{\rm endo}=k_{\rm endo}/(k_{\rm endo}+k_{\rm exo})$. Under the common solvent correction, the solvent factor cancels from this ratio. This gives 51.1\% for B3LYP and 81.1\% for PARC. The effective free-energy preference $G_{\rm exo}^{\ddagger}-G_{\rm endo}^{\ddagger}=RT\ln(k_{\rm endo}/k_{\rm exo})$ is 0.03110 and 1.02393~kcal~mol$^{-1}$, respectively. These temperature-dependent free-energy preferences differ from the electronic barrier differences.
+
+To assess differential solvation, we separately computed gas and SMD-benzene single points at each of the two selected gas-phase transition structures. Calculations used PySCF 2.15.0 and GPU4PySCF 1.9.2, the Gaussian-compatible B3LYP variant (\texttt{b3lypg}), 6-31G(2df,p), density fitting, and a $10^{-10}$~hartree SCF energy tolerance. All eight calculations (two structures, gas/benzene, and grids 3/5) converged. With grid 5, the \textit{endo} and \textit{exo} solvation free energies are $-7.23694$ and $-7.02356$~kcal~mol$^{-1}$. The difference favors \textit{endo} by 0.21338~kcal~mol$^{-1}$ and changes by only 0.00022~kcal~mol$^{-1}$ between grids 3 and 5. The same pathway-specific solvent corrections are applied to both electronic methods. The resulting \textit{endo} fractions are 58.6\% for B3LYP and 85.4\% for PARC. SMD follows Marenich et al., \textit{J. Phys. Chem. B} 2009, 113, 6378--6396 (DOI: 10.1021/jp810292n). GPU4PySCF is described in \textit{J. Phys. Chem. A} 2025, 129, 1459--1468 (DOI: 10.1021/acs.jpca.4c05876).
+
+These are fixed-geometry, continuum-solvent estimates. The standard SMD solvent parameters have no explicit temperature dependence in this calculation. Each path's solvent correction uses one selected transition-state conformer, while the published gas-phase thermal factors are retained. Solution-phase reoptimization, path-specific solvent-dependent conformer populations, and explicit-solvent dynamics were not computed. The application compares one selected product distribution under the stated thermal and solvation treatments. The source table retains the available zero-differential-solvation comparisons separately from the matched B3LYP/PARC SMD calculation.
+
+\begin{table}[!htbp]\centering\small
+\caption{Cyclopentadiene--methyl vinyl ketone selectivity at 353.15~K. $\Delta\Delta G^{\ddagger}=G_{\rm exo}^{\ddagger}-G_{\rm endo}^{\ddagger}$. Experimental \textit{endo} fraction is 79\% in benzene.}
+\begin{tabular}{llrr}\toprule
+Electronic method & Solvent treatment & $\Delta\Delta G^{\ddagger}$ (kcal/mol) & \textit{endo} (\%) \\\midrule
+B3LYP & Common correction & 0.03110 & 51.1 \\
+PARC & Common correction & 1.02393 & 81.1 \\
+B3LYP & Path-specific SMD & 0.24448 & 58.6 \\
+PARC & Path-specific SMD & 1.23731 & 85.4 \\\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection*{S12.4. Measured single-point evaluation times}
+The timing set contains the 21 reactant and transition-state records needed for the seven paths of the four-reaction rate comparison. Some reactant records recur across paths. Both methods evaluated exactly these records on one NVIDIA RTX~PRO~6000D, using two CPU threads. The B3LYP timing baseline uses GPU4PySCF density-fitted restricted Kohn--Sham single points, 6-31G(2df,p), numerical grid 3, and a $10^{-9}$~hartree energy tolerance. All 63 SCF calculations from three passes converged. The first pass is treated as warm-up. The two subsequent complete-set timings are 28.564 and 28.591~s, giving a median of 28.578~s. Timing begins before molecule/basis construction and ends after the converged energy is available.
+
+PARC timings include dataset collation, host/device transfers, forward evaluation, energy normalization/reference restoration, and copying the energies to the host, with GPU synchronization at both ends. After one warm-up pass per batch size, three measured complete-set passes give a median of 1.268~s at batch size one and 0.320~s at batch size eight. The corresponding resident-model speed-ups over the GPU-accelerated B3LYP baseline are 22.5 and 89.2. Separately measured PARC model and datasetup takes 7.019~s, excluding Python imports. The measurement covers energy evaluation at supplied geometries, excluding geometry optimization, transition-state search, Hessians, thermal corrections, and solvent calculations. The accuracy comparison retains the published B3LYP energies; the local timing outputs are used only for cost measurement.
+
+The BVP86, $\omega$B97X-D, and $\omega$B97X-D3 functionals were timed in the same way on the same GPU, with the same density fitting, grid, energy tolerance, thread count, and warm-up pass. Each uses its published functional. $\omega$B97X-D and $\omega$B97X-D3 use def2-TZVP, and their empirical dispersion terms were not evaluated. The Ahlrichs TZVP basis and DGA1 fitting set of the published BVP86 calculations are not available in PySCF, so BVP86 was timed with def2-TZVP and the default fitting basis. All SCF calculations converged. The two measured complete-set passes are 39.574 and 39.776~s for BVP86, 82.631 and 81.735~s for $\omega$B97X-D, and 80.348 and 80.872~s for $\omega$B97X-D3. A repeat of the B3LYP timing in this later run gave a median of 25.389~s. The table and Figure~5e retain the original B3LYP value, which was measured together with the PARC timing.
+
+\begin{table}[!htbp]\centering\small
+\caption{Measured wall time for the same 21 supplied R/TS records after warm-up. Speed-up is relative to GPU-accelerated B3LYP.}
+\begin{tabular}{lrrr}\toprule
+Method & Batch size & Median total (s) & Speed-up \\\midrule
+GPU-accelerated B3LYP & 1 & 28.578 & 1.0 \\
+GPU-accelerated BVP86 & 1 & 39.675 & 0.7 \\
+GPU-accelerated $\omega$B97X-D & 1 & 82.183 & 0.3 \\
+GPU-accelerated $\omega$B97X-D3 & 1 & 80.610 & 0.4 \\
+PARC & 1 & 1.268 & 22.5 \\
+PARC & 8 & 0.320 & 89.2 \\\bottomrule
+\end{tabular}
+\end{table}
+
+The per-condition experimental and predicted values, source attributions, complete method comparisons, R9 selectivity data, SMD outputs, input hashes, and timing records accompany this manuscript in \path{figure_source_data/experimental/}. Figure 5 is generated from prepared CSV tables. Numerical preparation and plotting are separate steps, and the frozen electronic predictions are preserved.

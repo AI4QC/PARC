@@ -1,0 +1,49 @@
+{
+  "architecture": "unimol2_84M",
+  "historical_experiment": "unimol2_rdb7_de0_2026-09-11",
+  "archive_commit": "d3f00adc034eb8d1d8b02a74a1b1bbe5b6c7a448",
+  "archive_url": "https://github.com/AI4QC/PARC/tree/paper-cleanup/experiments/uma_unimol2_rawbarrier/unimol2_rdb7_de0_2026-09-11",
+  "upstream": {
+    "Uni-Mol": "90f52c41299a1a582da0f9765e9f87aa21faa16a",
+    "Uni-Core": "ace6fae1c8479a9751f2bb1e1d6e4047427bc134"
+  },
+  "initialization": {
+    "role": "pretrained_before_rdb7_finetuning",
+    "file": "models/unimol2_84m.pt",
+    "historical_filename": "checkpoint_84m.pt",
+    "sha256": "5b9241630f1cf0b173fb06d1e76096e5daf5f91c3e51b066ba69524dafe60e35",
+    "url": "https://huggingface.co/dptech/Uni-Mol2/blob/main/modelzoo/84M/checkpoint.pt"
+  },
+  "historical_finetuned": {
+    "role": "rdb7_de0_finetuned",
+    "file": "unimol2_rdb7_full/checkpoint_best.pt",
+    "epoch": 40,
+    "target": "RDB7 dE0",
+    "sha256": "f6a533902b27f29805c8faa80c2c1ffb191c70ab0fef1c2585a31e3b99c068dc",
+    "loaded_or_used_for_initialization": false
+  },
+  "historical_pretrained_sha256": null,
+  "byte_identical_to_historical_pretrained_file": "not_established_no_archived_hash",
+  "disallowed_finetuned_sha256": [
+    "f6a533902b27f29805c8faa80c2c1ffb191c70ab0fef1c2585a31e3b99c068dc"
+  ],
+  "current_target": "F12a electronic forward barrier E_TS-E_R",
+  "current_split": "same random and grouped CV5 partitions as current PARC",
+  "protocol_note": "Same 84M backbone/source revisions; F12a targets, current splits, per-fold normalization and extended training remain explicit. This is not a rerun of the historical dE0 experiment.",
+  "evidence_sha256": {
+    "references/unimol2_rdb7_de0_2026-09-11/tree.json": "d2622e1dc6ea6ba42a345913fc3bca517f708aaf87d03be89da286dac5019449",
+    "references/unimol2_rdb7_de0_2026-09-11/README.md": "e31ad189f8fd54fd2dd530a99ae0ae28bc31e7c18b6b509146be54b843c28f60",
+    "references/unimol2_rdb7_de0_2026-09-11/environment/unimol2_code_versions.txt": "06769eb91771574eec3916591f78c44b1ecc3e6036bc2bf4eb5ae991fc98e718",
+    "references/unimol2_rdb7_de0_2026-09-11/environment/unimol2_environment.yml": "45a5d160d9db3f2c0acea483098b6b87ff6664620801bb77f66e2b0aae4f4cb5",
+    "references/unimol2_rdb7_de0_2026-09-11/environment/unimol2_pip_freeze.txt": "89297c82e04d9575b1bae080a54293ef9171ab1a3bd9f2e7caaa1be9553c1196",
+    "references/unimol2_rdb7_de0_2026-09-11/metadata/source_code_provenance.md": "168b37388ea0bc888ba7cb73418fcd8bb917ada767da45ee8cf43f2b6805ad13",
+    "references/unimol2_rdb7_de0_2026-09-11/metadata/run_summary.json": "f9cf591061485459b8de52e3ff2618a7c92b7fe45cd7b5fe2c2a9825d275117d",
+    "references/unimol2_rdb7_de0_2026-09-11/metadata/checkpoint_selection.md": "974b72781c8374e5c4e98df9705ea222b01a30d20adad78e7844c837ba6e9f2b",
+    "references/unimol2_rdb7_de0_2026-09-11/metadata/file_checksums.sha256": "d4046bc51600acca407b1d5085ce7a964fd1723200bdd758902f2cc86f8e80ef",
+    "references/unimol2_rdb7_de0_2026-09-11/metadata/source_archive.sha256": "3c3c044ef7379de70c51a36b0c28a1a1723b892cf31f284696c3fb4a32e42df4",
+    "references/unimol2_rdb7_de0_2026-09-11/metadata/checkpoint_best.sha256": "a11569a364185fbc72f57594cd0d1e9f39e0929cc3890cd288e63f3235897708",
+    "references/unimol2_rdb7_de0_2026-09-11/code/prepare_rdb7_unimol2.py": "7aec69c4cc7a727bf4290116fc1c39ce865219d08ed5f1670cb30a6adeec0884",
+    "references/unimol2_rdb7_de0_2026-09-11/code/unimol_finetune.py": "abd9aa138071ddda48d54c927348975864953b857ed80367acdb0591c2532f49",
+    "references/unimol2_rdb7_de0_2026-09-11/code/eval_unimol2_rdb7.py": "68c2bb52bb88e38560f8e51f313743f9d6106a796e90de1b7df18e59281d75e2"
+  }
+}

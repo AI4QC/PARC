@@ -1,0 +1,56 @@
+[
+  {
+    "run": "random",
+    "manifest_sha256_verified": "7c9aca373467c2f1579a5a58ef1c9cb52cb33274cfd8d2ccd6fdba2d95e2ed89",
+    "original_config_sha256": "ef058affcd9296deccc82249fce9c14a3aaececff065e4a1200c8a88c5a5f332",
+    "portable_config_sha256": "0701bc46c9b7ea6b9891a2c79e4a3862cca145d0a4c603315d8ade2ebc9786ab",
+    "config_READY_element_refs_exactly_equal": true,
+    "config_READY_normalizer_exactly_equal": true,
+    "path_redaction": "Only absolute experiment-root prefixes replaced by <EXPERIMENT_ROOT>."
+  },
+  {
+    "run": "fold1",
+    "manifest_sha256_verified": "b5aeb71a51497010c55386e80b42862f685481c079a8afd4568485e0f4d764bf",
+    "original_config_sha256": "f6e9bd6e009b70e5d4344ec449b1ede0bc04dea3435eb75add17017383528c2b",
+    "portable_config_sha256": "b4514d57adf82b66a92169f9993d53cdd0fbecd4503a1dfd9d6ef0d9d7997b67",
+    "config_READY_element_refs_exactly_equal": true,
+    "config_READY_normalizer_exactly_equal": true,
+    "path_redaction": "Only absolute experiment-root prefixes replaced by <EXPERIMENT_ROOT>."
+  },
+  {
+    "run": "fold2",
+    "manifest_sha256_verified": "4e31ef2cb11f5a9239f34886f8145e5a7f5069dc122fc5cc1a22525de9a04a06",
+    "original_config_sha256": "3171a6e85c59658451111b361091ef432e2bffd1cea989292088f0f350c64c6d",
+    "portable_config_sha256": "2c6b1a88307b96150dc01b0cd474eb402c6aa3804338264fd913b3830818f6d5",
+    "config_READY_element_refs_exactly_equal": true,
+    "config_READY_normalizer_exactly_equal": true,
+    "path_redaction": "Only absolute experiment-root prefixes replaced by <EXPERIMENT_ROOT>."
+  },
+  {
+    "run": "fold3",
+    "manifest_sha256_verified": "2a85a713d327ded8e8b32e51acf12f88f9b4a1f667a96fbe14d64eebb0e451ee",
+    "original_config_sha256": "fed3172dadfe3534baf11ba745fbac1cf4e09b8da964ceca85f6c505f6713248",
+    "portable_config_sha256": "1c1ebcc50f4044022e63f332b39b930f41dc4cf2618bfbd352baa1fd3650efbf",
+    "config_READY_element_refs_exactly_equal": true,
+    "config_READY_normalizer_exactly_equal": true,
+    "path_redaction": "Only absolute experiment-root prefixes replaced by <EXPERIMENT_ROOT>."
+  },
+  {
+    "run": "fold4",
+    "manifest_sha256_verified": "e83164a5345f1133c06deb06665db439517ee492914ebf12841516635552ac49",
+    "original_config_sha256": "449934181b34993e4f21942c56fbe114f8d9ed814f7a4a95e6147933483c2234",
+    "portable_config_sha256": "0d06cf831999c8ea88fb6bf4d565b088c4dd80fc8fffcf85f2a65d5f0426a9b4",
+    "config_READY_element_refs_exactly_equal": true,
+    "config_READY_normalizer_exactly_equal": true,
+    "path_redaction": "Only absolute experiment-root prefixes replaced by <EXPERIMENT_ROOT>."
+  },
+  {
+    "run": "fold5",
+    "manifest_sha256_verified": "e6c1b6b9b59c3d9c588ebb5da06f285f06ccd1c95703fd185171b2dade559755",
+    "original_config_sha256": "605da1ffe7809da5a40920bb4bacb42e3eba215ceacdbd53512fdc921f20f6f0",
+    "portable_config_sha256": "9946e71ba71b6eb2c218c2fa2c67f86663523ebb0cdc3592bd6ef942d271458d",
+    "config_READY_element_refs_exactly_equal": true,
+    "config_READY_normalizer_exactly_equal": true,
+    "path_redaction": "Only absolute experiment-root prefixes replaced by <EXPERIMENT_ROOT>."
+  }
+]

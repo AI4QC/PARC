@@ -1,0 +1,98 @@
+both_path_sum:
+  calc_rate_constants:
+    k_gas_list:
+    - 8.824e-08
+    - 9.71e-08
+    - 1.068e-07
+    - 8.952e-08
+    - 9.85e-08
+    - 1.083e-07
+    - 5.979e-08
+    - 5.415e-08
+    - 6.597e-08
+    k_gas_unit: M^-1 s^-1
+    temp_list:
+    - 297
+    - 298
+    - 299
+    - 297.15
+    - 298.15
+    - 299.15
+    - 293.0
+    - 292.0
+    - 294.0
+    temp_unit: K
+path1:
+  calc_arrhenius_parameters:
+    A:
+    - '1.28777E+08'
+    - cm^3/(mol*s)
+    Ea:
+    - 70.8986
+    - kJ/mol
+    Tmax:
+    - 500.0
+    - K
+    Tmin:
+    - 250.0
+    - K
+  calc_rate_constants:
+    k_gas_list:
+    - 4.374e-08
+    - 4.816e-08
+    - 5.3e-08
+    - 4.438e-08
+    - 4.886e-08
+    - 5.376e-08
+    - 2.956e-08
+    - 2.675e-08
+    - 3.263e-08
+    k_gas_unit: M^-1 s^-1
+    temp_list:
+    - 297
+    - 298
+    - 299
+    - 297.15
+    - 298.15
+    - 299.15
+    - 293.0
+    - 292.0
+    - 294.0
+    temp_unit: K
+path2:
+  calc_arrhenius_parameters:
+    A:
+    - '8.88925E+07'
+    - cm^3/(mol*s)
+    Ea:
+    - 69.9404
+    - kJ/mol
+    Tmax:
+    - 500.0
+    - K
+    Tmin:
+    - 250.0
+    - K
+  calc_rate_constants:
+    k_gas_list:
+    - 4.45e-08
+    - 4.894e-08
+    - 5.379e-08
+    - 4.515e-08
+    - 4.964e-08
+    - 5.455e-08
+    - 3.023e-08
+    - 2.74e-08
+    - 3.333e-08
+    k_gas_unit: M^-1 s^-1
+    temp_list:
+    - 297
+    - 298
+    - 299
+    - 297.15
+    - 298.15
+    - 299.15
+    - 293.0
+    - 292.0
+    - 294.0
+    temp_unit: K

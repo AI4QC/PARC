@@ -1,0 +1,720 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        10,
+        20
+      ]
+    ],
+    "date-time": "2026-10-20T01:18:00Z",
+    "timestamp": 1792459080017,
+    "version": "4.5.0"
+  },
+  "reference-count": 93,
+  "publisher": "American Chemical Society (ACS)",
+  "issue": "27",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            6,
+            28
+          ]
+        ],
+        "date-time": "2023-06-28T00:00:00Z",
+        "timestamp": 1687910400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-029"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            6,
+            28
+          ]
+        ],
+        "date-time": "2023-06-28T00:00:00Z",
+        "timestamp": 1687910400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-037"
+    },
+    {
+      "start": {
+        "date-parts": [
+          [
+            2023,
+            6,
+            28
+          ]
+        ],
+        "date-time": "2023-06-28T00:00:00Z",
+        "timestamp": 1687910400000
+      },
+      "content-version": "stm-asf",
+      "delay-in-days": 0,
+      "URL": "https://doi.org/10.15223/policy-045"
+    }
+  ],
+  "funder": [
+    {
+      "DOI": "10.13039/501100003054",
+      "name": "Eni",
+      "doi-asserted-by": "publisher",
+      "id": [
+        {
+          "id": "10.13039/501100003054",
+          "id-type": "DOI",
+          "asserted-by": "publisher"
+        }
+      ]
+    }
+  ],
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [
+    "J. Phys. Chem. A"
+  ],
+  "published-print": {
+    "date-parts": [
+      [
+        2023,
+        7,
+        13
+      ]
+    ]
+  },
+  "DOI": "10.1021/acs.jpca.3c01825",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2023,
+        6,
+        28
+      ]
+    ],
+    "date-time": "2023-06-28T23:44:30Z",
+    "timestamp": 1687995870000
+  },
+  "page": "5637-5651",
+  "source": "Crossref",
+  "is-referenced-by-count": 21,
+  "title": [
+    "Computing Kinetic Solvent Effects and Liquid Phase Rate Constants Using Quantum Chemistry and COSMO-RS Methods"
+  ],
+  "prefix": "10.1021",
+  "volume": "127",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0002-3097-010X",
+      "authenticated-orcid": true,
+      "given": "Yunsie",
+      "family": "Chung",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Department of Chemical Engineering, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, United States"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    },
+    {
+      "ORCID": "https://orcid.org/0000-0003-2603-9694",
+      "authenticated-orcid": true,
+      "given": "William H.",
+      "family": "Green",
+      "sequence": "additional",
+      "affiliation": [
+        {
+          "name": "Department of Chemical Engineering, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, United States"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "316",
+  "published-online": {
+    "date-parts": [
+      [
+        2023,
+        6,
+        28
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "ref1/cit1",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acs.molpharmaceut.1c00261"
+    },
+    {
+      "key": "ref2/cit2",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acs.energyfuels.5b02470"
+    },
+    {
+      "key": "ref3/cit3",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/b800369f"
+    },
+    {
+      "key": "ref4/cit4",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.3390/polym13183027"
+    },
+    {
+      "key": "ref5/cit5",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acs.est.7b01416"
+    },
+    {
+      "key": "ref6/cit6",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acs.oprd.6b00015"
+    },
+    {
+      "key": "ref7/cit7",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jp953748q"
+    },
+    {
+      "key": "ref8/cit8",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jp9098792"
+    },
+    {
+      "key": "ref9/cit9",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/qua.24811"
+    },
+    {
+      "key": "ref10/cit10",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.proci.2016.07.100"
+    },
+    {
+      "key": "ref11/cit11",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/aic.17059"
+    },
+    {
+      "key": "ref12/cit12",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/poc.3904"
+    },
+    {
+      "key": "ref13/cit13",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jp971959k"
+    },
+    {
+      "key": "ref14/cit14",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jp810292n"
+    },
+    {
+      "key": "ref15/cit15",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/P29930000799"
+    },
+    {
+      "key": "ref16/cit16",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.polymer.2004.08.021"
+    },
+    {
+      "key": "ref17/cit17",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/jcc.23715"
+    },
+    {
+      "key": "ref18/cit18",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/D0RE00437E"
+    },
+    {
+      "key": "ref19/cit19",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.comptc.2021.113174"
+    },
+    {
+      "key": "ref20/cit20",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/kin.21540"
+    },
+    {
+      "key": "ref21/cit21",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.chemphys.2005.09.042"
+    },
+    {
+      "key": "ref22/cit22",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/ct301082y"
+    },
+    {
+      "key": "ref23/cit23",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s10822-020-00366-2"
+    },
+    {
+      "key": "ref24/cit24",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/j100007a062"
+    },
+    {
+      "key": "ref25/cit25",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jp980017s"
+    },
+    {
+      "key": "ref26/cit26",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/aic.690480220"
+    },
+    {
+      "key": "ref27/cit27",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/ct5008857"
+    },
+    {
+      "key": "ref28/cit28",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acs.jcim.1c01103"
+    },
+    {
+      "key": "ref29/cit29",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/mren.200900034"
+    },
+    {
+      "key": "ref30/cit30",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.3762/bjoc.9.185"
+    },
+    {
+      "key": "ref31/cit31",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acs.jpcb.6b09147"
+    },
+    {
+      "key": "ref32/cit32",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/cite.202000112"
+    },
+    {
+      "key": "ref33/cit33",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/open.202000150"
+    },
+    {
+      "key": "ref34/cit34",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jp056016z"
+    },
+    {
+      "key": "ref35/cit35",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.1749593"
+    },
+    {
+      "key": "ref36/cit36",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/kin.21637"
+    },
+    {
+      "key": "ref37/cit37",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.1750500"
+    },
+    {
+      "key": "ref38/cit38",
+      "unstructured": "Dassault Syst\u00e8mes, BIOVIA COSMOtherm, Release 2020. http://www.3ds.com, (accessed May 26, 2023)."
+    },
+    {
+      "key": "ref39/cit39",
+      "unstructured": "Dassault Syst\u00e8mes,\nBIOVIA COSMObase, Release 2020. http://www.3ds.com, (accessed May\n26, 2023)."
+    },
+    {
+      "key": "ref40/cit40",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/ft9908601539"
+    },
+    {
+      "key": "ref41/cit41",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/b810189b"
+    },
+    {
+      "key": "ref42/cit42",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/b515623h"
+    },
+    {
+      "key": "ref43/cit43",
+      "unstructured": "Frisch, M. J.; Trucks, G. W.; Schlegel, H. B.; Scuseria, G. E.; Robb, M. A.; Cheeseman, J. R.; Scalmani, G.; Barone, V.; Petersson, G. A.; Nakatsuji, H.\n                      Gaussian 16\n                      , Revision B.01; Gaussian Inc.: Wallingford, CT, 2016."
+    },
+    {
+      "key": "ref44/cit44",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/ct300715s"
+    },
+    {
+      "key": "ref45/cit45",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1080/00268976.2014.952696"
+    },
+    {
+      "key": "ref46/cit46",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s00214-007-0310-x"
+    },
+    {
+      "key": "ref47/cit47",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.447079"
+    },
+    {
+      "key": "ref48/cit48",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/j100096a001"
+    },
+    {
+      "key": "ref49/cit49",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevB.33.8822"
+    },
+    {
+      "key": "ref50/cit50",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1103/PhysRevA.38.3098"
+    },
+    {
+      "key": "ref51/cit51",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1139/v92-079"
+    },
+    {
+      "key": "ref52/cit52",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.481224"
+    },
+    {
+      "key": "ref53/cit53",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.4773581"
+    },
+    {
+      "key": "ref54/cit54",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.4821834"
+    },
+    {
+      "key": "ref55/cit55",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.1445115"
+    },
+    {
+      "key": "ref56/cit56",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/5.0004608"
+    },
+    {
+      "key": "ref57/cit57",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.3484283"
+    },
+    {
+      "key": "ref58/cit58",
+      "unstructured": "TURBOMOLE\n                      , version 7.5; a development of University\nof Karlsruhe and Forschungszentrum Karlsruhe GmbH; TURBOMOLE GmbH: Karlsruhe, Germany, 2020. https://www.turbomole.org (accessed May 26, 2023)."
+    },
+    {
+      "key": "ref59/cit59",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/5.0004635"
+    },
+    {
+      "key": "ref60/cit60",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/jcc.25342"
+    },
+    {
+      "key": "ref61/cit61",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1063/1.467146"
+    },
+    {
+      "key": "ref62/cit62",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.fluid.2015.05.027"
+    },
+    {
+      "key": "ref63/cit63",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acs.jpca.0c01606"
+    },
+    {
+      "key": "ref64/cit64",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/ja00987a027"
+    },
+    {
+      "key": "ref65/cit65",
+      "volume-title": "Solvents and Solvent Effects in Organic Chemistry",
+      "author": "Reichardt C.",
+      "year": "2011",
+      "edition": "4"
+    },
+    {
+      "key": "ref66/cit66",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jo00828a044"
+    },
+    {
+      "key": "ref67/cit67",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jo0518755"
+    },
+    {
+      "key": "ref68/cit68",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jp9822236"
+    },
+    {
+      "key": "ref69/cit69",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/ja00055a015"
+    },
+    {
+      "key": "ref70/cit70",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/ja002301e"
+    },
+    {
+      "key": "ref71/cit71",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/chem.201603722"
+    },
+    {
+      "key": "ref72/cit72",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jo201454c"
+    },
+    {
+      "key": "ref73/cit73",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/ja00713a030"
+    },
+    {
+      "key": "ref74/cit74",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/ja00225a003"
+    },
+    {
+      "key": "ref75/cit75",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/ja00546a048"
+    },
+    {
+      "key": "ref76/cit76",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/S0040-4039(01)99167-1"
+    },
+    {
+      "key": "ref77/cit77",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/p29830000037"
+    },
+    {
+      "key": "ref78/cit78",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1051/jcp/1960570634"
+    },
+    {
+      "key": "ref79/cit79",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/p29760001470"
+    },
+    {
+      "key": "ref80/cit80",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/wcms.1338"
+    },
+    {
+      "key": "ref81/cit81",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.cej.2021.129307"
+    },
+    {
+      "key": "ref82/cit82",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/kin.550210705"
+    },
+    {
+      "key": "ref83/cit83",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/kin.20153"
+    },
+    {
+      "key": "ref84/cit84",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/ja0493493"
+    },
+    {
+      "key": "ref85/cit85",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1002/aic.15716"
+    },
+    {
+      "key": "ref86/cit86",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.fluid.2014.08.030"
+    },
+    {
+      "key": "ref87/cit87",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/jp075132u"
+    },
+    {
+      "key": "ref88/cit88",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1016/j.comptc.2020.112934"
+    },
+    {
+      "key": "ref89/cit89",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1021/acs.jpca.0c11270"
+    },
+    {
+      "key": "ref90/cit90",
+      "unstructured": "Dassault Syst\u00e8mes, BIOVIA COSMOconf. http://www.3ds.com, (accessed\nJune\n7, 2023)."
+    },
+    {
+      "key": "ref91/cit91",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1007/s10822-020-00337-7"
+    },
+    {
+      "key": "ref92/cit92",
+      "doi-asserted-by": "publisher",
+      "DOI": "10.1039/C9CP06869D"
+    },
+    {
+      "key": "ref93/cit93",
+      "doi-asserted-by": "crossref",
+      "unstructured": "Reuther, A.; Kepner, J.; Byun, C.; Samsi, S.; Arcand, W.; Bestor, D.; Bergeron, B.; Gadepally, V.; Houle, M.; Hubbell, M. Interactive Supercomputing on 40,000 Cores for Machine Learning and Data Analysis.\n                      2018 IEEE High Performance extreme Computing Conference (HPEC)\n                      , IEEE, 2018; pp 1\u20136.",
+      "DOI": "10.1109/HPEC.2018.8547629"
+    }
+  ],
+  "container-title": [
+    "The Journal of Physical Chemistry A"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://pubs.acs.org/doi/pdf/10.1021/acs.jpca.3c01825",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "unspecified"
+    },
+    {
+      "URL": "https://pubs.acs.org/doi/pdf/10.1021/acs.jpca.3c01825",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2023,
+        7,
+        13
+      ]
+    ],
+    "date-time": "2023-07-13T04:22:19Z",
+    "timestamp": 1689222139000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://pubs.acs.org/doi/10.1021/acs.jpca.3c01825"
+    }
+  },
+  "subtitle": [],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2023,
+        6,
+        28
+      ]
+    ]
+  },
+  "references-count": 93,
+  "journal-issue": {
+    "issue": "27",
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          7,
+          13
+        ]
+      ]
+    }
+  },
+  "alternative-id": [
+    "10.1021/acs.jpca.3c01825"
+  ],
+  "URL": "https://doi.org/10.1021/acs.jpca.3c01825",
+  "relation": {},
+  "ISSN": [
+    "1089-5639",
+    "1520-5215"
+  ],
+  "issn-type": [
+    {
+      "value": "1089-5639",
+      "type": "print"
+    },
+    {
+      "value": "1520-5215",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published": {
+    "date-parts": [
+      [
+        2023,
+        6,
+        28
+      ]
+    ]
+  }
+}

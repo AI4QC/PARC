@@ -1,0 +1,2565 @@
+{
+ "common_settings": {
+  "density_fit": true,
+  "grid_level": 3,
+  "conv_tol": 1e-09,
+  "spin": 0,
+  "charge": 0,
+  "threads": 2,
+  "repeats": 3
+ },
+ "protocols": {
+  "B3LYP": {
+   "xc": "b3lyp",
+   "basis": "6-31g(2df,p)",
+   "published": "B3LYP/6-31G(2df,p)",
+   "substitution": null
+  },
+  "BVP86": {
+   "xc": "b88,p86vwn",
+   "basis": "def2-tzvp",
+   "published": "BVP86/TZVP/DGA1",
+   "substitution": "def2-TZVP with the default fitting basis replaces Ahlrichs TZVP/DGA1"
+  },
+  "wB97XD": {
+   "xc": "HYB_GGA_XC_WB97X_D",
+   "basis": "def2-tzvp",
+   "published": "omegaB97X-D/def2-TZVP",
+   "substitution": "dispersion term not evaluated"
+  },
+  "wB97XD3": {
+   "xc": "HYB_GGA_XC_WB97X_D3",
+   "basis": "def2-tzvp",
+   "published": "omegaB97X-D3/def2-TZVP",
+   "substitution": "dispersion term not evaluated"
+  }
+ },
+ "software": {
+  "pyscf": "2.15.0",
+  "gpu4pyscf": "1.9.2"
+ },
+ "host": "huan-System-Product-Name",
+ "gpu": "NVIDIA RTX 6000D",
+ "rows": [
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 3.0483261630288325,
+   "energy_hartree": -574.6041239042088,
+   "n_atoms": 22,
+   "n_basis": 362,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 0.6737642870284617,
+   "energy_hartree": -379.30694660145843,
+   "n_atoms": 9,
+   "n_basis": 192,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 0.6676468429504894,
+   "energy_hartree": -195.32477636528432,
+   "n_atoms": 13,
+   "n_basis": 170,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 2.6621959589538164,
+   "energy_hartree": -574.6070135499979,
+   "n_atoms": 22,
+   "n_basis": 362,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 0.6559156290022656,
+   "energy_hartree": -379.3069466014583,
+   "n_atoms": 9,
+   "n_basis": 192,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 0.6335602210019715,
+   "energy_hartree": -195.32477636528415,
+   "n_atoms": 13,
+   "n_basis": 170,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 1.980406352027785,
+   "energy_hartree": -425.3388878213374,
+   "n_atoms": 22,
+   "n_basis": 320,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 0.5824869369971566,
+   "energy_hartree": -194.11341934640893,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 0.6269942109938711,
+   "energy_hartree": -231.24827180710975,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 2.01871575799305,
+   "energy_hartree": -425.3391294612163,
+   "n_atoms": 22,
+   "n_basis": 320,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 0.5137772029847838,
+   "energy_hartree": -194.11341934640893,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 0.7136344839818776,
+   "energy_hartree": -231.24827180710997,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 1.3096529580070637,
+   "energy_hartree": -364.926593020658,
+   "n_atoms": 18,
+   "n_basis": 279,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 0.5471603269688785,
+   "energy_hartree": -194.11341934640905,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 0.39616605400806293,
+   "energy_hartree": -170.83946501011195,
+   "n_atoms": 7,
+   "n_basis": 119,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 1.2946675019920804,
+   "energy_hartree": -364.92711721839794,
+   "n_atoms": 18,
+   "n_basis": 279,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 0.5565114570199512,
+   "energy_hartree": -194.11341934640893,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 0.39160059799905866,
+   "energy_hartree": -170.8394650101119,
+   "n_atoms": 7,
+   "n_basis": 119,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn13_TS_conf0",
+   "rep": 0,
+   "seconds": 4.632920345000457,
+   "energy_hartree": -730.6174520317059,
+   "n_atoms": 32,
+   "n_basis": 496,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 0,
+   "seconds": 1.4077620020252652,
+   "energy_hartree": -495.9739402726393,
+   "n_atoms": 16,
+   "n_basis": 290,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 0,
+   "seconds": 0.6911816629581153,
+   "energy_hartree": -234.66394615548072,
+   "n_atoms": 16,
+   "n_basis": 206,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 2.4354558610357344,
+   "energy_hartree": -574.6041239042088,
+   "n_atoms": 22,
+   "n_basis": 362,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 0.6169032719917595,
+   "energy_hartree": -379.3069466014582,
+   "n_atoms": 9,
+   "n_basis": 192,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 0.6293708640150726,
+   "energy_hartree": -195.32477636528427,
+   "n_atoms": 13,
+   "n_basis": 170,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 2.6194112169905566,
+   "energy_hartree": -574.6070135499979,
+   "n_atoms": 22,
+   "n_basis": 362,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 0.6436363449902274,
+   "energy_hartree": -379.3069466014583,
+   "n_atoms": 9,
+   "n_basis": 192,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 0.6738288789638318,
+   "energy_hartree": -195.32477636528432,
+   "n_atoms": 13,
+   "n_basis": 170,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 2.0472702860133722,
+   "energy_hartree": -425.33888782133727,
+   "n_atoms": 22,
+   "n_basis": 320,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 0.5483920759870671,
+   "energy_hartree": -194.1134193464091,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 0.5834826079662889,
+   "energy_hartree": -231.24827180710997,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 1.9930733760120347,
+   "energy_hartree": -425.3391294612163,
+   "n_atoms": 22,
+   "n_basis": 320,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 0.5404476810363121,
+   "energy_hartree": -194.11341934640916,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 0.6536552070174366,
+   "energy_hartree": -231.24827180710975,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 1.3338784470106475,
+   "energy_hartree": -364.9265930206579,
+   "n_atoms": 18,
+   "n_basis": 279,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 0.527736910036765,
+   "energy_hartree": -194.11341934640893,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 0.3652619660133496,
+   "energy_hartree": -170.8394650101119,
+   "n_atoms": 7,
+   "n_basis": 119,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 1.2747490179608576,
+   "energy_hartree": -364.9271172183978,
+   "n_atoms": 18,
+   "n_basis": 279,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 0.5710765279945917,
+   "energy_hartree": -194.11341934640916,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 0.3939637909643352,
+   "energy_hartree": -170.83946501011195,
+   "n_atoms": 7,
+   "n_basis": 119,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn13_TS_conf0",
+   "rep": 1,
+   "seconds": 4.592168884002604,
+   "energy_hartree": -730.6174520317061,
+   "n_atoms": 32,
+   "n_basis": 496,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 1,
+   "seconds": 1.4102139730239287,
+   "energy_hartree": -495.97394027263954,
+   "n_atoms": 16,
+   "n_basis": 290,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 1,
+   "seconds": 0.7064113239757717,
+   "energy_hartree": -234.6639461554809,
+   "n_atoms": 16,
+   "n_basis": 206,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 2.4570795070030726,
+   "energy_hartree": -574.6041239042088,
+   "n_atoms": 22,
+   "n_basis": 362,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 0.6307070949696936,
+   "energy_hartree": -379.3069466014582,
+   "n_atoms": 9,
+   "n_basis": 192,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 0.6109254600014538,
+   "energy_hartree": -195.32477636528432,
+   "n_atoms": 13,
+   "n_basis": 170,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 2.6370566870318726,
+   "energy_hartree": -574.6070135499976,
+   "n_atoms": 22,
+   "n_basis": 362,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 0.6789676360203885,
+   "energy_hartree": -379.30694660145843,
+   "n_atoms": 9,
+   "n_basis": 192,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 0.6498783729621209,
+   "energy_hartree": -195.32477636528432,
+   "n_atoms": 13,
+   "n_basis": 170,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 1.9775633470271714,
+   "energy_hartree": -425.3388878213375,
+   "n_atoms": 22,
+   "n_basis": 320,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 0.6183183600078337,
+   "energy_hartree": -194.11341934640876,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 0.6748107339954004,
+   "energy_hartree": -231.24827180710986,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 2.038304078974761,
+   "energy_hartree": -425.3391294612163,
+   "n_atoms": 22,
+   "n_basis": 320,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 0.571227848995477,
+   "energy_hartree": -194.11341934640916,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 0.6483151440043002,
+   "energy_hartree": -231.24827180710997,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 1.317151390016079,
+   "energy_hartree": -364.9265930206581,
+   "n_atoms": 18,
+   "n_basis": 279,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 0.6000533559708856,
+   "energy_hartree": -194.113419346409,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 0.4731357310083695,
+   "energy_hartree": -170.83946501011195,
+   "n_atoms": 7,
+   "n_basis": 119,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 1.3180114260176197,
+   "energy_hartree": -364.9271172183976,
+   "n_atoms": 18,
+   "n_basis": 279,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 0.5863921280251816,
+   "energy_hartree": -194.113419346409,
+   "n_atoms": 11,
+   "n_basis": 160,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 0.387849320017267,
+   "energy_hartree": -170.839465010112,
+   "n_atoms": 7,
+   "n_basis": 119,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn13_TS_conf0",
+   "rep": 2,
+   "seconds": 4.618138316029217,
+   "energy_hartree": -730.6174520317063,
+   "n_atoms": 32,
+   "n_basis": 496,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 2,
+   "seconds": 1.420639022020623,
+   "energy_hartree": -495.9739402726394,
+   "n_atoms": 16,
+   "n_basis": 290,
+   "converged": true
+  },
+  {
+   "method": "B3LYP",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 2,
+   "seconds": 0.7036572570214048,
+   "energy_hartree": -234.66394615548072,
+   "n_atoms": 16,
+   "n_basis": 206,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 3.450031654967461,
+   "energy_hartree": -574.843037162118,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 1.1364186439896002,
+   "energy_hartree": -379.48001922264405,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 1.2793862639809959,
+   "energy_hartree": -195.384172857159,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 3.7920932099805214,
+   "energy_hartree": -574.845020327972,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 1.0528061210061423,
+   "energy_hartree": -379.48001922264393,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 1.1509391790023074,
+   "energy_hartree": -195.38417285715894,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 3.3553513729711995,
+   "energy_hartree": -425.4965507151777,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 0.9691648720181547,
+   "energy_hartree": -194.17847049646525,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 1.1581022900063545,
+   "energy_hartree": -231.33538558959236,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 3.296448856999632,
+   "energy_hartree": -425.4970477284402,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 0.9713713870150968,
+   "energy_hartree": -194.17847049646537,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 1.1395891279680654,
+   "energy_hartree": -231.33538558959225,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 2.1483027710346505,
+   "energy_hartree": -365.0615471295916,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 0.8686939579783939,
+   "energy_hartree": -194.17847049646525,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 0.8415152429952286,
+   "energy_hartree": -170.90385876128806,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 2.168625912978314,
+   "energy_hartree": -365.0621931227332,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 2.360732431989163,
+   "energy_hartree": -194.1784704964653,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 0.8163795059663244,
+   "energy_hartree": -170.903858761288,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn13_TS_conf0",
+   "rep": 0,
+   "seconds": 7.028979196969885,
+   "energy_hartree": -730.9123402748658,
+   "n_atoms": 32,
+   "n_basis": 592,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 0,
+   "seconds": 1.9686156300012954,
+   "energy_hartree": -496.18694159081565,
+   "n_atoms": 16,
+   "n_basis": 346,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 0,
+   "seconds": 1.1409494869876653,
+   "energy_hartree": -234.73367871441567,
+   "n_atoms": 16,
+   "n_basis": 246,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 3.349967253045179,
+   "energy_hartree": -574.8430371621178,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 1.0151923730154522,
+   "energy_hartree": -379.4800192226438,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.143491177004762,
+   "energy_hartree": -195.38417285715894,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 3.759976834000554,
+   "energy_hartree": -574.845020327972,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 1.030535253987182,
+   "energy_hartree": -379.48001922264405,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.1186232729814947,
+   "energy_hartree": -195.38417285715911,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 3.3466945430263877,
+   "energy_hartree": -425.49655071517816,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 0.8831081770476885,
+   "energy_hartree": -194.17847049646502,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.1200042290147394,
+   "energy_hartree": -231.33538558959242,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 3.3101897290325724,
+   "energy_hartree": -425.4970477284403,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 0.8939438699744642,
+   "energy_hartree": -194.17847049646508,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.079353048990015,
+   "energy_hartree": -231.33538558959236,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 2.054365838004742,
+   "energy_hartree": -365.0615471295915,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 0.8912724390393123,
+   "energy_hartree": -194.17847049646525,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 0.7259041219949722,
+   "energy_hartree": -170.903858761288,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 2.0549025250365958,
+   "energy_hartree": -365.0621931227332,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 0.894494038017001,
+   "energy_hartree": -194.1784704964652,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 0.7527429749607109,
+   "energy_hartree": -170.903858761288,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn13_TS_conf0",
+   "rep": 1,
+   "seconds": 6.994786430965178,
+   "energy_hartree": -730.912340274866,
+   "n_atoms": 32,
+   "n_basis": 592,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 1,
+   "seconds": 1.9898110519861802,
+   "energy_hartree": -496.18694159081554,
+   "n_atoms": 16,
+   "n_basis": 346,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.1649843649938703,
+   "energy_hartree": -234.73367871441562,
+   "n_atoms": 16,
+   "n_basis": 246,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 3.4033789319801144,
+   "energy_hartree": -574.8430371621178,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 1.0288826129981317,
+   "energy_hartree": -379.4800192226438,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 1.1109658519853838,
+   "energy_hartree": -195.38417285715906,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 3.769237420987338,
+   "energy_hartree": -574.845020327972,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 1.063373777025845,
+   "energy_hartree": -379.48001922264405,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 1.1186363419983536,
+   "energy_hartree": -195.384172857159,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 3.3432219800306484,
+   "energy_hartree": -425.49655071517805,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 0.9059286289848387,
+   "energy_hartree": -194.17847049646537,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 1.097189791034907,
+   "energy_hartree": -231.3353855895923,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 3.3370142290368676,
+   "energy_hartree": -425.4970477284402,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 0.938487644016277,
+   "energy_hartree": -194.17847049646514,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 1.1047196669969708,
+   "energy_hartree": -231.3353855895922,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 2.07375071401475,
+   "energy_hartree": -365.06154712959125,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 0.8809452470159158,
+   "energy_hartree": -194.1784704964653,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 0.7603879580274224,
+   "energy_hartree": -170.90385876128806,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 2.0579051530221477,
+   "energy_hartree": -365.06219312273345,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 0.9378011770313606,
+   "energy_hartree": -194.17847049646514,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 0.7510289350175299,
+   "energy_hartree": -170.903858761288,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn13_TS_conf0",
+   "rep": 2,
+   "seconds": 6.983485687000211,
+   "energy_hartree": -730.912340274866,
+   "n_atoms": 32,
+   "n_basis": 592,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 2,
+   "seconds": 1.9715082219918258,
+   "energy_hartree": -496.1869415908154,
+   "n_atoms": 16,
+   "n_basis": 346,
+   "converged": true
+  },
+  {
+   "method": "BVP86",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 2,
+   "seconds": 1.1382662919932045,
+   "energy_hartree": -234.73367871441545,
+   "n_atoms": 16,
+   "n_basis": 246,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 4.6142860719701275,
+   "energy_hartree": -574.5907046420621,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 0.888194590981584,
+   "energy_hartree": -379.31705179620667,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 2.201495813962538,
+   "energy_hartree": -195.30746673180187,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 8.17653972102562,
+   "energy_hartree": -574.5935712228375,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 2.501305390964262,
+   "energy_hartree": -379.3170517962068,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 2.308456782018766,
+   "energy_hartree": -195.30746673180187,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 6.596935770998243,
+   "energy_hartree": -425.31416377366463,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 2.2324937590165064,
+   "energy_hartree": -194.10047623402772,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 2.1128899719915353,
+   "energy_hartree": -231.2429902933893,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 6.2551638730219565,
+   "energy_hartree": -425.3138773435718,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 2.168512120959349,
+   "energy_hartree": -194.10047623402795,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 2.2269314670120366,
+   "energy_hartree": -231.2429902933893,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 4.091512946004514,
+   "energy_hartree": -364.89714947447254,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 2.10714768798789,
+   "energy_hartree": -194.10047623402772,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 1.7540422240272164,
+   "energy_hartree": -170.8286923549462,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 4.376964217983186,
+   "energy_hartree": -364.89751905852575,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 2.0355987490038387,
+   "energy_hartree": -194.1004762340279,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 1.8220790839986876,
+   "energy_hartree": -170.82869235494627,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn13_TS_conf0",
+   "rep": 0,
+   "seconds": 13.237759643001482,
+   "energy_hartree": -730.5842322983369,
+   "n_atoms": 32,
+   "n_basis": 592,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 0,
+   "seconds": 4.416237375990022,
+   "energy_hartree": -495.9709738652622,
+   "n_atoms": 16,
+   "n_basis": 346,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 0,
+   "seconds": 2.5505761029780842,
+   "energy_hartree": -234.64877179435612,
+   "n_atoms": 16,
+   "n_basis": 246,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 7.833891030983068,
+   "energy_hartree": -574.5907046420621,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 2.5474149420042522,
+   "energy_hartree": -379.31705179620644,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 2.1657850619521923,
+   "energy_hartree": -195.30746673180187,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 7.914319461036939,
+   "energy_hartree": -574.5935712228372,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 2.5527197630144656,
+   "energy_hartree": -379.3170517962068,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 2.3389658899977803,
+   "energy_hartree": -195.3074667318018,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 6.339877860969864,
+   "energy_hartree": -425.31416377366475,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 2.215152423013933,
+   "energy_hartree": -194.10047623402784,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 2.2073214080301113,
+   "energy_hartree": -231.24299029338925,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 6.2822768820333295,
+   "energy_hartree": -425.3138773435718,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 2.0823641210445203,
+   "energy_hartree": -194.10047623402772,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 2.322726747021079,
+   "energy_hartree": -231.24299029338937,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 4.362659931997769,
+   "energy_hartree": -364.8971494744723,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 2.06882746797055,
+   "energy_hartree": -194.10047623402784,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.3881503169541247,
+   "energy_hartree": -170.8286923549462,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 3.3739711699890904,
+   "energy_hartree": -364.89751905852575,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 1.3677553460001945,
+   "energy_hartree": -194.10047623402772,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.8239005070063286,
+   "energy_hartree": -170.82869235494627,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn13_TS_conf0",
+   "rep": 1,
+   "seconds": 14.547042177990079,
+   "energy_hartree": -730.5842322983365,
+   "n_atoms": 32,
+   "n_basis": 592,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 1,
+   "seconds": 4.370641131012235,
+   "energy_hartree": -495.9709738652617,
+   "n_atoms": 16,
+   "n_basis": 346,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 1,
+   "seconds": 2.5250933209899813,
+   "energy_hartree": -234.64877179435612,
+   "n_atoms": 16,
+   "n_basis": 246,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 7.905747918004636,
+   "energy_hartree": -574.5907046420612,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 2.3242363090394065,
+   "energy_hartree": -379.31705179620667,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 2.153516602993477,
+   "energy_hartree": -195.30746673180198,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 7.996791306009982,
+   "energy_hartree": -574.5935712228377,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 2.2046423739520833,
+   "energy_hartree": -379.3170517962069,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 2.2754230499849655,
+   "energy_hartree": -195.30746673180198,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 6.330264467047527,
+   "energy_hartree": -425.3141637736645,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 2.1496180960093625,
+   "energy_hartree": -194.10047623402784,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 2.2056874889531173,
+   "energy_hartree": -231.2429902933893,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 6.058059285976924,
+   "energy_hartree": -425.31387734357156,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 1.4928101840196177,
+   "energy_hartree": -194.10047623402784,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 1.6339835310354829,
+   "energy_hartree": -231.24299029338943,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 4.193398798990529,
+   "energy_hartree": -364.8971494744722,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 1.9716227810131386,
+   "energy_hartree": -194.10047623402806,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 1.7837602230138145,
+   "energy_hartree": -170.8286923549462,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 4.381558763037901,
+   "energy_hartree": -364.89751905852563,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 1.9540985469939187,
+   "energy_hartree": -194.10047623402795,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 1.8708803320187144,
+   "energy_hartree": -170.82869235494616,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn13_TS_conf0",
+   "rep": 2,
+   "seconds": 14.304110301018227,
+   "energy_hartree": -730.5842322983365,
+   "n_atoms": 32,
+   "n_basis": 592,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 2,
+   "seconds": 4.0492914150236174,
+   "energy_hartree": -495.9709738652617,
+   "n_atoms": 16,
+   "n_basis": 346,
+   "converged": true
+  },
+  {
+   "method": "wB97XD",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 2,
+   "seconds": 2.4955757799907587,
+   "energy_hartree": -234.6487717943563,
+   "n_atoms": 16,
+   "n_basis": 246,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 7.56682228599675,
+   "energy_hartree": -574.6217628900235,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 2.2697637079982087,
+   "energy_hartree": -379.33663794005827,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 2.228261804964859,
+   "energy_hartree": -195.31850106673522,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 7.888415686029475,
+   "energy_hartree": -574.6249458762582,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 2.4200169579708017,
+   "energy_hartree": -379.33663794005827,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 2.149085432989523,
+   "energy_hartree": -195.31850106673522,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 5.239681709033903,
+   "energy_hartree": -425.3390084664027,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 1.3574885259731673,
+   "energy_hartree": -194.11281925808544,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 2.318769857985899,
+   "energy_hartree": -231.25496663021107,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 6.214640218997374,
+   "energy_hartree": -425.3386472217119,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 2.062980405986309,
+   "energy_hartree": -194.1128192580856,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 1.8237801340292208,
+   "energy_hartree": -231.25496663021113,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 0,
+   "seconds": 4.386938102019485,
+   "energy_hartree": -364.91983070193675,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 0,
+   "seconds": 2.0761824680375867,
+   "energy_hartree": -194.11281925808555,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 0,
+   "seconds": 1.6960401040269062,
+   "energy_hartree": -170.83847126530907,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 0,
+   "seconds": 4.492038244963624,
+   "energy_hartree": -364.9201600491418,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 0,
+   "seconds": 2.049927657993976,
+   "energy_hartree": -194.11281925808555,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 0,
+   "seconds": 1.7346316199982539,
+   "energy_hartree": -170.83847126530912,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn13_TS_conf0",
+   "rep": 0,
+   "seconds": 14.595126436965074,
+   "energy_hartree": -730.6253608831726,
+   "n_atoms": 32,
+   "n_basis": 592,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 0,
+   "seconds": 4.135224181984086,
+   "energy_hartree": -495.9979986230451,
+   "n_atoms": 16,
+   "n_basis": 346,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 0,
+   "seconds": 2.483532332989853,
+   "energy_hartree": -234.66433103893652,
+   "n_atoms": 16,
+   "n_basis": 246,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 7.68618052295642,
+   "energy_hartree": -574.6217628900235,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 2.0946190640097484,
+   "energy_hartree": -379.33663794005827,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.8089948929846287,
+   "energy_hartree": -195.3185010667351,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 6.517802176007535,
+   "energy_hartree": -574.6249458762584,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 2.3152106850175187,
+   "energy_hartree": -379.3366379400584,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 2.242056800983846,
+   "energy_hartree": -195.31850106673522,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 6.235503949050326,
+   "energy_hartree": -425.3390084664027,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 2.039680671005044,
+   "energy_hartree": -194.11281925808544,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 2.320305280969478,
+   "energy_hartree": -231.25496663021107,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 6.162560385011602,
+   "energy_hartree": -425.33864722171177,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 2.0869195709819905,
+   "energy_hartree": -194.11281925808555,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.9756133499904536,
+   "energy_hartree": -231.25496663021113,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 1,
+   "seconds": 4.578338824037928,
+   "energy_hartree": -364.9198307019372,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 1,
+   "seconds": 2.021728988038376,
+   "energy_hartree": -194.1128192580855,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.7518258659983985,
+   "energy_hartree": -170.83847126530907,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 1,
+   "seconds": 4.454367570986506,
+   "energy_hartree": -364.92016004914194,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 1,
+   "seconds": 2.1230658949934877,
+   "energy_hartree": -194.1128192580855,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.7632705650175922,
+   "energy_hartree": -170.83847126530895,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn13_TS_conf0",
+   "rep": 1,
+   "seconds": 14.368840551003814,
+   "energy_hartree": -730.6253608831723,
+   "n_atoms": 32,
+   "n_basis": 592,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 1,
+   "seconds": 3.9178697839961387,
+   "energy_hartree": -495.9979986230453,
+   "n_atoms": 16,
+   "n_basis": 346,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 1,
+   "seconds": 1.8831316329888068,
+   "energy_hartree": -234.66433103893647,
+   "n_atoms": 16,
+   "n_basis": 246,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 7.00344247801695,
+   "energy_hartree": -574.6217628900235,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 2.361000861041248,
+   "energy_hartree": -379.3366379400587,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 2.150128620036412,
+   "energy_hartree": -195.31850106673505,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 7.501177516009193,
+   "energy_hartree": -574.6249458762579,
+   "n_atoms": 22,
+   "n_basis": 432,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 1.975727902026847,
+   "energy_hartree": -379.3366379400584,
+   "n_atoms": 9,
+   "n_basis": 229,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn8_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 2.1150767970248125,
+   "energy_hartree": -195.31850106673522,
+   "n_atoms": 13,
+   "n_basis": 203,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 6.244986480975058,
+   "energy_hartree": -425.3390084664029,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 1.9844254760537297,
+   "energy_hartree": -194.11281925808544,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 2.2985105379484594,
+   "energy_hartree": -231.25496663021113,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 6.218448738974985,
+   "energy_hartree": -425.33864722171165,
+   "n_atoms": 22,
+   "n_basis": 382,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 2.1455321540124714,
+   "energy_hartree": -194.11281925808544,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn9_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 2.1446514010312967,
+   "energy_hartree": -231.25496663021107,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path1_TS_conf0",
+   "rep": 2,
+   "seconds": 4.550364057009574,
+   "energy_hartree": -364.91983070193675,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path1_reactant1_conf0",
+   "rep": 2,
+   "seconds": 2.1080027949647047,
+   "energy_hartree": -194.11281925808555,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path1_reactant2_conf0",
+   "rep": 2,
+   "seconds": 1.747819630021695,
+   "energy_hartree": -170.83847126530907,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path2_TS_conf0",
+   "rep": 2,
+   "seconds": 4.527051981014665,
+   "energy_hartree": -364.92016004914194,
+   "n_atoms": 18,
+   "n_basis": 333,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path2_reactant1_conf0",
+   "rep": 2,
+   "seconds": 2.13257448800141,
+   "energy_hartree": -194.11281925808566,
+   "n_atoms": 11,
+   "n_basis": 191,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn10_path2_reactant2_conf0",
+   "rep": 2,
+   "seconds": 1.415383768035099,
+   "energy_hartree": -170.838471265309,
+   "n_atoms": 7,
+   "n_basis": 142,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn13_TS_conf0",
+   "rep": 2,
+   "seconds": 13.286371680966113,
+   "energy_hartree": -730.6253608831726,
+   "n_atoms": 32,
+   "n_basis": 592,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn13_reactant1_conf0",
+   "rep": 2,
+   "seconds": 4.522320128977299,
+   "energy_hartree": -495.99799862304485,
+   "n_atoms": 16,
+   "n_basis": 346,
+   "converged": true
+  },
+  {
+   "method": "wB97XD3",
+   "name": "rxn13_reactant2_conf0",
+   "rep": 2,
+   "seconds": 2.438775892020203,
+   "energy_hartree": -234.66433103893647,
+   "n_atoms": 16,
+   "n_basis": 246,
+   "converged": true
+  }
+ ]
+}

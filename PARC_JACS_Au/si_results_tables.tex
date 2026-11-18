@@ -1,0 +1,66 @@
+
+
+\section*{S10. Complete baseline and fold comparisons}
+All numerical comparisons in Tables~\ref{tab:all-random}--\ref{tab:fold-results} use the F12a electronic references, with errors reported in kcal~mol$^{-1}$. Each table defines its own common cohort. A dash indicates that a target was not predicted or that a method was unavailable on the complete cohort. The full per-reaction predictions, tier-specific MAEs, RMSEs, signed errors, coverage, and paired bootstrap results are provided in \path{results/}. Historical PARC models retain their original names and earlier training labels; their predictions are rescored against F12a here. Figure~\ref{fig:S2} compares these archived models with PARC; the models differ in training labels, budgets, and protocols.
+\begin{table}[!htbp]\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{Common reaction-level test comparison on 1,192 reactions. Entries are MAEs.}
+\label{tab:all-random}
+\begin{tabular}{lrrr}\toprule
+Model & Forward & Backward & Reaction energy \\\midrule
+GFN2-xTB & 7.70152 & 10.14223 & 11.38950 \\
+ODM2 & 11.54342 & 10.81165 & 10.46568 \\
+AIQM1 & 8.67113 & 8.51182 & 4.51314 \\
+ANI-1ccx & 13.72054 & 12.96287 & 7.54999 \\
+Pretrained UMA & 1.91460 & 1.83996 & 1.34251 \\
+Historical PARC (F12b) & 0.85162 & 0.89139 & 0.40858 \\
+Uni-Mol2 & 5.57459 & -- & -- \\
+PARC (F12a) & 0.59365 & 0.62948 & 0.21060 \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[!htbp]\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{Common 11,916-reaction comparison. PARC and Uni-Mol2 predictions are pooled from held-out reactant-group folds. Entries are MAEs.}
+\label{tab:all-oof}
+\begin{tabular}{lrrr}\toprule
+Model & Forward & Backward & Reaction energy \\\midrule
+GFN2-xTB & 7.64541 & 9.94926 & 11.42942 \\
+ODM2 & 11.11483 & 10.69780 & 10.14969 \\
+AIQM1 & 8.81354 & 8.83520 & 4.41841 \\
+ANI-1ccx & 13.78350 & 13.14845 & 7.67204 \\
+Pretrained UMA & 1.90685 & 1.83454 & 1.31722 \\
+Historical PARC (F12b) & 0.95236 & 0.98754 & 0.46215 \\
+Uni-Mol2 & 6.26174 & -- & -- \\
+PARC (F12a) & 0.71666 & 0.73491 & 0.26449 \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[!htbp]\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{Common DFT-cohort comparison on 1,171 reactions, retaining the frozen admission mask. Entries are MAEs.}
+\label{tab:all-matched}
+\begin{tabular}{lrrr}\toprule
+Model & Forward & Backward & Reaction energy \\\midrule
+GFN2-xTB & 7.72417 & 10.17230 & 11.45249 \\
+ODM2 & 11.53501 & 10.78035 & 10.47543 \\
+AIQM1 & 8.64209 & 8.52019 & 4.48636 \\
+ANI-1ccx & 13.63022 & 12.95476 & 7.51821 \\
+Pretrained UMA & 1.91400 & 1.84281 & 1.33712 \\
+Historical PARC (F12b) & 0.85300 & 0.89063 & 0.40596 \\
+Uni-Mol2 & 5.58682 & -- & -- \\
+UKS $\omega$B97M-V & 1.88650 & 1.81704 & 1.33135 \\
+PARC (F12a) & 0.59434 & 0.62831 & 0.20883 \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[!htbp]\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{Held-out fold MAEs. F and B denote forward and backward barriers, and reaction denotes reaction energy. Fold sizes differ; the pooled OOF estimate is computed from unique predictions, not from an unweighted mean of these rows.}
+\label{tab:fold-results}
+\begin{tabular}{lrrrrr}\toprule
+Fold & Reactions & PARC F & PARC B & PARC reaction & Uni-Mol2 F \\\midrule
+Fold 1 & 2,381 & 0.72178 & 0.74565 & 0.24968 & 5.94822 \\
+Fold 2 & 2,473 & 0.69322 & 0.70354 & 0.24541 & 6.03111 \\
+Fold 3 & 2,390 & 0.75373 & 0.76812 & 0.29970 & 6.88214 \\
+Fold 4 & 2,328 & 0.69219 & 0.70954 & 0.26184 & 6.20953 \\
+Fold 5 & 2,344 & 0.72269 & 0.74843 & 0.26643 & 6.24280 \\
+\bottomrule\end{tabular}
+\end{table}

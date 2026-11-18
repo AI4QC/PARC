@@ -1,0 +1,368 @@
+[
+  {
+    "cohort": "random_val",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1190
+  },
+  {
+    "cohort": "random_val",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1190
+  },
+  {
+    "cohort": "random_val",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1190
+  },
+  {
+    "cohort": "random_val",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1190
+  },
+  {
+    "cohort": "random_val",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1190
+  },
+  {
+    "cohort": "random_test",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 21
+  },
+  {
+    "cohort": "fold1_val",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1041
+  },
+  {
+    "cohort": "fold1_val",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1041
+  },
+  {
+    "cohort": "fold1_val",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1041
+  },
+  {
+    "cohort": "fold1_val",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1041
+  },
+  {
+    "cohort": "fold1_val",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1042
+  },
+  {
+    "cohort": "fold1_test",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2163
+  },
+  {
+    "cohort": "fold1_test",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2163
+  },
+  {
+    "cohort": "fold1_test",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2163
+  },
+  {
+    "cohort": "fold1_test",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2163
+  },
+  {
+    "cohort": "fold1_test",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2165
+  },
+  {
+    "cohort": "fold2_val",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1034
+  },
+  {
+    "cohort": "fold2_val",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1034
+  },
+  {
+    "cohort": "fold2_val",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1034
+  },
+  {
+    "cohort": "fold2_val",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1034
+  },
+  {
+    "cohort": "fold2_val",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1035
+  },
+  {
+    "cohort": "fold2_test",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2219
+  },
+  {
+    "cohort": "fold2_test",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2219
+  },
+  {
+    "cohort": "fold2_test",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2219
+  },
+  {
+    "cohort": "fold2_test",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2219
+  },
+  {
+    "cohort": "fold2_test",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2224
+  },
+  {
+    "cohort": "fold3_val",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1063
+  },
+  {
+    "cohort": "fold3_val",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1063
+  },
+  {
+    "cohort": "fold3_val",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1063
+  },
+  {
+    "cohort": "fold3_val",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1063
+  },
+  {
+    "cohort": "fold3_val",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1065
+  },
+  {
+    "cohort": "fold3_test",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2160
+  },
+  {
+    "cohort": "fold3_test",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2160
+  },
+  {
+    "cohort": "fold3_test",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2160
+  },
+  {
+    "cohort": "fold3_test",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2160
+  },
+  {
+    "cohort": "fold3_test",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2162
+  },
+  {
+    "cohort": "fold4_val",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 976
+  },
+  {
+    "cohort": "fold4_val",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 976
+  },
+  {
+    "cohort": "fold4_val",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 976
+  },
+  {
+    "cohort": "fold4_val",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 976
+  },
+  {
+    "cohort": "fold4_val",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 979
+  },
+  {
+    "cohort": "fold4_test",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2071
+  },
+  {
+    "cohort": "fold4_test",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2071
+  },
+  {
+    "cohort": "fold4_test",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2071
+  },
+  {
+    "cohort": "fold4_test",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2071
+  },
+  {
+    "cohort": "fold4_test",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2079
+  },
+  {
+    "cohort": "fold5_val",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1061
+  },
+  {
+    "cohort": "fold5_val",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1061
+  },
+  {
+    "cohort": "fold5_val",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1061
+  },
+  {
+    "cohort": "fold5_val",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1061
+  },
+  {
+    "cohort": "fold5_val",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 1066
+  },
+  {
+    "cohort": "fold5_test",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2111
+  },
+  {
+    "cohort": "fold5_test",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2111
+  },
+  {
+    "cohort": "fold5_test",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2111
+  },
+  {
+    "cohort": "fold5_test",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2111
+  },
+  {
+    "cohort": "fold5_test",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 2115
+  },
+  {
+    "cohort": "cv5_oof",
+    "model": "UMA_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 10724
+  },
+  {
+    "cohort": "cv5_oof",
+    "model": "PARC_old_random",
+    "status": "not_available_for_entire_cohort",
+    "missing": 10724
+  },
+  {
+    "cohort": "cv5_oof",
+    "model": "First_finetune",
+    "status": "not_available_for_entire_cohort",
+    "missing": 10724
+  },
+  {
+    "cohort": "cv5_oof",
+    "model": "UniMol2_rawbarrier_F12b_archived",
+    "status": "not_available_for_entire_cohort",
+    "missing": 10724
+  },
+  {
+    "cohort": "cv5_oof",
+    "model": "DFT_wB97M-V",
+    "status": "not_available_for_entire_cohort",
+    "missing": 10745
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "model": "PARC_F12a",
+    "run": "random",
+    "path": "<EXPERIMENT_ROOT>/baselines/evaluation/parc/random/inference_ema.pt",
+    "bytes": 1172789186,
+    "sha256": "5711d8d247066ce49124106becef4e3aaa4d9205ef77dcbefe80f3dbb39a279e"
+  },
+  {
+    "model": "UniMol2_F12a",
+    "run": "random",
+    "path": "<EXPERIMENT_ROOT>/baselines/runs/random/checkpoints/epoch_0097.pt",
+    "bytes": 969207803,
+    "sha256": "5f363fa34f320ab7984298f0d01e5268250790c78c38de1be669419f0f7e2588"
+  },
+  {
+    "model": "PARC_F12a",
+    "run": "fold1",
+    "path": "<EXPERIMENT_ROOT>/baselines/evaluation/parc/fold1/inference_ema.pt",
+    "bytes": 1172789122,
+    "sha256": "f52d62f2b1c376d26ef081480ea778324b5281e542809352b19cd43d8c2d248f"
+  },
+  {
+    "model": "UniMol2_F12a",
+    "run": "fold1",
+    "path": "<EXPERIMENT_ROOT>/baselines/runs/fold1/checkpoints/epoch_0098.pt",
+    "bytes": 969207803,
+    "sha256": "12a28bd95ce022c9ac09c89143cad41e79925acca339f8156a311f0561962fc6"
+  },
+  {
+    "model": "PARC_F12a",
+    "run": "fold2",
+    "path": "<EXPERIMENT_ROOT>/baselines/evaluation/parc/fold2/inference_ema.pt",
+    "bytes": 1172789122,
+    "sha256": "e1610bd53beac88ead05e7f72042c4e384bbf34b7ee8f1382bd254e5c03b2eea"
+  },
+  {
+    "model": "UniMol2_F12a",
+    "run": "fold2",
+    "path": "<EXPERIMENT_ROOT>/baselines/runs/fold2/checkpoints/epoch_0098.pt",
+    "bytes": 969207803,
+    "sha256": "c1397813f5fe4f8df98625ee035283f97179f0346d086c74651528e2e9b1a36e"
+  },
+  {
+    "model": "PARC_F12a",
+    "run": "fold3",
+    "path": "<EXPERIMENT_ROOT>/baselines/evaluation/parc/fold3/inference_ema.pt",
+    "bytes": 1172789122,
+    "sha256": "5008229fc8dda261bb5a1628898bb361b7648d57f6df9cac344c8493ee8ba76f"
+  },
+  {
+    "model": "UniMol2_F12a",
+    "run": "fold3",
+    "path": "<EXPERIMENT_ROOT>/baselines/runs/fold3/checkpoints/epoch_0089.pt",
+    "bytes": 969207803,
+    "sha256": "1014a93644840565d3ee3222f34250c145432c455f61e243c76a7eb7e75f9c08"
+  },
+  {
+    "model": "PARC_F12a",
+    "run": "fold4",
+    "path": "<EXPERIMENT_ROOT>/baselines/evaluation/parc/fold4/inference_ema.pt",
+    "bytes": 1172789122,
+    "sha256": "e1748aa7d42161d4eb83d2f45385aa89246661569c2b9ba8aada1ef10c94cae9"
+  },
+  {
+    "model": "UniMol2_F12a",
+    "run": "fold4",
+    "path": "<EXPERIMENT_ROOT>/baselines/runs/fold4/checkpoints/epoch_0095.pt",
+    "bytes": 969207803,
+    "sha256": "8db36e704df15ac0c44d1d835a7174c4e5f493b2c932ab22e95f03ab754c7472"
+  },
+  {
+    "model": "PARC_F12a",
+    "run": "fold5",
+    "path": "<EXPERIMENT_ROOT>/baselines/evaluation/parc/fold5/inference_ema.pt",
+    "bytes": 1172789122,
+    "sha256": "a87c910f224f79eaa3ac0d79533f9d75d5167c655831e108182fd8deb87afb8c"
+  },
+  {
+    "model": "UniMol2_F12a",
+    "run": "fold5",
+    "path": "<EXPERIMENT_ROOT>/baselines/runs/fold5/checkpoints/epoch_0100.pt",
+    "bytes": 969207803,
+    "sha256": "ff21032446163ef5456c0bbb9db608ddcd2a65f8e7ae0c0e26a529c3308f9db2"
+  }
+]

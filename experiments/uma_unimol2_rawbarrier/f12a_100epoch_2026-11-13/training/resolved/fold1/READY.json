@@ -1,0 +1,27 @@
+{
+  "run": "fold1",
+  "reference": "RHF:RCCSD(T)-F12a/cc-pVDZ-F12",
+  "structures": {
+    "train": 27751,
+    "val": 3851,
+    "test": 7909
+  },
+  "reactions": {
+    "train": 8367,
+    "val": 1168,
+    "test": 2381
+  },
+  "historical_normalizer_Z_minus_1": 98.98298694579958,
+  "correct_reference_diagnostic_std": 0.19701376245703928,
+  "element_refs": {
+    "1": -16.632528712468684,
+    "6": -1034.3313751422054,
+    "7": -1487.902758112727,
+    "8": -2044.9298523247674
+  },
+  "fit_element_refs_on": "train_only",
+  "test_used_for_training_or_selection": false,
+  "charge_and_spin": "Historical common_transform defaults charge=0, spin=0 retained",
+  "database_order": "Frozen manifest order within each partition",
+  "manifest_sha256": "b5aeb71a51497010c55386e80b42862f685481c079a8afd4568485e0f4d764bf"
+}

@@ -1,0 +1,601 @@
+job:
+  run_name: parc_f12a_random
+  timestamp_id: extend100_stop20_20261111_161004
+  run_dir: <EXPERIMENT_ROOT>/runs/random
+  device_type: CUDA
+  debug: true
+  scheduler:
+    mode: LOCAL
+    distributed_init_method: TCP
+    ranks_per_node: 1
+    num_nodes: 1
+    num_array_jobs: 1
+    slurm:
+      mem_gb: 80
+      timeout_hr: 168
+      cpus_per_task: 8
+      partition: null
+      qos: null
+      account: null
+      additional_parameters: null
+    use_ray: false
+    ray_cluster:
+      head_gpus: 0
+  logger: null
+  seed: 0
+  deterministic: false
+  runner_state_path: <EXPERIMENT_ROOT>/runs/random/handoff100_20261111_161004/checkpoints/pre_transition
+  metadata:
+    commit: core:None,experimental:NA
+    log_dir: <EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/logs
+    checkpoint_dir: <EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/checkpoints
+    results_dir: <EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/results
+    config_path: <EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/canonical_config.yaml
+    preemption_checkpoint_dir: <EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/checkpoints/preemption_state
+    cluster_name: local-node
+    array_job_num: 0
+    slurm_env:
+      job_id: null
+      raw_job_id: null
+      array_job_id: null
+      array_task_id: null
+      restart_count: null
+  graph_parallel_group_size: null
+runner:
+  _target_: fairchem.core.components.train.train_runner.TrainEvalRunner
+  train_dataloader:
+    _target_: fairchem.core.components.common.dataloader_builder.get_dataloader
+    dataset:
+      _target_: fairchem.core.datasets.mt_concat_dataset.create_concat_dataset
+      dataset_configs:
+        omol:
+          splits:
+            train:
+              src: <EXPERIMENT_ROOT>/datasets/random/train
+          format: ase_db
+          transforms:
+            common_transform:
+              dataset_name: omol
+            stress_reshape_transform:
+              dataset_name: omol
+      combined_dataset_config:
+        sampling:
+          type: temperature
+          temperature: 1.0
+    batch_sampler_fn:
+      _target_: fairchem.core.common.data_parallel.BalancedBatchSampler
+      _partial_: true
+      batch_size: 16
+      shuffle: true
+      seed: 0
+    num_workers: 0
+    collate_fn:
+      _target_: fairchem.core.units.mlip_unit.mlip_unit.mt_collater_adapter
+      tasks:
+      - _target_: fairchem.core.units.mlip_unit.mlip_unit.Task
+        name: energy
+        level: system
+        property: energy
+        loss_fn:
+          _target_: fairchem.core.modules.loss.DDPMTLoss
+          loss_fn:
+            _target_: fairchem.core.modules.loss.PerAtomMAELoss
+          coefficient: 20
+        out_spec:
+          dim:
+          - 1
+          dtype: float32
+        normalizer:
+          _target_: fairchem.core.modules.normalization.normalizer.Normalizer
+          mean: 0.0
+          rmsd: 98.87815095296757
+        element_references:
+          _target_: fairchem.core.modules.normalization.element_references.ElementReferences
+          element_references:
+            _target_: torch.DoubleTensor
+            _args_:
+            - - -2.4324106523731214e-14
+              - -16.6316447104507
+              - 4.547473508864641e-13
+              - 0.0
+              - 0.0
+              - 0.0
+              - -1034.332069459455
+              - -1487.8955552326338
+              - -2044.9345442246085
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+        datasets:
+        - omol
+        metrics:
+        - mae
+        - per_atom_mae
+  eval_dataloader:
+    _target_: fairchem.core.components.common.dataloader_builder.get_dataloader
+    dataset:
+      _target_: fairchem.core.datasets.mt_concat_dataset.create_concat_dataset
+      dataset_configs:
+        omol:
+          splits:
+            val:
+              src: <EXPERIMENT_ROOT>/datasets/random/val
+          format: ase_db
+          transforms:
+            common_transform:
+              dataset_name: omol
+            stress_reshape_transform:
+              dataset_name: omol
+      combined_dataset_config:
+        sampling:
+          type: temperature
+          temperature: 1.0
+    batch_sampler_fn:
+      _target_: fairchem.core.common.data_parallel.BalancedBatchSampler
+      _partial_: true
+      batch_size: 16
+      shuffle: false
+      seed: 0
+    num_workers: 0
+    collate_fn:
+      _target_: fairchem.core.units.mlip_unit.mlip_unit.mt_collater_adapter
+      tasks:
+      - _target_: fairchem.core.units.mlip_unit.mlip_unit.Task
+        name: energy
+        level: system
+        property: energy
+        loss_fn:
+          _target_: fairchem.core.modules.loss.DDPMTLoss
+          loss_fn:
+            _target_: fairchem.core.modules.loss.PerAtomMAELoss
+          coefficient: 20
+        out_spec:
+          dim:
+          - 1
+          dtype: float32
+        normalizer:
+          _target_: fairchem.core.modules.normalization.normalizer.Normalizer
+          mean: 0.0
+          rmsd: 98.87815095296757
+        element_references:
+          _target_: fairchem.core.modules.normalization.element_references.ElementReferences
+          element_references:
+            _target_: torch.DoubleTensor
+            _args_:
+            - - -2.4324106523731214e-14
+              - -16.6316447104507
+              - 4.547473508864641e-13
+              - 0.0
+              - 0.0
+              - 0.0
+              - -1034.332069459455
+              - -1487.8955552326338
+              - -2044.9345442246085
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+              - 0.0
+        datasets:
+        - omol
+        metrics:
+        - mae
+        - per_atom_mae
+  train_eval_unit:
+    _target_: parc_runtime.ResumableUnit
+    job_config:
+      run_name: parc_f12a_random
+      timestamp_id: extend100_stop20_20261111_161004
+      run_dir: <EXPERIMENT_ROOT>/runs/random
+      device_type: CUDA
+      debug: true
+      scheduler:
+        mode: LOCAL
+        distributed_init_method: TCP
+        ranks_per_node: 1
+        num_nodes: 1
+        num_array_jobs: 1
+        slurm:
+          mem_gb: 80
+          timeout_hr: 168
+          cpus_per_task: 8
+          partition: null
+          qos: null
+          account: null
+          additional_parameters: null
+        use_ray: false
+        ray_cluster:
+          head_gpus: 0
+      logger: null
+      seed: 0
+      deterministic: false
+      runner_state_path: <EXPERIMENT_ROOT>/runs/random/handoff100_20261111_161004/checkpoints/pre_transition
+      metadata:
+        commit: core:None,experimental:NA
+        log_dir: <EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/logs
+        checkpoint_dir: <EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/checkpoints
+        results_dir: <EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/results
+        config_path: <EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/canonical_config.yaml
+        preemption_checkpoint_dir: <EXPERIMENT_ROOT>/runs/random/extend100_stop20_20261111_161004/checkpoints/preemption_state
+        cluster_name: local-node
+        array_job_num: 0
+        slurm_env:
+          job_id: null
+          raw_job_id: null
+          array_job_id: null
+          array_task_id: null
+          restart_count: null
+      graph_parallel_group_size: null
+    tasks:
+    - _target_: fairchem.core.units.mlip_unit.mlip_unit.Task
+      name: energy
+      level: system
+      property: energy
+      loss_fn:
+        _target_: fairchem.core.modules.loss.DDPMTLoss
+        loss_fn:
+          _target_: fairchem.core.modules.loss.PerAtomMAELoss
+        coefficient: 20
+      out_spec:
+        dim:
+        - 1
+        dtype: float32
+      normalizer:
+        _target_: fairchem.core.modules.normalization.normalizer.Normalizer
+        mean: 0.0
+        rmsd: 98.87815095296757
+      element_references:
+        _target_: fairchem.core.modules.normalization.element_references.ElementReferences
+        element_references:
+          _target_: torch.DoubleTensor
+          _args_:
+          - - -2.4324106523731214e-14
+            - -16.6316447104507
+            - 4.547473508864641e-13
+            - 0.0
+            - 0.0
+            - 0.0
+            - -1034.332069459455
+            - -1487.8955552326338
+            - -2044.9345442246085
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+            - 0.0
+      datasets:
+      - omol
+      metrics:
+      - mae
+      - per_atom_mae
+    model:
+      _target_: fairchem.core.models.base.HydraModel
+      backbone:
+        num_experts: 32
+        sphere_channels: 128
+        max_neighbors: 300
+        edge_channels: 128
+        regress_stress: true
+        norm_type: rms_norm_sh
+        cs_emb_grad: true
+        moe_layer_type: pytorch
+        max_num_elements: 100
+        otf_graph: true
+        cutoff: 6
+        regress_forces: true
+        hidden_channels: 128
+        chg_spin_emb_type: rand_emb
+        moe_dropout: 0.05
+        use_global_embedding: false
+        mmax: 2
+        use_pbc_single: true
+        num_distance_basis: 64
+        num_layers: 4
+        ff_type: spectral
+        model: fairchem.core.models.uma.escn_moe.eSCNMDMoeBackbone
+        use_composition_embedding: true
+        lmax: 2
+        use_pbc: true
+        distance_function: gaussian
+        direct_forces: false
+        act_type: gate
+        dataset_list:
+        - oc20
+        - omol
+        - omat
+        - odac
+        - omc
+        model_version: 1.1
+        always_use_pbc: false
+      heads:
+        efs:
+          module: fairchem.core.models.uma.escn_md.MLP_EFS_Head
+      pass_through_head_outputs: true
+    optimizer_fn:
+      _target_: torch.optim.AdamW
+      _partial_: true
+      lr: 0.0001
+      weight_decay: 0.001
+    cosine_lr_scheduler_fn:
+      _target_: fairchem.core.units.mlip_unit.mlip_unit._get_consine_lr_scheduler
+      _partial_: true
+      warmup_factor: 0.2
+      warmup_epochs: 0.01
+      lr_min_factor: 0.01
+      epochs: 10
+      steps: null
+    print_every: 10
+    clip_grad_norm: 100
+    save_inference_ckpt: false
+  max_epochs: 100
+  max_steps: null
+  evaluate_every_n_steps: null
+  callbacks:
+  - _target_: parc_early_stop.BarrierCheckpoints
+    checkpoint_every_n_steps: 1000
+    max_saved_checkpoints: 2
+    manifest_path: <EXPERIMENT_ROOT>/datasets/random/manifest.csv
+    baseline_metrics_path: <EXPERIMENT_ROOT>/analysis/accuracy_20261111_baseline10/random/metrics.json
+    baseline_checkpoint: <EXPERIMENT_ROOT>/runs/random/baseline10/checkpoints/final
+    patience: 20
+    min_delta: 0.001

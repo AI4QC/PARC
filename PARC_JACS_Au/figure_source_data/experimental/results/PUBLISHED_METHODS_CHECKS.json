@@ -1,0 +1,24 @@
+{
+  "source_sha256": {
+    "sources/acs_si_zip/SI_for_submission/calculations/B3LYP/kliq_prediction_results.csv": "489ec4f69ba8367872cc4a3d85e37595bafb0e552f8b46d8e3d80608a7e4a0d0",
+    "sources/acs_si_zip/SI_for_submission/calculations/BVP86/kliq_prediction_results.csv": "949d7ca4367d27f833dad154bb4741e3797ab818dc38ad25d83e537433a169f2",
+    "sources/acs_si_zip/SI_for_submission/calculations/M062X/kliq_prediction_results.csv": "33d4a4a323172cbca9e8c730bed307cd9174ed66ebe039668cad3c9ad8230ba2",
+    "sources/acs_si_zip/SI_for_submission/calculations/wB97XD/kliq_prediction_results.csv": "4f4e0e13c024c9eb43eeb405538c47bec020cf0138b7d3c1d3f43d2b40a1535e",
+    "sources/acs_si_zip/SI_for_submission/calculations/wB97XD3/kliq_prediction_results.csv": "20236e1776dd85f069c26ad8f2a0a679ee3a03701ec6cf86521a188ba520d06f",
+    "sources/acs_si_zip/SI_for_submission/calculations/CBS-QB3/kliq_prediction_results.csv": "aa379609c18f61145d57e3e28040da7d1c7cf5053c0feff9fa2f721254497dfd",
+    "sources/acs_si_zip/SI_for_submission/calculations/DLPNO-CCSD(T)-F12_SinglePoint/kliq_prediction_results.csv": "392be6343b9c3d344f5085aa27817baa20a3448994cd3a556d82eb0da1a7f8df"
+  },
+  "experimental_records_matched_per_method": 71,
+  "methods": 7,
+  "total_with_PARC": 8,
+  "prediction_rows": 3408,
+  "experimental_identity_rate_temperature_unit_checks_pass": true,
+  "max_experiment_relative_numeric_difference": 2.282618538629322e-13,
+  "source_rate_rounding_max_B3LYP_effective_barrier_difference_kcal": 0.003819374968209388,
+  "electronic_functional_only_ablation": false,
+  "geometries_and_thermal_corrections_differ_between_source_methods": true,
+  "same_solvent_setting_label": true,
+  "primary_setting_selected_before_comparison": true,
+  "wB97M_V_experimental_result_available": false,
+  "CBS_QB3_and_DLPNO_are_not_DFT_functionals": true
+}

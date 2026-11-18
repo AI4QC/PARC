@@ -8,22 +8,34 @@
 
 Supporting data, reference calculations and code for:
 
-> **Ranking competing reaction pathways at coupled-cluster accuracy with a
-> fine-tuned universal interatomic potential.**
-> Manuscript and figures in [`paper/`](paper/). Not yet submitted.
+> **Fast Reaction Energetics and Pathway Ranking at Coupled-Cluster Accuracy.**
+> Manuscript, Supporting Information and figure source data in
+> [`PARC_JACS_Au/`](PARC_JACS_Au/). Prepared for *JACS Au*; not yet submitted.
 
-The universal interatomic potential UMA, fine-tuned on CCSD(T)-F12a energies of
-9 534 reactions from the revisited RDB7 data set with no forces, so that one
-model supplies reactant, transition-state and product energies at
-coupled-cluster quality. On 1 192 held-out reactions it reaches **0.84**,
-**0.88** and **0.43** kcal/mol for forward barriers, backward barriers and
-reaction energies, and ranks **97 %** of pathway pairs separated by
-2–5 kcal/mol correctly, against about 60 % for semi-empirical and
-general-purpose machine-learning methods.
+PARC is the universal interatomic potential UMA (UMA-S-1p1) fine-tuned on
+CCSD(T)-F12a total energies of 9 534 gas-phase reactions from the revisited
+RDB7 dataset, with no forces. One model supplies forward barriers, backward
+barriers and reaction energies from supplied geometries. All errors below are
+in kcal/mol against CCSD(T)-F12a electronic energies.
 
-Three names are used throughout and are not interchangeable: **PARC** is the
-work and this repository, **rRDB7** is the data set (RDB7 as revisited by Liu
-*et al.*), **UMA-FT** is the fine-tuned model.
+| Test | Reactions | Forward MAE | Backward MAE | Reaction-energy MAE | Pairs with 2 ≤ gap < 5 ordered correctly |
+|---|---:|---:|---:|---:|---:|
+| Reaction-level test split | 1 192 | **0.59** | **0.63** | 0.21 | 63 / 64 |
+| Reactant-grouped five-fold, out-of-fold | 11 916 | **0.72** | **0.73** | 0.26 | 6 058 / 6 224 (97.3 %) |
+
+Pathway pairs closer than 2 kcal/mol are harder: 77.5 % are ordered correctly
+in the grouped test. Combined with published thermal and solvent corrections,
+PARC gives a reaction-balanced MAE of 1.92 kcal/mol in activation free energies
+derived from experimental solution-phase rate constants (four reactions, 65
+conditions), against 2.97–4.47 kcal/mol for four DFT functionals. Once loaded, it
+evaluates the 21 reactant and transition-state records of that comparison
+22.5 times faster than GPU-accelerated B3LYP on the same GPU.
+
+**PARC** names both the fine-tuned model and this repository; **rRDB7** is the
+dataset (RDB7 as revisited by Liu *et al.*). Older files call the model
+**UMA-FT**, and files dated before November 2026 report an earlier model with
+forward and backward MAEs of 0.84 and 0.88 kcal/mol. Those numbers are
+superseded by the table above.
 
 ---
 
@@ -31,7 +43,9 @@ work and this repository, **rRDB7** is the data set (RDB7 as revisited by Liu
 
 | Path | Contents |
 |---|---|
-| [`paper/`](paper/) | Manuscript and SI (`manuscript/`), figures with their plotting scripts and per-panel source data (`figures/`), and the stratified error analysis behind the reported numbers (`analysis/`). |
+| [`PARC_JACS_Au/`](PARC_JACS_Au/) | **Current manuscript.** LaTeX sources and PDFs of the main text and SI, figures, per-panel source data and plotting scripts (`figure_source_data/`), the experimental-rate comparison and timing benchmarks (`figure_source_data/experimental/`), and numerical audits (`evidence/`). See its README. |
+| [`experiments/uma_unimol2_rawbarrier/f12a_100epoch_2026-11-13/`](experiments/uma_unimol2_rawbarrier/f12a_100epoch_2026-11-13/) | **Results behind the current manuscript.** Predictions, metrics, bootstrap intervals, fold summaries, training histories, configurations and code for PARC and Uni-Mol2: one reaction-level split and five reactant-grouped folds each, 100 epochs. Model weights are not in Git. See its README. |
+| [`paper/`](paper/) | The September 2026 draft: manuscript and SI (`manuscript/`), figures (`figures/`) and stratified error analysis (`analysis/`). Superseded by `PARC_JACS_Au/`; kept for provenance. |
 | `data/benchmarks/` | Barrier-height tables: Green24k (`Green-reaction.csv`, 23 838 rows), GMTKN55 (79 reactions), BH9 (203), plus the Supporting Information spreadsheet they derive from. |
 | `data/tiers/` | Green24k split by difficulty: easy (10 411), intermediate (9 755). The remaining 3 672 reaction directions are unclassified. |
 | `data/geometries/` | `RDB7_xyz.zip` (11 926 reactions, 39 541 `.xyz`), `RDB7_xyz_old.zip` (superseded), `diff_new_TS_xyz_round1.zip` (854 transition states re-optimised at U-ωB97X-D3/def2-TZVP), `BHPERI_opt_xyz.zip`, `ethanol_dissociation.xyz`. |
@@ -39,12 +53,12 @@ work and this repository, **rRDB7** is the data set (RDB7 as revisited by Liu
 | [`calculations/UCCSDpT_F12_demo/`](calculations/UCCSDpT_F12_demo/) | CCSD(T)-F12 references for three suspected-multireference cases, with RHF / broken-symmetry UHF inputs and outputs. See its README. |
 | [`calculations/d1_split/`](calculations/d1_split/) | Scripts that build the reactant-grouped split and summarize its results. |
 | `calculations/d5_d6_analysis/` | Comparison of the fine-tuning runs, the transition-state error bottleneck, and barrier and ranking errors along the training checkpoints. |
-| [`calculations/dft_supplement_2026-09-22/`](calculations/dft_supplement_2026-09-22/) | ORCA inputs and Slurm scripts for the supplementary DFT calculations on the 1,192 test reactions (3,475 unique structures). **Not yet run.** See its README. |
-| [`experiments/uma_unimol2_rawbarrier/`](experiments/uma_unimol2_rawbarrier/) | Archived UMA and Uni-Mol2 predictions, configs and tables, including the reactant-grouped retraining (`d1_strict_reactant_grouped/`) and a five-fold grouped cross-validation of which fold 1 is done (`d1_reactant_grouped_cv5/`). Trained elsewhere; checkpoints are not here. See its README. |
+| [`calculations/dft_supplement_2026-09-22/`](calculations/dft_supplement_2026-09-22/) | ORCA inputs and Slurm scripts for the supplementary DFT calculations on the 1,192 test reactions (3,475 unique structures). The matched results used in the manuscript (1,171 reactions) are in `PARC_JACS_Au/figure_source_data/dft_matched_refreshed.csv`. See its README. |
+| [`experiments/uma_unimol2_rawbarrier/`](experiments/uma_unimol2_rawbarrier/) | Earlier UMA and Uni-Mol2 predictions, configs and tables from the September runs, including the reactant-grouped retraining (`d1_strict_reactant_grouped/`) and the first grouped cross-validation (`d1_reactant_grouped_cv5/`). Superseded by `f12a_100epoch_2026-11-13/` above. See its README. |
 | `reproduction/` | The earlier AIQM1 benchmark of Chen *et al.* (2023), reproduced. Not the paper's figures. |
 | `archive/v1_superseded/` | Superseded duplicates, kept for provenance. |
 
-Three working documents at the root, dated 2026-09-23 and written in Chinese, record where the supplementary results will enter the figures (`FIGURE_PLAN`), which calculations are still missing (`MISSING_CALCULATIONS`) and what comes next (`NEXT_STEPS`).
+Three working documents at the root, dated 2026-09-23 and written in Chinese, record the plans at that time (`FIGURE_PLAN`, `MISSING_CALCULATIONS`, `NEXT_STEPS`). They describe the September draft and are not current.
 
 [`CHANGELOG.md`](CHANGELOG.md) records what changed between releases — including
 the wholesale replacement of all 39 541 geometries and the old-to-new path map.
@@ -105,7 +119,16 @@ Mean absolute errors to check a fresh run against:
 | easy | 10 411 | 7.22 | 11.73 | 8.27 | 10.21 | 10.17 |
 | intermediate | 9 755 | 8.87 | 13.45 | 9.12 | 10.78 | 10.87 |
 
-The paper's own figures are built by `paper/figures/scripts/`, not by these.
+The paper's own figures are not built by these. Figures 1–4 and the SI figures
+come from `PARC_JACS_Au/figure_source_data/main_figure_scripts/`, and Figure 5
+from `PARC_JACS_Au/figure_source_data/experimental/scripts/`.
+
+To rebuild the manuscript PDFs (Tectonic or latexmk with the ACS `achemso`
+class):
+
+```bash
+cd PARC_JACS_Au && ./build.sh
+```
 
 ---
 
@@ -113,8 +136,8 @@ The paper's own figures are built by `paper/figures/scripts/`, not by these.
 
 Everything supporting the manuscript is in this repository. **Before
 submission this repository must be deposited so that it has a persistent
-identifier** — a GitHub URL is not an archival citation, and Nature-family
-journals expect a DOI in the Data Availability statement. No DOI has been
+identifier** — a GitHub URL is not an archival citation, and the Data
+Availability statement should cite a DOI. No DOI has been
 minted yet.
 
 Known gaps:
