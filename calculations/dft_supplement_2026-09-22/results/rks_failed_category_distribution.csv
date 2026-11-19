@@ -1,0 +1,13 @@
+direction,counting_unit,category,n_total,n_failed,n_pending,n_failed_with_recovered_energy,failure_rate_percent,share_of_failed_category_memberships_percent,shared_jobs_can_overlap_categories
+forward,unique_job_category_membership,easy,1791,17,0,17,0.9491903964265773,7.623318385650224,True
+forward,unique_job_category_membership,intermediate,1453,49,2,47,3.372333103922918,21.973094170403588,True
+forward,unique_job_category_membership,difficult,443,157,1,157,35.44018058690745,70.4035874439462,True
+forward,reaction,easy,585,16,0,16,2.735042735042735,7.8817733990147785,False
+forward,reaction,intermediate,460,47,2,46,10.217391304347826,23.15270935960591,False
+forward,reaction,difficult,147,140,1,140,95.23809523809524,68.96551724137932,False
+backward,unique_job_category_membership,easy,1385,5,0,5,0.36101083032490977,2.242152466367713,True
+backward,unique_job_category_membership,intermediate,1609,31,2,29,1.9266625233064014,13.90134529147982,True
+backward,unique_job_category_membership,difficult,707,187,1,187,26.44978783592645,83.85650224215247,True
+backward,reaction,easy,440,5,0,5,1.1363636363636365,2.4630541871921183,False
+backward,reaction,intermediate,519,30,2,29,5.780346820809249,14.77832512315271,False
+backward,reaction,difficult,233,168,1,168,72.1030042918455,82.75862068965517,False

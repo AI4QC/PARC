@@ -3,8 +3,7 @@
 
 ``--dataset full`` reads the complete benchmark from ``data/benchmarks/``;
 ``--dataset easy`` and ``--dataset intermediate`` read the difficulty-tiered
-Green (RDB7) subsets from ``data/tiers/``.  The copies under ``archive/v1_superseded/``
-are byte-identical duplicates and are not used.
+Green (RDB7) subsets from ``data/tiers/``.
 """
 
 from dataclasses import dataclass

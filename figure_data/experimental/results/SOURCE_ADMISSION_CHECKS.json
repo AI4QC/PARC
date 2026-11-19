@@ -1,0 +1,33 @@
+{
+  "protected_files_sha256_unchanged": {
+    "PROTOCOL.md": "20b4a4fefcb0e3c4e9b4c25fb8f2007435ae717108e8d951b357fc11e2687371",
+    "data/calculation_manifest.json": "4c505c5945762325603ad81082f7b1b14c41c84b7a44f8be61c9faee238ec67c",
+    "results/parc_structure_predictions.csv": "c04b2a8b9dd3e7acead0474d344cd8d89ebe4b853743b20fcd06946e1751103f",
+    "results/condition_predictions.csv": "084460dc1f5af72d34148990e6ecf09da42bd30cb5740e55e082c238bfb128f8",
+    "results/INFERENCE_COMPLETE.json": "42e5bd1b1490cd5ed6883b7f001754503560c6cb794f7b53c7ee0e4f699c4fda"
+  },
+  "original_prediction_rows_retained": 1008,
+  "original_condition_records": 84,
+  "eligible_compilation_reactions": [
+    8,
+    9,
+    10,
+    13
+  ],
+  "eligible_conditions": 65,
+  "excluded_absolute_rate_reactions": [
+    11
+  ],
+  "excluded_conditions": 13,
+  "quarantined_original_attribution_reactions": [
+    12
+  ],
+  "quarantined_conditions": 6,
+  "independently_retranscribed_original_experimental_rates": 0,
+  "all_84_conditions_accounted_for": true,
+  "checkpoint_changed": false,
+  "experiment_fitting": false,
+  "raw_all_six_MAE_not_valid_as_performance_estimate": true,
+  "relative_rate_check_groups": 84,
+  "max_relative_rate_model_difference_log10": 1.4210854715202004e-14
+}

@@ -1,0 +1,14 @@
+{
+  "orca": "<CLUSTER_HOME>/orca_6_1_1/orca",
+  "xtb": "xtb",
+  "python": "python3",
+  "partition": "",
+  "account": "",
+  "qos": "shared",
+  "nprocs": 8,
+  "memory_gb": 32,
+  "maxcore_mb": 3000,
+  "walltime": "08:00:00",
+  "concurrency": 8,
+  "array_chunk_size": 500
+}

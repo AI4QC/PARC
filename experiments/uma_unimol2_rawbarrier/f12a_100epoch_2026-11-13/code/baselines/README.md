@@ -32,7 +32,7 @@ GFN2-xTB、ODM2、ANI-1ccx、同几何 ωB97M-V/def2-TZVPD。
 
 ## Uni-Mol2 协议与续算
 
-已按用户指定的 [2026-09-11 实验档案](https://github.com/AI4QC/PARC/tree/paper-cleanup/experiments/uma_unimol2_rawbarrier/unimol2_rdb7_de0_2026-09-11)
+已按用户指定的 [2026-09-11 实验档案](../../../unimol2_rdb7_de0_2026-09-11/)
 核对模型来源。该目录记录的是 **RDB7 dE0 微调实验**：第 40 epoch 的
 `checkpoint_best.pt` 是微调后权重。此次六个新训练任务统一从微调前的
 **官方 Uni-Mol2-84M 预训练权重**（历史文件名 `checkpoint_84m.pt`）开始。

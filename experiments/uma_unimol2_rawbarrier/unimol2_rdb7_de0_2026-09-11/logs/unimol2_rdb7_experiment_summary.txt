@@ -1,0 +1,110 @@
+Experiment: Uni-Mol2-84M on RDB7
+Date: 2026-09-11
+
+Task:
+Transition-state 3D geometry -> direct forward barrier dE0 regression
+
+Model:
+Uni-Mol2-84M pretrained checkpoint
+
+Data split:
+Train: 9541 reactions
+Validation: 1193 reactions
+Test: 1192 reactions
+Split seed: 42
+
+Training target normalization:
+mean = 80.04795966146106 kcal/mol
+std  = 21.854101680044987 kcal/mol
+
+Training:
+epochs = 40
+batch size per GPU = 16
+update_freq = 2
+effective batch size = 32
+optimizer = Adam
+learning rate = 1e-4
+scheduler = polynomial decay
+warmup ratio = 0.06
+precision = fp16
+GPU = NVIDIA A800-SXM4-40GB
+
+Best validation:
+MAE = 6.19767 kcal/mol
+R2  = 0.77216
+Best epoch = 40
+
+Final held-out test:
+N    = 1192
+MAE  = 5.91701 kcal/mol
+RMSE = 10.08008 kcal/mol
+R2   = 0.78288
+
+Prediction calibration:
+prediction = 14.7289 + 0.8040 * target
+corr(target, signed error) = -0.4226
+
+Barrier-range behavior:
+<40 kcal/mol:
+N = 22
+mean signed error = +11.222 kcal/mol
+MAE = 11.902 kcal/mol
+
+>=120 kcal/mol:
+N = 47
+mean signed error = -15.880 kcal/mol
+MAE = 17.200 kcal/mol
+
+Topology complexity, restricted to true barriers 60-100 kcal/mol:
+0-1 bond changes:
+N = 116
+MAE = 3.009 kcal/mol
+
+2-3 bond changes:
+N = 351
+MAE = 3.858 kcal/mol
+
+4+ bond changes:
+N = 310
+MAE = 6.288 kcal/mol
+
+Formed bonds, 60-100 kcal/mol:
+0:
+N = 458
+MAE = 3.916
+95% bootstrap CI = [3.528, 4.328]
+
+1:
+N = 274
+MAE = 5.544
+95% bootstrap CI = [4.832, 6.333]
+
+2+:
+N = 45
+MAE = 7.552
+95% bootstrap CI = [4.996, 10.488]
+
+Bond-order changes, 60-100 kcal/mol:
+0:
+N = 156
+MAE = 3.363
+95% bootstrap CI = [2.849, 3.906]
+
+1:
+N = 263
+MAE = 4.032
+95% bootstrap CI = [3.460, 4.664]
+
+2+:
+N = 358
+MAE = 5.776
+95% bootstrap CI = [5.104, 6.475]
+
+Important methodological note:
+This Uni-Mol2 experiment directly regresses the RDB7 forward barrier
+from the transition-state geometry.
+
+It is NOT supervision-equivalent to the UMA experiment, where UMA predicts
+structure energies and the reaction barrier is computed from E_TS - E_R.
+Therefore numerical differences between UMA and Uni-Mol2 should not be
+attributed solely to model architecture.

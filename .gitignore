@@ -238,3 +238,7 @@ scratch/
 # Regenerable archive of calculations/dft_supplement_2026-09-22/
 DFT_supplement_2026-09-22.tar.gz
 DFT_supplement_2026-09-22.tar.gz.sha256
+
+# Raw ORCA outputs and logs of the DFT supplement are archived outside Git.
+calculations/dft_supplement_2026-09-22/outputs/
+calculations/dft_supplement_2026-09-22/logs/

@@ -103,8 +103,6 @@ Xiao Liu et al. 的 DFT 使用 **Q-Chem 5.4 + def2-TZVP**，四个泛函为 ωB9
 ## 文档与复现
 
 - `CALCULATION_SCOPE.md`：D1–D13 逐项审查、当前补算边界、后续缺失材料。
-- `provenance/source_inventory.json`：来源文件哈希、Git 提交、规模统计。
-- `provenance/SESSION_REVIEW.md`：Claude 会话中与本任务有关的段落定位。
 - `manifests/structure_map.csv`：原物种、反应、片段、去重结构、原始 ZIP 路径与校验和。
 - `manifests/force_pilot.csv`：50 个反应、分层属性、扰动幅度和坐标哈希。
 - `build_bundle.py`：仅在原仓库中重建输入，不属于服务器运行依赖；存在运行记录时拒绝覆盖重建。

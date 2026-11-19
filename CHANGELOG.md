@@ -7,6 +7,24 @@ Read this before comparing numbers against an older clone. The geometry set was
 replaced wholesale once, two data files spent time truncated to placeholders,
 and the top-level layout has been regrouped.
 
+## 2026-11-19 — data and code only
+
+The repository now holds data and code, not the manuscript, which targets
+*JACS* instead of *JACS Au*.
+
+* The manuscript sources, PDFs and rendered figures were removed from
+  `PARC_JACS_Au/`, together with three manuscript-only scripts
+  (`verify_manuscript.py`, `manuscript_verification.json`,
+  `generate_supplement.py`). What remained moved to `figure_data/`: the
+  per-panel CSVs and plotting scripts from `figure_source_data/` at its top
+  level, plus `experimental/` and `evidence/`.
+* `paper/`, the superseded September draft with its figures and analysis
+  tables, was removed.
+* The three Chinese planning notes at the root (`FIGURE_PLAN`,
+  `MISSING_CALCULATIONS`, `NEXT_STEPS`, dated 2026-09-23) were removed.
+
+All of these remain in the Git history.
+
 ## 2026-11-15 — manuscript retitled, F12a results are the reported ones
 
 The manuscript is now *Fast Reaction Energetics and Pathway Ranking at
@@ -25,14 +43,14 @@ Added since September:
 * Figure 5 and SI Section S12: comparison with experimental solution-phase rate
   constants (four reactions, 65 conditions), a Diels–Alder *endo*/*exo*
   application, and single-point timings on one GPU. Data and scripts are in
-  `PARC_JACS_Au/figure_source_data/experimental/`. The DFT comparison covers
+  `figure_data/experimental/` (originally `PARC_JACS_Au/figure_source_data/experimental/`). The DFT comparison covers
   B3LYP, BVP86, ωB97X-D and ωB97X-D3.
 * SI Figures S1–S7, complete baseline and per-fold tables, and the six recovered
   training configurations.
 * Figure 2 has six panels (d was split into d and e; the old e is f). Source
   data files were renamed to match: `fig2d.csv`, `fig2e.csv`, `fig2f.csv`.
 * Plotting scripts for Figures 1–4 and the SI figures are in
-  `PARC_JACS_Au/figure_source_data/main_figure_scripts/`.
+  `figure_data/main_figure_scripts/`.
 * SI figures are numbered in the order the main text cites them. Old → new:
   S2 → S5, S3 → S4, S4 → S7, S5 (`FigDFT.pdf`) → S6, S6 → S3, S7 → S2; S1 is
   unchanged. Figure files and source data were renamed to match
@@ -52,7 +70,7 @@ was renamed and nothing was deleted.**
 | `UCCSDpT_F12_demo/` | `calculations/UCCSDpT_F12_demo/` |
 | `scripts/` | `reproduction/scripts/` |
 | `results/` | `reproduction/results/` |
-| `new/` | `archive/v1_superseded/` |
+| `new/` | `archive/v1_superseded/` (removed before the public release) |
 
 `paper/` and `experiments/` were not touched.
 

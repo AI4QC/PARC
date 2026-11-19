@@ -2,13 +2,15 @@
 
 set -euo pipefail
 
-REPO="$HOME/Documents/PARC"
-BASE="$REPO/experiments/uma_unimol2_rawbarrier/d1_reactant_grouped_cv5"
-ARCHIVE="$HOME/Downloads/uma_recovery/D1_CV5_FINAL"
+# Aggregate the five folds once each fold's results directory has been copied
+# from the training machine into $CV5_ARCHIVE/fold{1..5}/ (model checkpoints
+# and logs are not needed).
+
+BASE="$(cd "$(dirname "$0")/.." && pwd)"
+REPO="$(cd "$BASE/../../.." && pwd)"
+ARCHIVE="${CV5_ARCHIVE:?set CV5_ARCHIVE to the directory holding fold1..fold5}"
 
 cd "$REPO"
-
-"$BASE/scripts/sync_cv5_from_server.sh"
 
 echo
 echo "Running final five-fold OOF aggregation..."
@@ -42,16 +44,12 @@ cat "$BASE/results/cv5_oof_bootstrap_95CI.csv"
 echo
 echo "Checking OOF row count..."
 
-python - <<'PY'
+python - "$BASE/results/cv5_oof_predictions.csv" <<'PY'
+import sys
 from pathlib import Path
 import pandas as pd
 
-p = Path.home() / (
-    "Documents/PARC/experiments/"
-    "uma_unimol2_rawbarrier/"
-    "d1_reactant_grouped_cv5/results/"
-    "cv5_oof_predictions.csv"
-)
+p = Path(sys.argv[1])
 
 df = pd.read_csv(p)
 

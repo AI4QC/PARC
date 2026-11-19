@@ -12,6 +12,6 @@ test_product_energies_are_summed (test_workflow.WorkflowTests.test_product_energ
 test_unstable_final_solution_is_rejected (test_workflow.WorkflowTests.test_unstable_final_solution_is_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.267s
+Ran 12 tests in 1.509s
 
 OK

@@ -31,8 +31,8 @@ Two things worth knowing when reading these numbers:
 * The split is random with respect to difficulty, so the test set is 49.7 %
   easy / 37.9 % intermediate / 12.3 % unclassified — roughly the whole-set
   proportions. The headline MAE is therefore a mixed-difficulty average. The
-  per-tier breakdown is in `paper/analysis/tables/by_class_forward.csv`:
-  0.76 / 0.80 / 1.27 kcal/mol for easy / intermediate / unclassified.
+  per-tier breakdown was 0.76 / 0.80 / 1.27 kcal/mol for easy / intermediate /
+  unclassified (from the September draft's analysis tables, since removed).
 
 The experiment's manifest and this repository's data agree exactly: its
 `ref_kcal_mol` column is row-for-row identical to `ref` in

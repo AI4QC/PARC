@@ -1,11 +1,14 @@
 # rRDB7 supplement: force; neutral singlet; fixed geometry
-! UKS GUESSMIX wB97M-V def2-TZVPD def2/J RIJCOSX TightSCF DEFGRID3 EnGrad
+! UKS wB97M-V def2-TZVPD def2/J RIJCOSX TightSCF DEFGRID3 EnGrad
 %pal nprocs 8 end
 %maxcore 3000
 %scf
   MaxIter 500
   Thresh 1e-12
   TCut 1e-13
+  Rotate
+    {27, 28, 20, 1, 1}
+  end
   STABPerform true
   STABRestartUHFifUnstable true
 end

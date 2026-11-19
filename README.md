@@ -9,8 +9,8 @@
 Supporting data, reference calculations and code for:
 
 > **Fast Reaction Energetics and Pathway Ranking at Coupled-Cluster Accuracy.**
-> Manuscript, Supporting Information and figure source data in
-> [`PARC_JACS_Au/`](PARC_JACS_Au/). Prepared for *JACS Au*; not yet submitted.
+> Prepared for *JACS*; not yet submitted. The manuscript is not in this
+> repository; its figure source data are in [`figure_data/`](figure_data/).
 
 PARC is the universal interatomic potential UMA (UMA-S-1p1) fine-tuned on
 CCSD(T)-F12a total energies of 9 534 gas-phase reactions from the revisited
@@ -43,9 +43,8 @@ superseded by the table above.
 
 | Path | Contents |
 |---|---|
-| [`PARC_JACS_Au/`](PARC_JACS_Au/) | **Current manuscript.** LaTeX sources and PDFs of the main text and SI, figures, per-panel source data and plotting scripts (`figure_source_data/`), the experimental-rate comparison and timing benchmarks (`figure_source_data/experimental/`), and numerical audits (`evidence/`). See its README. |
+| [`figure_data/`](figure_data/) | **Figure source data.** Per-panel CSVs and plotting scripts for Figures 1–4 and the SI figures, the experimental-rate comparison, selectivity application and timing benchmarks behind Figure 5 (`experimental/`), and numerical audits with training and data-preparation code (`evidence/`). See its README. |
 | [`experiments/uma_unimol2_rawbarrier/f12a_100epoch_2026-11-13/`](experiments/uma_unimol2_rawbarrier/f12a_100epoch_2026-11-13/) | **Results behind the current manuscript.** Predictions, metrics, bootstrap intervals, fold summaries, training histories, configurations and code for PARC and Uni-Mol2: one reaction-level split and five reactant-grouped folds each, 100 epochs. Model weights are not in Git. See its README. |
-| [`paper/`](paper/) | The September 2026 draft: manuscript and SI (`manuscript/`), figures (`figures/`) and stratified error analysis (`analysis/`). Superseded by `PARC_JACS_Au/`; kept for provenance. |
 | `data/benchmarks/` | Barrier-height tables: Green24k (`Green-reaction.csv`, 23 838 rows), GMTKN55 (79 reactions), BH9 (203), plus the Supporting Information spreadsheet they derive from. |
 | `data/tiers/` | Green24k split by difficulty: easy (10 411), intermediate (9 755). The remaining 3 672 reaction directions are unclassified. |
 | `data/geometries/` | `RDB7_xyz.zip` (11 926 reactions, 39 541 `.xyz`), `RDB7_xyz_old.zip` (superseded), `diff_new_TS_xyz_round1.zip` (854 transition states re-optimised at U-ωB97X-D3/def2-TZVP), `BHPERI_opt_xyz.zip`, `ethanol_dissociation.xyz`. |
@@ -53,12 +52,9 @@ superseded by the table above.
 | [`calculations/UCCSDpT_F12_demo/`](calculations/UCCSDpT_F12_demo/) | CCSD(T)-F12 references for three suspected-multireference cases, with RHF / broken-symmetry UHF inputs and outputs. See its README. |
 | [`calculations/d1_split/`](calculations/d1_split/) | Scripts that build the reactant-grouped split and summarize its results. |
 | `calculations/d5_d6_analysis/` | Comparison of the fine-tuning runs, the transition-state error bottleneck, and barrier and ranking errors along the training checkpoints. |
-| [`calculations/dft_supplement_2026-09-22/`](calculations/dft_supplement_2026-09-22/) | ORCA inputs and Slurm scripts for the supplementary DFT calculations on the 1,192 test reactions (3,475 unique structures). The matched results used in the manuscript (1,171 reactions) are in `PARC_JACS_Au/figure_source_data/dft_matched_refreshed.csv`. See its README. |
-| [`experiments/uma_unimol2_rawbarrier/`](experiments/uma_unimol2_rawbarrier/) | Earlier UMA and Uni-Mol2 predictions, configs and tables from the September runs, including the reactant-grouped retraining (`d1_strict_reactant_grouped/`) and the first grouped cross-validation (`d1_reactant_grouped_cv5/`). Superseded by `f12a_100epoch_2026-11-13/` above. See its README. |
+| [`calculations/dft_supplement_2026-09-22/`](calculations/dft_supplement_2026-09-22/) | The supplementary DFT calculations on the 1,192 test reactions (3,475 unique structures): ORCA inputs as they were run, Slurm scripts, submission records, job status and the barrier tables in `results/`. The manuscript's matched DFT cohort (1,171 reactions, `figure_data/dft_matched_refreshed.csv`) is taken from `results/d2_barriers.csv` and `results/rks_barriers_failed.csv`. The raw ORCA outputs and logs (~1 GB) are not in Git. See its README. |
+| [`experiments/uma_unimol2_rawbarrier/`](experiments/uma_unimol2_rawbarrier/) | Earlier UMA and Uni-Mol2 predictions, configs and tables from the September runs, including the reactant-grouped retraining (`d1_strict_reactant_grouped/`) and the first grouped cross-validation (`d1_reactant_grouped_cv5/`). Superseded by `f12a_100epoch_2026-11-13/` above. `unimol2_rdb7_de0_2026-09-11/` is the Uni-Mol2 run against which the Uni-Mol2 baselines' initialization was checked. See its README. |
 | `reproduction/` | The earlier AIQM1 benchmark of Chen *et al.* (2023), reproduced. Not the paper's figures. |
-| `archive/v1_superseded/` | Superseded duplicates, kept for provenance. |
-
-Three working documents at the root, dated 2026-09-23 and written in Chinese, record the plans at that time (`FIGURE_PLAN`, `MISSING_CALCULATIONS`, `NEXT_STEPS`). They describe the September draft and are not current.
 
 [`CHANGELOG.md`](CHANGELOG.md) records what changed between releases — including
 the wholesale replacement of all 39 541 geometries and the old-to-new path map.
@@ -119,22 +115,17 @@ Mean absolute errors to check a fresh run against:
 | easy | 10 411 | 7.22 | 11.73 | 8.27 | 10.21 | 10.17 |
 | intermediate | 9 755 | 8.87 | 13.45 | 9.12 | 10.78 | 10.87 |
 
-The paper's own figures are not built by these. Figures 1–4 and the SI figures
-come from `PARC_JACS_Au/figure_source_data/main_figure_scripts/`, and Figure 5
-from `PARC_JACS_Au/figure_source_data/experimental/scripts/`.
-
-To rebuild the manuscript PDFs (Tectonic or latexmk with the ACS `achemso`
-class):
-
-```bash
-cd PARC_JACS_Au && ./build.sh
-```
+The manuscript's figures are not built by these. Figures 1–4 and the SI
+figures come from `figure_data/main_figure_scripts/`, and Figure 5 from
+`figure_data/experimental/scripts/`. The Figure 1–4 scripts are kept as a
+record; the analysis tables they read are not in this repository, so the
+per-panel CSVs in `figure_data/` are the record of what each panel shows.
 
 ---
 
 ## Data availability
 
-Everything supporting the manuscript is in this repository. **Before
+The data and code supporting the manuscript are in this repository. **Before
 submission this repository must be deposited so that it has a persistent
 identifier** — a GitHub URL is not an archival citation, and the Data
 Availability statement should cite a DOI. No DOI has been
@@ -143,14 +134,17 @@ minted yet.
 Known gaps:
 
 * `data/benchmarks/Green-mol.csv` and `Data_GMTKN55_dissociation.xlsx` were
-  once truncated to 2-byte placeholders by a botched web rename and were
-  restored from git history (`git cat-file -p 4c7c1d3` and `bf99c6c`). Both are
-  intact; the scripts warn and skip rather than crash if either is empty again.
-* `archive/v1_superseded/Barrier_height_MAE_with_UQ_Green.csv` labels its row
-  `Green24k` but holds the **intermediate** numbers. Use
-  `reproduction/results/intermediate/`.
-* `calculations/UCCSDpT_F12_demo/` carries ~75 MB of regenerable ORCA `.gbw`
-  and `.densities` restart files; they are gitignored but already tracked.
+  once truncated to 2-byte placeholders by a botched web rename and have been
+  restored. Both are intact; the scripts warn and skip rather than crash if
+  either is empty again.
+* `calculations/UCCSDpT_F12_demo/` holds ORCA and Q-Chem inputs and outputs
+  only; the ORCA `.gbw` and `.densities` restart files are regenerable from
+  them and are not included.
+* `calculations/dft_supplement_2026-09-22/CHECKSUMS.sha256` records a
+  non-empty `provenance/validation/shell_syntax.txt`, but the file was
+  committed empty; that one entry fails `sha256sum -c`.
+* Absolute paths of the machines the work ran on are replaced by placeholders
+  such as `<EXPERIMENT_ROOT>`, `<WORKDIR>`, `<REPO_ROOT>` and `<CLUSTER_HOME>`.
 
 ---
 

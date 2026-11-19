@@ -1,0 +1,1029 @@
+2026-09-11 19:37:24 | INFO | unicore.distributed.utils | distributed init (rank 0): env://
+[W911 19:37:24.458752756 Utils.hpp:135] Warning: Environment variable NCCL_ASYNC_ERROR_HANDLING is deprecated; use TORCH_NCCL_ASYNC_ERROR_HANDLING instead (function operator())
+2026-09-11 19:37:24 | INFO | unicore.distributed.utils | initialized host ubuntu22 as rank 0
+2026-09-11 19:37:25 | INFO | unicore_cli.train | Namespace(no_progress_bar=False, log_interval=100, log_format='simple', tensorboard_logdir='', wandb_project='', wandb_name='', seed=0, cpu=False, fp16=True, bf16=False, bf16_sr=False, allreduce_fp32_grad=False, fp16_no_flatten_grads=False, fp16_init_scale=4, fp16_scale_window=256, fp16_scale_tolerance=0.0, min_loss_scale=0.0001, threshold_loss_scale=None, user_dir='/root/projects/Uni-Mol/unimol2/unimol2', empty_cache_freq=0, all_gather_list_size=16384, suppress_crashes=False, profile=False, ema_decay=-1.0, validate_with_ema=False, loss='finetune_smooth_mae', optimizer='adam', lr_scheduler='polynomial_decay', task='mol_finetune', num_workers=4, skip_invalid_size_inputs_valid_test=False, batch_size=16, required_batch_size_multiple=1, data_buffer_size=10, train_subset='train', valid_subset='valid', validate_interval=1, validate_interval_updates=0, validate_after_updates=0, fixed_validation_seed=None, disable_validation=False, batch_size_valid=16, max_valid_steps=None, curriculum=0, distributed_world_size=1, distributed_rank=0, distributed_backend='nccl', distributed_init_method='env://', distributed_port=-1, device_id=0, distributed_no_spawn=True, ddp_backend='c10d', bucket_cap_mb=25, fix_batches_to_gpus=False, find_unused_parameters=True, fast_stat_sync=False, broadcast_buffers=False, nprocs_per_node=1, arch='unimol2_84M', max_epoch=40, max_update=0, stop_time_hours=0, no_weight_decay_names='', clip_norm=1.0, per_sample_clip_norm=0, update_freq=[2], lr=[0.0001], stop_min_lr=-1, save_dir='/root/projects/unimol2_rdb7_full', tmp_save_dir='./', restore_file='checkpoint_last.pt', finetune_from_model='/root/projects/Uni-Mol/unimol2/checkpoint_84m.pt', load_from_ema=False, reset_dataloader=False, reset_lr_scheduler=False, reset_meters=False, reset_optimizer=False, optimizer_overrides='{}', save_interval=1, save_interval_updates=0, keep_interval_updates=-1, keep_last_epochs=-1, keep_best_checkpoints=-1, no_save=False, no_epoch_checkpoints=False, no_last_checkpoints=False, no_save_optimizer_state=False, best_checkpoint_metric='valid_agg_mae', maximize_best_checkpoint_metric=False, patience=20, checkpoint_suffix='', droppath_prob=0.0, gaussian_std_width=1.0, gaussian_mean_start=0.0, gaussian_mean_stop=9.0, mode='train', data='/root/projects/unimol2_rdb7', task_name='rdb7_barrier', classification_head_name='rdb7_barrier', num_classes=1, reg=True, no_shuffle=False, conf_size=1, remove_hydrogen=False, drop_feat_prob=1.0, use_2d_pos_prob=0.0, max_atoms=256, adam_betas='(0.9, 0.99)', adam_eps=1e-06, weight_decay=0.0, force_anneal=None, warmup_updates=0, warmup_ratio=0.06, end_learning_rate=0.0, power=1.0, total_num_update=1000000, pooler_dropout=0.0, no_seed_provided=False, encoder_layers=12, encoder_embed_dim=768, pair_embed_dim=512, pair_hidden_dim=64, encoder_ffn_embed_dim=768, encoder_attention_heads=48, dropout=0.1, emb_dropout=0.1, attention_dropout=0.1, activation_dropout=0.0, max_seq_len=512, activation_fn='gelu', pooler_activation_fn='tanh', post_ln=False, masked_token_loss=-1.0, masked_coord_loss=-1.0, masked_dist_loss=-1.0, x_norm_loss=-1.0, delta_pair_repr_norm_loss=-1.0, notri=False)
+2026-09-11 19:37:26 | INFO | unicore_cli.train | UniMol2Model(
+  (embed_tokens): Embedding(128, 768, padding_idx=0)
+  (atom_feature): AtomFeature(
+    (atom_encoder): Embedding(512, 768, padding_idx=0)
+    (degree_encoder): Embedding(128, 768, padding_idx=0)
+    (vnode_encoder): Embedding(1, 768)
+  )
+  (edge_feature): EdgeFeature(
+    (edge_encoder): Embedding(64, 512, padding_idx=0)
+    (shorest_path_encoder): Embedding(512, 512, padding_idx=0)
+    (vnode_virtual_distance): Embedding(1, 512)
+  )
+  (encoder): TransformerEncoderWithPair(
+    (layer_norm): LayerNorm(torch.Size([768]), eps=1e-05, elementwise_affine=True)
+    (pair_layer_norm): LayerNorm(torch.Size([512]), eps=1e-05, elementwise_affine=True)
+    (layers): ModuleList(
+      (0-11): 12 x TransformerEncoderLayer(
+        (dropout_module): Dropout()
+        (self_attn): Attention(
+          (linear_q): Linear(in_features=768, out_features=768, bias=False)
+          (linear_k): Linear(in_features=768, out_features=768, bias=False)
+          (linear_v): Linear(in_features=768, out_features=768, bias=False)
+          (linear_o): Linear(in_features=768, out_features=768, bias=True)
+          (linear_bias): Linear(in_features=512, out_features=48, bias=True)
+        )
+        (self_attn_layer_norm): LayerNorm(torch.Size([768]), eps=1e-05, elementwise_affine=True)
+        (ffn): Transition(
+          (linear_1): Linear(in_features=768, out_features=768, bias=True)
+          (act): GELU(approximate='none')
+          (linear_2): Linear(in_features=768, out_features=768, bias=True)
+        )
+        (final_layer_norm): LayerNorm(torch.Size([768]), eps=1e-05, elementwise_affine=True)
+        (x_layer_norm_opm): LayerNorm(torch.Size([768]), eps=1e-05, elementwise_affine=True)
+        (opm): OuterProduct(
+          (linear_in): Linear(in_features=768, out_features=128, bias=True)
+          (linear_out): Linear(in_features=4096, out_features=512, bias=True)
+          (act): GELU(approximate='none')
+        )
+        (pair_layer_norm_ffn): LayerNorm(torch.Size([512]), eps=1e-05, elementwise_affine=True)
+        (pair_ffn): Transition(
+          (linear_1): Linear(in_features=512, out_features=512, bias=True)
+          (act): GELU(approximate='none')
+          (linear_2): Linear(in_features=512, out_features=512, bias=True)
+        )
+        (pair_layer_norm_trimul): LayerNorm(torch.Size([512]), eps=1e-05, elementwise_affine=True)
+        (pair_tri_mul): TriangleMultiplication(
+          (linear_ab_p): Linear(in_features=512, out_features=128, bias=True)
+          (linear_ab_g): Linear(in_features=512, out_features=128, bias=True)
+          (linear_g): Linear(in_features=512, out_features=512, bias=True)
+          (linear_z): Linear(in_features=64, out_features=512, bias=True)
+          (layer_norm_out): LayerNorm(torch.Size([64]), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+  )
+  (se3_invariant_kernel): SE3InvariantKernel(
+    (gaussian): GaussianKernel(
+      (mul): Embedding(512, 1, padding_idx=0)
+      (bias): Embedding(512, 1, padding_idx=0)
+    )
+    (out_proj): NonLinear(
+      (layer1): Linear(in_features=128, out_features=128, bias=True)
+      (layer2): Linear(in_features=128, out_features=512, bias=True)
+    )
+  )
+  (movement_pred_head): MovementPredictionHead(
+    (layer_norm): LayerNorm(torch.Size([768]), eps=1e-05, elementwise_affine=True)
+    (q_proj): Linear(in_features=768, out_features=768, bias=False)
+    (k_proj): Linear(in_features=768, out_features=768, bias=False)
+    (v_proj): Linear(in_features=768, out_features=768, bias=False)
+    (force_proj1): Linear(in_features=768, out_features=1, bias=False)
+    (linear_bias): Linear(in_features=512, out_features=48, bias=True)
+    (pair_layer_norm): LayerNorm(torch.Size([512]), eps=1e-05, elementwise_affine=True)
+  )
+  (classification_heads): ModuleDict(
+    (rdb7_barrier): ClassificationHead(
+      (dense): Linear(in_features=768, out_features=768, bias=True)
+      (dropout): Dropout(p=0.0, inplace=False)
+      (out_proj): Linear(in_features=768, out_features=1, bias=True)
+    )
+  )
+)
+2026-09-11 19:37:26 | INFO | unicore_cli.train | task: UniMolFinetuneTask
+2026-09-11 19:37:26 | INFO | unicore_cli.train | model: UniMol2Model
+2026-09-11 19:37:26 | INFO | unicore_cli.train | loss: FinetuneSmoothMAELoss
+2026-09-11 19:37:26 | INFO | unicore_cli.train | num. model params: 84,016,881 (num. trained: 84,016,881)
+2026-09-11 19:37:26 | INFO | unicore.utils | ***********************CUDA enviroments for all 1 workers***********************
+2026-09-11 19:37:26 | INFO | unicore.utils | rank   0: capabilities =  8.0  ; total memory = 39.557 GB ; name = NVIDIA A800-SXM4-40GB                   
+2026-09-11 19:37:26 | INFO | unicore.utils | ***********************CUDA enviroments for all 1 workers***********************
+2026-09-11 19:37:26 | INFO | unicore_cli.train | training on 1 devices (GPUs)
+2026-09-11 19:37:26 | INFO | unicore_cli.train | batch size per device = 16
+2026-09-11 19:37:26 | INFO | unicore.checkpoint_utils | loading pretrained model from /root/projects/Uni-Mol/unimol2/checkpoint_84m.pt: optimizer, lr scheduler, meters, dataloader will be reset
+2026-09-11 19:37:26 | INFO | unicore.trainer | Preparing to load checkpoint /root/projects/Uni-Mol/unimol2/checkpoint_84m.pt
+2026-09-11 19:37:26 | WARNING | unicore.trainer | Error in loading model state, missing_keys ['classification_heads.rdb7_barrier.dense.weight', 'classification_heads.rdb7_barrier.dense.bias', 'classification_heads.rdb7_barrier.out_proj.weight', 'classification_heads.rdb7_barrier.out_proj.bias']
+2026-09-11 19:37:26 | WARNING | unicore.trainer | Error in loading model state, unexpected_keys ['lm_head.weight', 'lm_head.bias', 'lm_head.dense.weight', 'lm_head.dense.bias', 'lm_head.layer_norm.weight', 'lm_head.layer_norm.bias']
+2026-09-11 19:37:26 | INFO | unicore.trainer | loading train data for epoch 1
+2026-09-11 19:37:26 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:37:27 | INFO | unicore.trainer | Loaded checkpoint /root/projects/Uni-Mol/unimol2/checkpoint_84m.pt
+2026-09-11 19:37:27 | INFO | unicore.optim.adam | using FusedAdam
+2026-09-11 19:37:28 | INFO | unicore.trainer | begin training epoch 1
+2026-09-11 19:37:28 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:37:47 | INFO | train_inner | epoch 001:    100 / 299 loss=0.59288, ups=5.32, bsz=32, num_updates=100, lr=1.3947e-05, gnorm=8.366, clip=100, loss_scale=4, train_wall=19.25, gb_free=37.8, wall=21
+2026-09-11 19:38:06 | INFO | train_inner | epoch 001:    200 / 299 loss=0.59002, ups=5.24, bsz=31.9, num_updates=200, lr=2.7894e-05, gnorm=8.07, clip=100, loss_scale=4, train_wall=18.85, gb_free=37.8, wall=40
+2026-09-11 19:38:25 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:38:25 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:38:27 | INFO | valid | epoch 001 | valid on 'valid' subset | loss 0.55817 | valid_agg_mae 16.3533 | valid_agg_r2 0.09339 | bsz 1193 | num_updates 299
+2026-09-11 19:38:27 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 1 @ 299 updates
+2026-09-11 19:38:27 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint1.pt
+2026-09-11 19:38:29 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint1.pt
+2026-09-11 19:38:29 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint1.pt (epoch 1 @ 299 updates, score 16.35334) (writing took 1.6926958510002805 seconds)
+2026-09-11 19:38:29 | INFO | unicore_cli.train | end of epoch 1 (average epoch stats below)
+2026-09-11 19:38:29 | INFO | unicore.checkpoint_utils | copy ./checkpoint1.pt to /root/projects/unimol2_rdb7_full/checkpoint1.pt
+2026-09-11 19:38:29 | INFO | train | epoch 001 | loss 0.57946 | ups 4.94 | bsz 31.9 | num_updates 299 | lr 4.17015e-05 | gnorm 8.546 | clip 100 | loss_scale 8 | train_wall 56.3 | gb_free 37.8 | wall 63
+2026-09-11 19:38:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 2
+2026-09-11 19:38:29 | INFO | unicore.trainer | begin training epoch 2
+2026-09-11 19:38:29 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:38:30 | INFO | train_inner | epoch 002:      1 / 299 loss=0.55424, ups=4.34, bsz=31.8, num_updates=300, lr=4.1841e-05, gnorm=9.24, clip=100, loss_scale=8, train_wall=18.43, gb_free=37.8, wall=63
+2026-09-11 19:38:30 | INFO | unicore.checkpoint_utils | copy ./checkpoint1.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:38:30 | INFO | unicore.checkpoint_utils | copy ./checkpoint1.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:38:31 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint1.pt ...
+2026-09-11 19:38:31 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:38:49 | INFO | train_inner | epoch 002:    101 / 299 loss=0.49057, ups=5.17, bsz=31.9, num_updates=400, lr=5.5788e-05, gnorm=9.897, clip=100, loss_scale=8, train_wall=19.1, gb_free=37.8, wall=83
+2026-09-11 19:39:08 | INFO | train_inner | epoch 002:    201 / 299 loss=0.46494, ups=5.18, bsz=32, num_updates=500, lr=6.9735e-05, gnorm=11.897, clip=100, loss_scale=8, train_wall=19.05, gb_free=37.8, wall=102
+2026-09-11 19:39:26 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:39:26 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:39:29 | INFO | valid | epoch 002 | valid on 'valid' subset | loss 0.4506 | valid_agg_mae 14.2464 | valid_agg_r2 0.30123 | bsz 1193 | num_updates 598 | best_valid_agg_mae 14.2464
+2026-09-11 19:39:29 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 2 @ 598 updates
+2026-09-11 19:39:29 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint2.pt
+2026-09-11 19:39:31 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint2.pt
+2026-09-11 19:39:31 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint2.pt (epoch 2 @ 598 updates, score 14.24639) (writing took 1.6233420400003524 seconds)
+2026-09-11 19:39:31 | INFO | unicore_cli.train | end of epoch 2 (average epoch stats below)
+2026-09-11 19:39:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint2.pt to /root/projects/unimol2_rdb7_full/checkpoint2.pt
+2026-09-11 19:39:31 | INFO | train | epoch 002 | loss 0.46718 | ups 4.86 | bsz 31.9 | num_updates 598 | lr 8.34031e-05 | gnorm 10.83 | clip 100 | loss_scale 16 | train_wall 56.44 | gb_free 37.8 | wall 124
+2026-09-11 19:39:31 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 3
+2026-09-11 19:39:31 | INFO | unicore.trainer | begin training epoch 3
+2026-09-11 19:39:31 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:39:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint2.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:39:31 | INFO | train_inner | epoch 003:      2 / 299 loss=0.44314, ups=4.34, bsz=31.8, num_updates=600, lr=8.3682e-05, gnorm=10.715, clip=100, loss_scale=16, train_wall=18.5, gb_free=37.8, wall=125
+2026-09-11 19:39:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint2.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:39:34 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint2.pt ...
+2026-09-11 19:39:34 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:39:49 | INFO | train_inner | epoch 003:    102 / 299 loss=0.40451, ups=5.48, bsz=32, num_updates=700, lr=9.7629e-05, gnorm=10.017, clip=100, loss_scale=16, train_wall=18.02, gb_free=37.8, wall=143
+2026-09-11 19:40:08 | INFO | train_inner | epoch 003:    202 / 299 loss=0.41002, ups=5.46, bsz=31.9, num_updates=800, lr=9.92618e-05, gnorm=11.014, clip=100, loss_scale=32, train_wall=18.09, gb_free=37.8, wall=162
+2026-09-11 19:40:25 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:40:25 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:40:28 | INFO | valid | epoch 003 | valid on 'valid' subset | loss 0.45699 | valid_agg_mae 14.0927 | valid_agg_r2 0.24953 | bsz 1193 | num_updates 897 | best_valid_agg_mae 14.0927
+2026-09-11 19:40:28 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 3 @ 897 updates
+2026-09-11 19:40:28 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint3.pt
+2026-09-11 19:40:29 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint3.pt
+2026-09-11 19:40:29 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint3.pt (epoch 3 @ 897 updates, score 14.09271) (writing took 1.560538274999999 seconds)
+2026-09-11 19:40:29 | INFO | unicore_cli.train | end of epoch 3 (average epoch stats below)
+2026-09-11 19:40:29 | INFO | unicore.checkpoint_utils | copy ./checkpoint3.pt to /root/projects/unimol2_rdb7_full/checkpoint3.pt
+2026-09-11 19:40:29 | INFO | train | epoch 003 | loss 0.3891 | ups 5.09 | bsz 31.9 | num_updates 897 | lr 9.8399e-05 | gnorm 10.958 | clip 100 | loss_scale 32 | train_wall 53.9 | gb_free 37.8 | wall 183
+2026-09-11 19:40:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 4
+2026-09-11 19:40:29 | INFO | unicore.trainer | begin training epoch 4
+2026-09-11 19:40:29 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:40:30 | INFO | unicore.checkpoint_utils | copy ./checkpoint3.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:40:30 | INFO | train_inner | epoch 004:      3 / 299 loss=0.35235, ups=4.47, bsz=31.8, num_updates=900, lr=9.83723e-05, gnorm=11.933, clip=100, loss_scale=32, train_wall=17.94, gb_free=37.8, wall=184
+2026-09-11 19:40:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint3.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:40:34 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint3.pt ...
+2026-09-11 19:40:34 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:40:49 | INFO | train_inner | epoch 004:    103 / 299 loss=0.32496, ups=5.38, bsz=31.9, num_updates=1000, lr=9.74829e-05, gnorm=12.834, clip=100, loss_scale=32, train_wall=18.33, gb_free=37.8, wall=203
+2026-09-11 19:41:07 | INFO | train_inner | epoch 004:    203 / 299 loss=0.32469, ups=5.39, bsz=32, num_updates=1100, lr=9.65934e-05, gnorm=12.361, clip=100, loss_scale=64, train_wall=18.33, gb_free=37.8, wall=221
+2026-09-11 19:41:25 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:41:25 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:41:28 | INFO | valid | epoch 004 | valid on 'valid' subset | loss 0.37025 | valid_agg_mae 12.4668 | valid_agg_r2 0.41278 | bsz 1193 | num_updates 1196 | best_valid_agg_mae 12.4668
+2026-09-11 19:41:28 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 4 @ 1196 updates
+2026-09-11 19:41:28 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint4.pt
+2026-09-11 19:41:29 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint4.pt
+2026-09-11 19:41:29 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint4.pt (epoch 4 @ 1196 updates, score 12.46677) (writing took 1.5753185649991792 seconds)
+2026-09-11 19:41:29 | INFO | unicore_cli.train | end of epoch 4 (average epoch stats below)
+2026-09-11 19:41:29 | INFO | unicore.checkpoint_utils | copy ./checkpoint4.pt to /root/projects/unimol2_rdb7_full/checkpoint4.pt
+2026-09-11 19:41:29 | INFO | train | epoch 004 | loss 0.32589 | ups 4.99 | bsz 31.9 | num_updates 1196 | lr 9.57396e-05 | gnorm 12.719 | clip 100 | loss_scale 64 | train_wall 55.05 | gb_free 37.8 | wall 243
+2026-09-11 19:41:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 5
+2026-09-11 19:41:29 | INFO | unicore.trainer | begin training epoch 5
+2026-09-11 19:41:29 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:41:30 | INFO | unicore.checkpoint_utils | copy ./checkpoint4.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:41:30 | INFO | train_inner | epoch 005:      4 / 299 loss=0.3265, ups=4.34, bsz=31.8, num_updates=1200, lr=9.5704e-05, gnorm=12.708, clip=100, loss_scale=64, train_wall=18.57, gb_free=37.8, wall=244
+2026-09-11 19:41:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint4.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:41:33 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint4.pt ...
+2026-09-11 19:41:33 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:41:49 | INFO | train_inner | epoch 005:    104 / 299 loss=0.26203, ups=5.38, bsz=32, num_updates=1300, lr=9.48146e-05, gnorm=10.95, clip=100, loss_scale=128, train_wall=18.34, gb_free=37.8, wall=263
+2026-09-11 19:42:08 | INFO | train_inner | epoch 005:    204 / 299 loss=0.28043, ups=5.32, bsz=32, num_updates=1400, lr=9.39251e-05, gnorm=11.797, clip=100, loss_scale=128, train_wall=18.57, gb_free=37.8, wall=282
+2026-09-11 19:42:25 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:42:25 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:42:28 | INFO | valid | epoch 005 | valid on 'valid' subset | loss 0.31071 | valid_agg_mae 11.0224 | valid_agg_r2 0.50511 | bsz 1193 | num_updates 1495 | best_valid_agg_mae 11.0224
+2026-09-11 19:42:28 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 5 @ 1495 updates
+2026-09-11 19:42:28 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint5.pt
+2026-09-11 19:42:29 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint5.pt
+2026-09-11 19:42:29 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint5.pt (epoch 5 @ 1495 updates, score 11.02237) (writing took 1.5944554240004436 seconds)
+2026-09-11 19:42:29 | INFO | unicore_cli.train | end of epoch 5 (average epoch stats below)
+2026-09-11 19:42:29 | INFO | unicore.checkpoint_utils | copy ./checkpoint5.pt to /root/projects/unimol2_rdb7_full/checkpoint5.pt
+2026-09-11 19:42:29 | INFO | train | epoch 005 | loss 0.26732 | ups 4.97 | bsz 31.9 | num_updates 1495 | lr 9.30801e-05 | gnorm 11.794 | clip 100 | loss_scale 128 | train_wall 55.12 | gb_free 37.8 | wall 303
+2026-09-11 19:42:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 6
+2026-09-11 19:42:29 | INFO | unicore.trainer | begin training epoch 6
+2026-09-11 19:42:29 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:42:30 | INFO | unicore.checkpoint_utils | copy ./checkpoint5.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:42:31 | INFO | train_inner | epoch 006:      5 / 299 loss=0.25551, ups=4.36, bsz=31.7, num_updates=1500, lr=9.30357e-05, gnorm=12.894, clip=100, loss_scale=128, train_wall=18.42, gb_free=37.8, wall=304
+2026-09-11 19:42:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint5.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:42:34 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint5.pt ...
+2026-09-11 19:42:34 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:42:50 | INFO | train_inner | epoch 006:    105 / 299 loss=0.23659, ups=5.28, bsz=32, num_updates=1600, lr=9.21462e-05, gnorm=13.596, clip=100, loss_scale=256, train_wall=18.69, gb_free=37.8, wall=323
+2026-09-11 19:43:08 | INFO | train_inner | epoch 006:    205 / 299 loss=0.2192, ups=5.32, bsz=31.9, num_updates=1700, lr=9.12568e-05, gnorm=14.367, clip=100, loss_scale=256, train_wall=18.57, gb_free=37.8, wall=342
+2026-09-11 19:43:26 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:43:26 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:43:28 | INFO | valid | epoch 006 | valid on 'valid' subset | loss 0.26587 | valid_agg_mae 10.1949 | valid_agg_r2 0.59687 | bsz 1193 | num_updates 1794 | best_valid_agg_mae 10.1949
+2026-09-11 19:43:28 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 6 @ 1794 updates
+2026-09-11 19:43:28 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint6.pt
+2026-09-11 19:43:30 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint6.pt
+2026-09-11 19:43:30 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint6.pt (epoch 6 @ 1794 updates, score 10.19491) (writing took 1.6197271779992661 seconds)
+2026-09-11 19:43:30 | INFO | unicore_cli.train | end of epoch 6 (average epoch stats below)
+2026-09-11 19:43:30 | INFO | unicore.checkpoint_utils | copy ./checkpoint6.pt to /root/projects/unimol2_rdb7_full/checkpoint6.pt
+2026-09-11 19:43:30 | INFO | train | epoch 006 | loss 0.22684 | ups 4.95 | bsz 31.9 | num_updates 1794 | lr 9.04207e-05 | gnorm 13.6 | clip 100 | loss_scale 512 | train_wall 55.38 | gb_free 37.8 | wall 364
+2026-09-11 19:43:30 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 7
+2026-09-11 19:43:30 | INFO | unicore.trainer | begin training epoch 7
+2026-09-11 19:43:30 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:43:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint6.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:43:31 | INFO | train_inner | epoch 007:      6 / 299 loss=0.22564, ups=4.37, bsz=31.8, num_updates=1800, lr=9.03673e-05, gnorm=12.498, clip=100, loss_scale=512, train_wall=18.3, gb_free=37.8, wall=365
+2026-09-11 19:43:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint6.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:43:34 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint6.pt ...
+2026-09-11 19:43:34 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:43:51 | INFO | train_inner | epoch 007:    106 / 299 loss=0.20897, ups=5.17, bsz=32, num_updates=1900, lr=8.94779e-05, gnorm=13.045, clip=100, loss_scale=512, train_wall=19.08, gb_free=37.8, wall=384
+2026-09-11 19:44:09 | INFO | train_inner | epoch 007:    206 / 299 loss=0.20568, ups=5.29, bsz=32, num_updates=2000, lr=8.85885e-05, gnorm=14.377, clip=100, loss_scale=512, train_wall=18.66, gb_free=37.8, wall=403
+2026-09-11 19:44:27 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:44:27 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:44:29 | INFO | valid | epoch 007 | valid on 'valid' subset | loss 0.27531 | valid_agg_mae 10.1851 | valid_agg_r2 0.56566 | bsz 1193 | num_updates 2093 | best_valid_agg_mae 10.1851
+2026-09-11 19:44:29 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 7 @ 2093 updates
+2026-09-11 19:44:29 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint7.pt
+2026-09-11 19:44:31 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint7.pt
+2026-09-11 19:44:31 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint7.pt (epoch 7 @ 2093 updates, score 10.18508) (writing took 1.601717335000103 seconds)
+2026-09-11 19:44:31 | INFO | unicore_cli.train | end of epoch 7 (average epoch stats below)
+2026-09-11 19:44:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint7.pt to /root/projects/unimol2_rdb7_full/checkpoint7.pt
+2026-09-11 19:44:31 | INFO | train | epoch 007 | loss 0.20358 | ups 4.91 | bsz 31.9 | num_updates 2093 | lr 8.77613e-05 | gnorm 14.272 | clip 100 | loss_scale 1024 | train_wall 55.98 | gb_free 37.8 | wall 425
+2026-09-11 19:44:31 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 8
+2026-09-11 19:44:31 | INFO | unicore.trainer | begin training epoch 8
+2026-09-11 19:44:31 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:44:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint7.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:44:33 | INFO | train_inner | epoch 008:      7 / 299 loss=0.19121, ups=4.34, bsz=31.7, num_updates=2100, lr=8.7699e-05, gnorm=16.614, clip=100, loss_scale=1024, train_wall=18.48, gb_free=37.8, wall=426
+2026-09-11 19:44:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint7.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:44:35 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint7.pt ...
+2026-09-11 19:44:35 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:44:52 | INFO | train_inner | epoch 008:    107 / 299 loss=0.20079, ups=5.18, bsz=31.9, num_updates=2200, lr=8.68096e-05, gnorm=16.489, clip=100, loss_scale=1024, train_wall=19.04, gb_free=37.8, wall=446
+2026-09-11 19:45:10 | INFO | train_inner | epoch 008:    207 / 299 loss=0.16829, ups=5.4, bsz=32, num_updates=2300, lr=8.59201e-05, gnorm=12.328, clip=100, loss_scale=1024, train_wall=18.28, gb_free=37.8, wall=464
+2026-09-11 19:45:12 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 1024.0
+2026-09-11 19:45:27 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:45:27 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:45:30 | INFO | valid | epoch 008 | valid on 'valid' subset | loss 0.28908 | valid_agg_mae 10.5577 | valid_agg_r2 0.54211 | bsz 1193 | num_updates 2391 | best_valid_agg_mae 10.1851
+2026-09-11 19:45:30 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 8 @ 2391 updates
+2026-09-11 19:45:30 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint8.pt
+2026-09-11 19:45:31 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint8.pt
+2026-09-11 19:45:31 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint8.pt (epoch 8 @ 2391 updates, score 10.55768) (writing took 1.586026400999799 seconds)
+2026-09-11 19:45:31 | INFO | unicore_cli.train | end of epoch 8 (average epoch stats below)
+2026-09-11 19:45:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint8.pt to /root/projects/unimol2_rdb7_full/checkpoint8.pt
+2026-09-11 19:45:31 | INFO | train | epoch 008 | loss 0.17987 | ups 4.93 | bsz 31.9 | num_updates 2391 | lr 8.51107e-05 | gnorm 14.516 | clip 100 | loss_scale 1024 | train_wall 55.4 | gb_free 37.8 | wall 485
+2026-09-11 19:45:31 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 9
+2026-09-11 19:45:31 | INFO | unicore.trainer | begin training epoch 9
+2026-09-11 19:45:31 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:45:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint8.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:45:33 | INFO | train_inner | epoch 009:      9 / 299 loss=0.16951, ups=4.36, bsz=31.8, num_updates=2400, lr=8.50307e-05, gnorm=13.645, clip=100, loss_scale=1024, train_wall=18.44, gb_free=37.8, wall=487
+2026-09-11 19:45:33 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint8.pt ...
+2026-09-11 19:45:33 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:45:52 | INFO | train_inner | epoch 009:    109 / 299 loss=0.15124, ups=5.26, bsz=31.9, num_updates=2500, lr=8.41412e-05, gnorm=14.484, clip=100, loss_scale=1024, train_wall=18.77, gb_free=37.8, wall=506
+2026-09-11 19:46:05 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 1024.0
+2026-09-11 19:46:12 | INFO | train_inner | epoch 009:    210 / 299 loss=0.15119, ups=5.19, bsz=32, num_updates=2600, lr=8.32518e-05, gnorm=12.543, clip=100, loss_scale=1024, train_wall=19.04, gb_free=37.8, wall=525
+2026-09-11 19:46:28 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:46:28 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:46:31 | INFO | valid | epoch 009 | valid on 'valid' subset | loss 0.25202 | valid_agg_mae 9.83155 | valid_agg_r2 0.6061 | bsz 1193 | num_updates 2689 | best_valid_agg_mae 9.83155
+2026-09-11 19:46:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 9 @ 2689 updates
+2026-09-11 19:46:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint9.pt
+2026-09-11 19:46:32 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint9.pt
+2026-09-11 19:46:32 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint9.pt (epoch 9 @ 2689 updates, score 9.83155) (writing took 1.5955664539997088 seconds)
+2026-09-11 19:46:32 | INFO | unicore_cli.train | end of epoch 9 (average epoch stats below)
+2026-09-11 19:46:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint9.pt to /root/projects/unimol2_rdb7_full/checkpoint9.pt
+2026-09-11 19:46:32 | INFO | train | epoch 009 | loss 0.15756 | ups 4.89 | bsz 31.9 | num_updates 2689 | lr 8.24602e-05 | gnorm 14.365 | clip 100 | loss_scale 1024 | train_wall 55.96 | gb_free 37.8 | wall 546
+2026-09-11 19:46:32 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 10
+2026-09-11 19:46:32 | INFO | unicore.trainer | begin training epoch 10
+2026-09-11 19:46:32 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:46:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint9.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:46:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint9.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:46:35 | INFO | train_inner | epoch 010:     11 / 299 loss=0.16962, ups=4.35, bsz=31.8, num_updates=2700, lr=8.23624e-05, gnorm=16.661, clip=100, loss_scale=1024, train_wall=18.51, gb_free=37.8, wall=548
+2026-09-11 19:46:36 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint9.pt ...
+2026-09-11 19:46:36 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:46:54 | INFO | train_inner | epoch 010:    111 / 299 loss=0.13636, ups=5.18, bsz=32, num_updates=2800, lr=8.14729e-05, gnorm=9.79, clip=100, loss_scale=1024, train_wall=19.07, gb_free=37.8, wall=568
+2026-09-11 19:47:00 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 1024.0
+2026-09-11 19:47:13 | INFO | train_inner | epoch 010:    212 / 299 loss=0.12827, ups=5.29, bsz=32, num_updates=2900, lr=8.05835e-05, gnorm=11.659, clip=100, loss_scale=1024, train_wall=18.65, gb_free=37.8, wall=587
+2026-09-11 19:47:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:47:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:47:31 | INFO | valid | epoch 010 | valid on 'valid' subset | loss 0.2356 | valid_agg_mae 9.27886 | valid_agg_r2 0.63005 | bsz 1193 | num_updates 2987 | best_valid_agg_mae 9.27886
+2026-09-11 19:47:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 10 @ 2987 updates
+2026-09-11 19:47:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint10.pt
+2026-09-11 19:47:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint10.pt
+2026-09-11 19:47:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint10.pt (epoch 10 @ 2987 updates, score 9.27886) (writing took 1.6066170909998618 seconds)
+2026-09-11 19:47:33 | INFO | unicore_cli.train | end of epoch 10 (average epoch stats below)
+2026-09-11 19:47:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint10.pt to /root/projects/unimol2_rdb7_full/checkpoint10.pt
+2026-09-11 19:47:33 | INFO | train | epoch 010 | loss 0.13309 | ups 4.9 | bsz 31.9 | num_updates 2987 | lr 7.98097e-05 | gnorm 11.82 | clip 100 | loss_scale 1024 | train_wall 55.8 | gb_free 37.8 | wall 607
+2026-09-11 19:47:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 11
+2026-09-11 19:47:33 | INFO | unicore.trainer | begin training epoch 11
+2026-09-11 19:47:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:47:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint10.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:47:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint10.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:47:36 | INFO | train_inner | epoch 011:     13 / 299 loss=0.12881, ups=4.32, bsz=31.7, num_updates=3000, lr=7.9694e-05, gnorm=13.152, clip=100, loss_scale=1024, train_wall=18.57, gb_free=37.8, wall=610
+2026-09-11 19:47:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint10.pt ...
+2026-09-11 19:47:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:47:55 | INFO | train_inner | epoch 011:    113 / 299 loss=0.11448, ups=5.29, bsz=31.9, num_updates=3100, lr=7.88046e-05, gnorm=11.147, clip=100, loss_scale=2048, train_wall=18.67, gb_free=37.8, wall=629
+2026-09-11 19:47:55 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 1024.0
+2026-09-11 19:48:14 | INFO | train_inner | epoch 011:    214 / 299 loss=0.12523, ups=5.26, bsz=32, num_updates=3200, lr=7.79151e-05, gnorm=11.879, clip=100, loss_scale=1024, train_wall=18.74, gb_free=37.8, wall=648
+2026-09-11 19:48:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:48:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:48:32 | INFO | valid | epoch 011 | valid on 'valid' subset | loss 0.22903 | valid_agg_mae 9.03237 | valid_agg_r2 0.64605 | bsz 1193 | num_updates 3285 | best_valid_agg_mae 9.03237
+2026-09-11 19:48:32 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 11 @ 3285 updates
+2026-09-11 19:48:32 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint11.pt
+2026-09-11 19:48:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint11.pt
+2026-09-11 19:48:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint11.pt (epoch 11 @ 3285 updates, score 9.03237) (writing took 1.6854688390012598 seconds)
+2026-09-11 19:48:33 | INFO | unicore_cli.train | end of epoch 11 (average epoch stats below)
+2026-09-11 19:48:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint11.pt to /root/projects/unimol2_rdb7_full/checkpoint11.pt
+2026-09-11 19:48:33 | INFO | train | epoch 011 | loss 0.12155 | ups 4.94 | bsz 31.9 | num_updates 3285 | lr 7.71591e-05 | gnorm 11.857 | clip 100 | loss_scale 1024 | train_wall 55.33 | gb_free 37.8 | wall 667
+2026-09-11 19:48:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 12
+2026-09-11 19:48:33 | INFO | unicore.trainer | begin training epoch 12
+2026-09-11 19:48:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:48:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint11.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:48:36 | INFO | unicore.checkpoint_utils | copy ./checkpoint11.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:48:36 | INFO | train_inner | epoch 012:     15 / 299 loss=0.12915, ups=4.41, bsz=31.8, num_updates=3300, lr=7.70257e-05, gnorm=13.211, clip=100, loss_scale=1024, train_wall=18.14, gb_free=37.8, wall=670
+2026-09-11 19:48:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint11.pt ...
+2026-09-11 19:48:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:48:55 | INFO | train_inner | epoch 012:    115 / 299 loss=0.10904, ups=5.31, bsz=31.9, num_updates=3400, lr=7.61363e-05, gnorm=11.955, clip=100, loss_scale=2048, train_wall=18.58, gb_free=37.8, wall=689
+2026-09-11 19:48:59 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 1024.0
+2026-09-11 19:49:14 | INFO | train_inner | epoch 012:    216 / 299 loss=0.11336, ups=5.36, bsz=32, num_updates=3500, lr=7.52468e-05, gnorm=13.696, clip=100, loss_scale=1024, train_wall=18.42, gb_free=37.8, wall=708
+2026-09-11 19:49:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:49:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:49:32 | INFO | valid | epoch 012 | valid on 'valid' subset | loss 0.21818 | valid_agg_mae 8.88658 | valid_agg_r2 0.65813 | bsz 1193 | num_updates 3583 | best_valid_agg_mae 8.88658
+2026-09-11 19:49:32 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 12 @ 3583 updates
+2026-09-11 19:49:32 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint12.pt
+2026-09-11 19:49:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint12.pt
+2026-09-11 19:49:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint12.pt (epoch 12 @ 3583 updates, score 8.88658) (writing took 1.594223134999993 seconds)
+2026-09-11 19:49:33 | INFO | unicore_cli.train | end of epoch 12 (average epoch stats below)
+2026-09-11 19:49:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint12.pt to /root/projects/unimol2_rdb7_full/checkpoint12.pt
+2026-09-11 19:49:33 | INFO | train | epoch 012 | loss 0.11302 | ups 4.96 | bsz 31.9 | num_updates 3583 | lr 7.45086e-05 | gnorm 12.795 | clip 100 | loss_scale 1024 | train_wall 54.99 | gb_free 37.8 | wall 727
+2026-09-11 19:49:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 13
+2026-09-11 19:49:33 | INFO | unicore.trainer | begin training epoch 13
+2026-09-11 19:49:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:49:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint12.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:49:36 | INFO | unicore.checkpoint_utils | copy ./checkpoint12.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:49:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint12.pt ...
+2026-09-11 19:49:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:49:37 | INFO | train_inner | epoch 013:     17 / 299 loss=0.11021, ups=4.34, bsz=31.8, num_updates=3600, lr=7.43574e-05, gnorm=12.106, clip=100, loss_scale=1024, train_wall=18.46, gb_free=37.8, wall=731
+2026-09-11 19:49:56 | INFO | train_inner | epoch 013:    117 / 299 loss=0.09386, ups=5.37, bsz=32, num_updates=3700, lr=7.34679e-05, gnorm=12.474, clip=100, loss_scale=2048, train_wall=18.39, gb_free=37.8, wall=749
+2026-09-11 19:50:11 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 1024.0
+2026-09-11 19:50:14 | INFO | train_inner | epoch 013:    218 / 299 loss=0.0888, ups=5.37, bsz=31.9, num_updates=3800, lr=7.25785e-05, gnorm=8.593, clip=100, loss_scale=1024, train_wall=18.4, gb_free=37.8, wall=768
+2026-09-11 19:50:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:50:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:50:32 | INFO | valid | epoch 013 | valid on 'valid' subset | loss 0.22125 | valid_agg_mae 8.79762 | valid_agg_r2 0.64479 | bsz 1193 | num_updates 3881 | best_valid_agg_mae 8.79762
+2026-09-11 19:50:32 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 13 @ 3881 updates
+2026-09-11 19:50:32 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint13.pt
+2026-09-11 19:50:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint13.pt
+2026-09-11 19:50:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint13.pt (epoch 13 @ 3881 updates, score 8.79762) (writing took 1.5961463749990799 seconds)
+2026-09-11 19:50:33 | INFO | unicore_cli.train | end of epoch 13 (average epoch stats below)
+2026-09-11 19:50:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint13.pt to /root/projects/unimol2_rdb7_full/checkpoint13.pt
+2026-09-11 19:50:33 | INFO | train | epoch 013 | loss 0.09309 | ups 4.99 | bsz 31.9 | num_updates 3881 | lr 7.1858e-05 | gnorm 11.43 | clip 100 | loss_scale 1024 | train_wall 54.73 | gb_free 37.8 | wall 787
+2026-09-11 19:50:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 14
+2026-09-11 19:50:33 | INFO | unicore.trainer | begin training epoch 14
+2026-09-11 19:50:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:50:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint13.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:50:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint13.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:50:37 | INFO | train_inner | epoch 014:     19 / 299 loss=0.09353, ups=4.39, bsz=31.8, num_updates=3900, lr=7.16891e-05, gnorm=12.93, clip=100, loss_scale=1024, train_wall=18.22, gb_free=37.8, wall=791
+2026-09-11 19:50:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint13.pt ...
+2026-09-11 19:50:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:50:55 | INFO | train_inner | epoch 014:    119 / 299 loss=0.08602, ups=5.45, bsz=32, num_updates=4000, lr=7.07996e-05, gnorm=12.829, clip=100, loss_scale=1024, train_wall=18.12, gb_free=37.8, wall=809
+2026-09-11 19:51:13 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 1024.0
+2026-09-11 19:51:14 | INFO | train_inner | epoch 014:    220 / 299 loss=0.08598, ups=5.37, bsz=31.9, num_updates=4100, lr=6.99102e-05, gnorm=12.251, clip=100, loss_scale=1024, train_wall=18.38, gb_free=37.8, wall=828
+2026-09-11 19:51:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:51:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:51:31 | INFO | valid | epoch 014 | valid on 'valid' subset | loss 0.19868 | valid_agg_mae 8.23061 | valid_agg_r2 0.68434 | bsz 1193 | num_updates 4179 | best_valid_agg_mae 8.23061
+2026-09-11 19:51:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 14 @ 4179 updates
+2026-09-11 19:51:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint14.pt
+2026-09-11 19:51:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint14.pt
+2026-09-11 19:51:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint14.pt (epoch 14 @ 4179 updates, score 8.23061) (writing took 1.5856851560001815 seconds)
+2026-09-11 19:51:33 | INFO | unicore_cli.train | end of epoch 14 (average epoch stats below)
+2026-09-11 19:51:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint14.pt to /root/projects/unimol2_rdb7_full/checkpoint14.pt
+2026-09-11 19:51:33 | INFO | train | epoch 014 | loss 0.08461 | ups 5 | bsz 31.9 | num_updates 4179 | lr 6.92075e-05 | gnorm 11.875 | clip 100 | loss_scale 1024 | train_wall 54.47 | gb_free 37.8 | wall 847
+2026-09-11 19:51:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 15
+2026-09-11 19:51:33 | INFO | unicore.trainer | begin training epoch 15
+2026-09-11 19:51:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:51:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint14.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:51:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint14.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:51:36 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint14.pt ...
+2026-09-11 19:51:36 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:51:37 | INFO | train_inner | epoch 015:     21 / 299 loss=0.08105, ups=4.35, bsz=31.8, num_updates=4200, lr=6.90207e-05, gnorm=10.78, clip=100, loss_scale=1024, train_wall=18.41, gb_free=37.8, wall=851
+2026-09-11 19:51:55 | INFO | train_inner | epoch 015:    121 / 299 loss=0.08238, ups=5.42, bsz=31.9, num_updates=4300, lr=6.81313e-05, gnorm=10.589, clip=100, loss_scale=1024, train_wall=18.19, gb_free=37.8, wall=869
+2026-09-11 19:52:14 | INFO | train_inner | epoch 015:    221 / 299 loss=0.07779, ups=5.35, bsz=32, num_updates=4400, lr=6.72418e-05, gnorm=10.273, clip=100, loss_scale=2048, train_wall=18.47, gb_free=37.8, wall=888
+2026-09-11 19:52:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:52:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:52:31 | INFO | valid | epoch 015 | valid on 'valid' subset | loss 0.2024 | valid_agg_mae 8.13492 | valid_agg_r2 0.67462 | bsz 1193 | num_updates 4478 | best_valid_agg_mae 8.13492
+2026-09-11 19:52:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 15 @ 4478 updates
+2026-09-11 19:52:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint15.pt
+2026-09-11 19:52:32 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint15.pt
+2026-09-11 19:52:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint15.pt (epoch 15 @ 4478 updates, score 8.13492) (writing took 1.5832819799998106 seconds)
+2026-09-11 19:52:33 | INFO | unicore_cli.train | end of epoch 15 (average epoch stats below)
+2026-09-11 19:52:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint15.pt to /root/projects/unimol2_rdb7_full/checkpoint15.pt
+2026-09-11 19:52:33 | INFO | train | epoch 015 | loss 0.07918 | ups 5 | bsz 31.9 | num_updates 4478 | lr 6.65481e-05 | gnorm 11.527 | clip 100 | loss_scale 2048 | train_wall 54.85 | gb_free 37.8 | wall 906
+2026-09-11 19:52:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 16
+2026-09-11 19:52:33 | INFO | unicore.trainer | begin training epoch 16
+2026-09-11 19:52:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:52:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint15.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:52:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint15.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:52:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint15.pt ...
+2026-09-11 19:52:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:52:37 | INFO | train_inner | epoch 016:     22 / 299 loss=0.07412, ups=4.39, bsz=31.8, num_updates=4500, lr=6.63524e-05, gnorm=13.173, clip=100, loss_scale=2048, train_wall=18.35, gb_free=37.8, wall=911
+2026-09-11 19:52:55 | INFO | train_inner | epoch 016:    122 / 299 loss=0.07113, ups=5.44, bsz=32, num_updates=4600, lr=6.5463e-05, gnorm=11.591, clip=100, loss_scale=2048, train_wall=18.14, gb_free=37.8, wall=929
+2026-09-11 19:52:58 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 19:53:15 | INFO | train_inner | epoch 016:    223 / 299 loss=0.07345, ups=5.2, bsz=32, num_updates=4700, lr=6.45735e-05, gnorm=9.93, clip=100, loss_scale=2048, train_wall=18.99, gb_free=37.8, wall=948
+2026-09-11 19:53:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:53:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:53:31 | INFO | valid | epoch 016 | valid on 'valid' subset | loss 0.20853 | valid_agg_mae 8.36555 | valid_agg_r2 0.66771 | bsz 1193 | num_updates 4776 | best_valid_agg_mae 8.13492
+2026-09-11 19:53:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 16 @ 4776 updates
+2026-09-11 19:53:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint16.pt
+2026-09-11 19:53:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint16.pt
+2026-09-11 19:53:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint16.pt (epoch 16 @ 4776 updates, score 8.36555) (writing took 1.5994908350003243 seconds)
+2026-09-11 19:53:33 | INFO | unicore_cli.train | end of epoch 16 (average epoch stats below)
+2026-09-11 19:53:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint16.pt to /root/projects/unimol2_rdb7_full/checkpoint16.pt
+2026-09-11 19:53:33 | INFO | train | epoch 016 | loss 0.06984 | ups 4.94 | bsz 31.9 | num_updates 4776 | lr 6.38975e-05 | gnorm 10.375 | clip 99.7 | loss_scale 2048 | train_wall 55.24 | gb_free 37.8 | wall 967
+2026-09-11 19:53:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 17
+2026-09-11 19:53:33 | INFO | unicore.trainer | begin training epoch 17
+2026-09-11 19:53:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:53:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint16.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:53:35 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint16.pt ...
+2026-09-11 19:53:35 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:53:38 | INFO | train_inner | epoch 017:     24 / 299 loss=0.06546, ups=4.32, bsz=31.7, num_updates=4800, lr=6.36841e-05, gnorm=10.056, clip=99, loss_scale=2048, train_wall=18.51, gb_free=37.8, wall=972
+2026-09-11 19:53:51 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 19:53:57 | INFO | train_inner | epoch 017:    125 / 299 loss=0.06204, ups=5.31, bsz=32, num_updates=4900, lr=6.27946e-05, gnorm=9.839, clip=100, loss_scale=2048, train_wall=18.58, gb_free=37.8, wall=990
+2026-09-11 19:54:15 | INFO | train_inner | epoch 017:    225 / 299 loss=0.06953, ups=5.39, bsz=32, num_updates=5000, lr=6.19052e-05, gnorm=10.458, clip=100, loss_scale=2048, train_wall=18.3, gb_free=37.8, wall=1009
+2026-09-11 19:54:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:54:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:54:31 | INFO | valid | epoch 017 | valid on 'valid' subset | loss 0.1941 | valid_agg_mae 7.93801 | valid_agg_r2 0.69732 | bsz 1193 | num_updates 5074 | best_valid_agg_mae 7.93801
+2026-09-11 19:54:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 17 @ 5074 updates
+2026-09-11 19:54:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint17.pt
+2026-09-11 19:54:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint17.pt
+2026-09-11 19:54:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint17.pt (epoch 17 @ 5074 updates, score 7.93801) (writing took 1.5986520469996321 seconds)
+2026-09-11 19:54:33 | INFO | unicore_cli.train | end of epoch 17 (average epoch stats below)
+2026-09-11 19:54:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint17.pt to /root/projects/unimol2_rdb7_full/checkpoint17.pt
+2026-09-11 19:54:33 | INFO | train | epoch 017 | loss 0.06469 | ups 4.98 | bsz 31.9 | num_updates 5074 | lr 6.1247e-05 | gnorm 9.906 | clip 100 | loss_scale 2048 | train_wall 54.9 | gb_free 37.8 | wall 1027
+2026-09-11 19:54:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 18
+2026-09-11 19:54:33 | INFO | unicore.trainer | begin training epoch 18
+2026-09-11 19:54:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:54:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint17.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:54:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint17.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:54:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint17.pt ...
+2026-09-11 19:54:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:54:38 | INFO | train_inner | epoch 018:     26 / 299 loss=0.06548, ups=4.35, bsz=31.6, num_updates=5100, lr=6.10157e-05, gnorm=9.208, clip=100, loss_scale=2048, train_wall=18.46, gb_free=37.8, wall=1032
+2026-09-11 19:54:44 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 19:54:57 | INFO | train_inner | epoch 018:    127 / 299 loss=0.05428, ups=5.3, bsz=32, num_updates=5200, lr=6.01263e-05, gnorm=9.754, clip=100, loss_scale=2048, train_wall=18.62, gb_free=37.8, wall=1051
+2026-09-11 19:55:16 | INFO | train_inner | epoch 018:    227 / 299 loss=0.05736, ups=5.36, bsz=32, num_updates=5300, lr=5.92369e-05, gnorm=8.351, clip=100, loss_scale=2048, train_wall=18.42, gb_free=37.8, wall=1069
+2026-09-11 19:55:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:55:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:55:31 | INFO | valid | epoch 018 | valid on 'valid' subset | loss 0.18594 | valid_agg_mae 7.72058 | valid_agg_r2 0.71074 | bsz 1193 | num_updates 5372 | best_valid_agg_mae 7.72058
+2026-09-11 19:55:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 18 @ 5372 updates
+2026-09-11 19:55:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint18.pt
+2026-09-11 19:55:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint18.pt
+2026-09-11 19:55:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint18.pt (epoch 18 @ 5372 updates, score 7.72058) (writing took 1.6072513199997047 seconds)
+2026-09-11 19:55:33 | INFO | unicore_cli.train | end of epoch 18 (average epoch stats below)
+2026-09-11 19:55:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint18.pt to /root/projects/unimol2_rdb7_full/checkpoint18.pt
+2026-09-11 19:55:33 | INFO | train | epoch 018 | loss 0.05803 | ups 4.97 | bsz 31.9 | num_updates 5372 | lr 5.85965e-05 | gnorm 9.236 | clip 100 | loss_scale 2048 | train_wall 55.06 | gb_free 37.8 | wall 1087
+2026-09-11 19:55:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 19
+2026-09-11 19:55:33 | INFO | unicore.trainer | begin training epoch 19
+2026-09-11 19:55:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:55:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint18.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:55:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint18.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:55:36 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint18.pt ...
+2026-09-11 19:55:36 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:55:38 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 19:55:39 | INFO | train_inner | epoch 019:     29 / 299 loss=0.05701, ups=4.35, bsz=31.7, num_updates=5400, lr=5.83474e-05, gnorm=9.565, clip=100, loss_scale=2048, train_wall=18.49, gb_free=37.8, wall=1092
+2026-09-11 19:55:57 | INFO | train_inner | epoch 019:    129 / 299 loss=0.05186, ups=5.32, bsz=32, num_updates=5500, lr=5.7458e-05, gnorm=10.942, clip=100, loss_scale=2048, train_wall=18.58, gb_free=37.8, wall=1111
+2026-09-11 19:56:16 | INFO | train_inner | epoch 019:    229 / 299 loss=0.04989, ups=5.4, bsz=32, num_updates=5600, lr=5.65685e-05, gnorm=7.316, clip=100, loss_scale=2048, train_wall=18.28, gb_free=37.8, wall=1130
+2026-09-11 19:56:27 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 19:56:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:56:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:56:31 | INFO | valid | epoch 019 | valid on 'valid' subset | loss 0.18428 | valid_agg_mae 7.6744 | valid_agg_r2 0.71168 | bsz 1193 | num_updates 5669 | best_valid_agg_mae 7.6744
+2026-09-11 19:56:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 19 @ 5669 updates
+2026-09-11 19:56:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint19.pt
+2026-09-11 19:56:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint19.pt
+2026-09-11 19:56:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint19.pt (epoch 19 @ 5669 updates, score 7.6744) (writing took 1.6263640979996126 seconds)
+2026-09-11 19:56:33 | INFO | unicore_cli.train | end of epoch 19 (average epoch stats below)
+2026-09-11 19:56:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint19.pt to /root/projects/unimol2_rdb7_full/checkpoint19.pt
+2026-09-11 19:56:33 | INFO | train | epoch 019 | loss 0.05156 | ups 4.93 | bsz 31.9 | num_updates 5669 | lr 5.59548e-05 | gnorm 9.066 | clip 100 | loss_scale 2048 | train_wall 55.13 | gb_free 37.8 | wall 1147
+2026-09-11 19:56:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 20
+2026-09-11 19:56:33 | INFO | unicore.trainer | begin training epoch 20
+2026-09-11 19:56:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:56:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint19.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:56:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint19.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:56:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint19.pt ...
+2026-09-11 19:56:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:56:39 | INFO | train_inner | epoch 020:     31 / 299 loss=0.05182, ups=4.3, bsz=31.7, num_updates=5700, lr=5.56791e-05, gnorm=9.584, clip=100, loss_scale=2048, train_wall=18.67, gb_free=37.8, wall=1153
+2026-09-11 19:56:58 | INFO | train_inner | epoch 020:    131 / 299 loss=0.04263, ups=5.31, bsz=32, num_updates=5800, lr=5.47896e-05, gnorm=7.683, clip=100, loss_scale=2048, train_wall=18.6, gb_free=37.8, wall=1172
+2026-09-11 19:57:16 | INFO | train_inner | epoch 020:    231 / 299 loss=0.04674, ups=5.44, bsz=32, num_updates=5900, lr=5.39002e-05, gnorm=7.526, clip=100, loss_scale=2048, train_wall=18.17, gb_free=37.8, wall=1190
+2026-09-11 19:57:19 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 19:57:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:57:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:57:31 | INFO | valid | epoch 020 | valid on 'valid' subset | loss 0.17401 | valid_agg_mae 7.39442 | valid_agg_r2 0.73164 | bsz 1193 | num_updates 5967 | best_valid_agg_mae 7.39442
+2026-09-11 19:57:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 20 @ 5967 updates
+2026-09-11 19:57:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint20.pt
+2026-09-11 19:57:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint20.pt
+2026-09-11 19:57:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint20.pt (epoch 20 @ 5967 updates, score 7.39442) (writing took 1.6021595210004307 seconds)
+2026-09-11 19:57:33 | INFO | unicore_cli.train | end of epoch 20 (average epoch stats below)
+2026-09-11 19:57:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint20.pt to /root/projects/unimol2_rdb7_full/checkpoint20.pt
+2026-09-11 19:57:33 | INFO | train | epoch 020 | loss 0.04682 | ups 4.98 | bsz 31.9 | num_updates 5967 | lr 5.33043e-05 | gnorm 8.376 | clip 100 | loss_scale 2048 | train_wall 54.91 | gb_free 37.8 | wall 1207
+2026-09-11 19:57:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 21
+2026-09-11 19:57:33 | INFO | unicore.trainer | begin training epoch 21
+2026-09-11 19:57:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:57:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint20.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:57:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint20.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:57:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint20.pt ...
+2026-09-11 19:57:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:57:39 | INFO | train_inner | epoch 021:     33 / 299 loss=0.05312, ups=4.38, bsz=31.8, num_updates=6000, lr=5.30108e-05, gnorm=10.467, clip=100, loss_scale=2048, train_wall=18.33, gb_free=37.8, wall=1213
+2026-09-11 19:57:58 | INFO | train_inner | epoch 021:    133 / 299 loss=0.0436, ups=5.4, bsz=32, num_updates=6100, lr=5.21213e-05, gnorm=9.104, clip=99, loss_scale=2048, train_wall=18.29, gb_free=37.8, wall=1232
+2026-09-11 19:58:16 | INFO | train_inner | epoch 021:    233 / 299 loss=0.04265, ups=5.39, bsz=32, num_updates=6200, lr=5.12319e-05, gnorm=6.12, clip=98, loss_scale=4096, train_wall=18.33, gb_free=37.8, wall=1250
+2026-09-11 19:58:17 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 19:58:28 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:58:28 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:58:31 | INFO | valid | epoch 021 | valid on 'valid' subset | loss 0.17544 | valid_agg_mae 7.33412 | valid_agg_r2 0.72238 | bsz 1193 | num_updates 6265 | best_valid_agg_mae 7.33412
+2026-09-11 19:58:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 21 @ 6265 updates
+2026-09-11 19:58:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint21.pt
+2026-09-11 19:58:32 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint21.pt
+2026-09-11 19:58:32 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint21.pt (epoch 21 @ 6265 updates, score 7.33412) (writing took 1.5876352900013444 seconds)
+2026-09-11 19:58:32 | INFO | unicore_cli.train | end of epoch 21 (average epoch stats below)
+2026-09-11 19:58:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint21.pt to /root/projects/unimol2_rdb7_full/checkpoint21.pt
+2026-09-11 19:58:32 | INFO | train | epoch 021 | loss 0.04537 | ups 5.01 | bsz 31.9 | num_updates 6265 | lr 5.06537e-05 | gnorm 8.43 | clip 99 | loss_scale 2048 | train_wall 54.53 | gb_free 37.8 | wall 1266
+2026-09-11 19:58:32 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 22
+2026-09-11 19:58:32 | INFO | unicore.trainer | begin training epoch 22
+2026-09-11 19:58:32 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:58:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint21.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:58:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint21.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:58:36 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint21.pt ...
+2026-09-11 19:58:36 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:58:39 | INFO | train_inner | epoch 022:     35 / 299 loss=0.04492, ups=4.39, bsz=31.6, num_updates=6300, lr=5.03424e-05, gnorm=8.378, clip=100, loss_scale=2048, train_wall=18.33, gb_free=37.8, wall=1273
+2026-09-11 19:58:58 | INFO | train_inner | epoch 022:    135 / 299 loss=0.04044, ups=5.39, bsz=32, num_updates=6400, lr=4.9453e-05, gnorm=6.964, clip=99, loss_scale=2048, train_wall=18.34, gb_free=37.8, wall=1292
+2026-09-11 19:59:08 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 19:59:16 | INFO | train_inner | epoch 022:    236 / 299 loss=0.03815, ups=5.38, bsz=32, num_updates=6500, lr=4.85636e-05, gnorm=7.097, clip=100, loss_scale=2048, train_wall=18.36, gb_free=37.8, wall=1310
+2026-09-11 19:59:28 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 19:59:28 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 19:59:30 | INFO | valid | epoch 022 | valid on 'valid' subset | loss 0.17153 | valid_agg_mae 7.20606 | valid_agg_r2 0.72994 | bsz 1193 | num_updates 6563 | best_valid_agg_mae 7.20606
+2026-09-11 19:59:30 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 22 @ 6563 updates
+2026-09-11 19:59:30 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint22.pt
+2026-09-11 19:59:32 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint22.pt
+2026-09-11 19:59:32 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint22.pt (epoch 22 @ 6563 updates, score 7.20606) (writing took 1.5827813020005124 seconds)
+2026-09-11 19:59:32 | INFO | unicore_cli.train | end of epoch 22 (average epoch stats below)
+2026-09-11 19:59:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint22.pt to /root/projects/unimol2_rdb7_full/checkpoint22.pt
+2026-09-11 19:59:32 | INFO | train | epoch 022 | loss 0.04121 | ups 5.01 | bsz 31.9 | num_updates 6563 | lr 4.80032e-05 | gnorm 7.461 | clip 99.7 | loss_scale 2048 | train_wall 54.59 | gb_free 37.8 | wall 1326
+2026-09-11 19:59:32 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 23
+2026-09-11 19:59:32 | INFO | unicore.trainer | begin training epoch 23
+2026-09-11 19:59:32 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 19:59:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint22.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 19:59:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint22.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 19:59:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint22.pt ...
+2026-09-11 19:59:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 19:59:39 | INFO | train_inner | epoch 023:     37 / 299 loss=0.04339, ups=4.41, bsz=31.8, num_updates=6600, lr=4.76741e-05, gnorm=7.843, clip=100, loss_scale=2048, train_wall=18.21, gb_free=37.8, wall=1333
+2026-09-11 19:59:58 | INFO | train_inner | epoch 023:    137 / 299 loss=0.03256, ups=5.39, bsz=32, num_updates=6700, lr=4.67847e-05, gnorm=5.336, clip=99, loss_scale=2048, train_wall=18.32, gb_free=37.8, wall=1351
+2026-09-11 20:00:01 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 20:00:16 | INFO | train_inner | epoch 023:    238 / 299 loss=0.03446, ups=5.37, bsz=31.9, num_updates=6800, lr=4.58952e-05, gnorm=5.875, clip=99, loss_scale=2048, train_wall=18.38, gb_free=37.8, wall=1370
+2026-09-11 20:00:27 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 20:00:27 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 20:00:30 | INFO | valid | epoch 023 | valid on 'valid' subset | loss 0.16514 | valid_agg_mae 7.21514 | valid_agg_r2 0.74852 | bsz 1193 | num_updates 6861 | best_valid_agg_mae 7.20606
+2026-09-11 20:00:30 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 23 @ 6861 updates
+2026-09-11 20:00:30 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint23.pt
+2026-09-11 20:00:31 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint23.pt
+2026-09-11 20:00:31 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint23.pt (epoch 23 @ 6861 updates, score 7.21514) (writing took 1.5930485959997895 seconds)
+2026-09-11 20:00:31 | INFO | unicore_cli.train | end of epoch 23 (average epoch stats below)
+2026-09-11 20:00:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint23.pt to /root/projects/unimol2_rdb7_full/checkpoint23.pt
+2026-09-11 20:00:31 | INFO | train | epoch 023 | loss 0.03496 | ups 5 | bsz 31.9 | num_updates 6861 | lr 4.53527e-05 | gnorm 6.172 | clip 99 | loss_scale 2048 | train_wall 54.55 | gb_free 37.8 | wall 1385
+2026-09-11 20:00:31 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 24
+2026-09-11 20:00:31 | INFO | unicore.trainer | begin training epoch 24
+2026-09-11 20:00:31 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 20:00:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint23.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 20:00:34 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint23.pt ...
+2026-09-11 20:00:34 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 20:00:39 | INFO | train_inner | epoch 024:     39 / 299 loss=0.03621, ups=4.38, bsz=31.8, num_updates=6900, lr=4.50058e-05, gnorm=6.908, clip=99, loss_scale=2048, train_wall=18.3, gb_free=37.8, wall=1393
+2026-09-11 20:00:57 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 20:00:57 | INFO | train_inner | epoch 024:    140 / 299 loss=0.03274, ups=5.43, bsz=31.9, num_updates=7000, lr=4.41163e-05, gnorm=6.269, clip=98, loss_scale=2048, train_wall=18.18, gb_free=37.8, wall=1411
+2026-09-11 20:01:16 | INFO | train_inner | epoch 024:    240 / 299 loss=0.03047, ups=5.34, bsz=32, num_updates=7100, lr=4.32269e-05, gnorm=8.846, clip=100, loss_scale=2048, train_wall=18.48, gb_free=37.8, wall=1430
+2026-09-11 20:01:27 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 20:01:27 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 20:01:29 | INFO | valid | epoch 024 | valid on 'valid' subset | loss 0.16792 | valid_agg_mae 7.07274 | valid_agg_r2 0.73584 | bsz 1193 | num_updates 7159 | best_valid_agg_mae 7.07274
+2026-09-11 20:01:29 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 24 @ 7159 updates
+2026-09-11 20:01:29 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint24.pt
+2026-09-11 20:01:31 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint24.pt
+2026-09-11 20:01:31 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint24.pt (epoch 24 @ 7159 updates, score 7.07274) (writing took 1.605721817999438 seconds)
+2026-09-11 20:01:31 | INFO | unicore_cli.train | end of epoch 24 (average epoch stats below)
+2026-09-11 20:01:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint24.pt to /root/projects/unimol2_rdb7_full/checkpoint24.pt
+2026-09-11 20:01:31 | INFO | train | epoch 024 | loss 0.03196 | ups 5.02 | bsz 31.9 | num_updates 7159 | lr 4.27021e-05 | gnorm 6.867 | clip 98.7 | loss_scale 2048 | train_wall 54.36 | gb_free 37.8 | wall 1445
+2026-09-11 20:01:31 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 25
+2026-09-11 20:01:31 | INFO | unicore.trainer | begin training epoch 25
+2026-09-11 20:01:31 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 20:01:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint24.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 20:01:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint24.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 20:01:34 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint24.pt ...
+2026-09-11 20:01:34 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 20:01:39 | INFO | train_inner | epoch 025:     41 / 299 loss=0.03271, ups=4.37, bsz=31.8, num_updates=7200, lr=4.23375e-05, gnorm=6.164, clip=98, loss_scale=2048, train_wall=18.36, gb_free=37.8, wall=1453
+2026-09-11 20:01:51 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 20:01:58 | INFO | train_inner | epoch 025:    142 / 299 loss=0.02976, ups=5.17, bsz=31.9, num_updates=7300, lr=4.1448e-05, gnorm=5.648, clip=97, loss_scale=2048, train_wall=19.09, gb_free=37.8, wall=1472
+2026-09-11 20:02:17 | INFO | train_inner | epoch 025:    242 / 299 loss=0.03075, ups=5.39, bsz=32, num_updates=7400, lr=4.05586e-05, gnorm=6.856, clip=98, loss_scale=2048, train_wall=18.31, gb_free=37.8, wall=1491
+2026-09-11 20:02:27 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 20:02:27 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 20:02:30 | INFO | valid | epoch 025 | valid on 'valid' subset | loss 0.16643 | valid_agg_mae 7.03332 | valid_agg_r2 0.74066 | bsz 1193 | num_updates 7457 | best_valid_agg_mae 7.03332
+2026-09-11 20:02:30 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 25 @ 7457 updates
+2026-09-11 20:02:30 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint25.pt
+2026-09-11 20:02:31 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint25.pt
+2026-09-11 20:02:31 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint25.pt (epoch 25 @ 7457 updates, score 7.03332) (writing took 1.613954382999509 seconds)
+2026-09-11 20:02:31 | INFO | unicore_cli.train | end of epoch 25 (average epoch stats below)
+2026-09-11 20:02:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint25.pt to /root/projects/unimol2_rdb7_full/checkpoint25.pt
+2026-09-11 20:02:31 | INFO | train | epoch 025 | loss 0.03067 | ups 4.92 | bsz 31.9 | num_updates 7457 | lr 4.00516e-05 | gnorm 6.345 | clip 97.7 | loss_scale 2048 | train_wall 55.53 | gb_free 37.8 | wall 1505
+2026-09-11 20:02:31 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 26
+2026-09-11 20:02:31 | INFO | unicore.trainer | begin training epoch 26
+2026-09-11 20:02:31 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 20:02:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint25.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 20:02:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint25.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 20:02:35 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint25.pt ...
+2026-09-11 20:02:35 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 20:02:40 | INFO | train_inner | epoch 026:     43 / 299 loss=0.02934, ups=4.38, bsz=31.8, num_updates=7500, lr=3.96691e-05, gnorm=5.429, clip=96, loss_scale=2048, train_wall=18.36, gb_free=37.8, wall=1514
+2026-09-11 20:02:52 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 20:02:59 | INFO | train_inner | epoch 026:    144 / 299 loss=0.02629, ups=5.21, bsz=32, num_updates=7600, lr=3.87797e-05, gnorm=5.064, clip=98, loss_scale=2048, train_wall=18.94, gb_free=37.8, wall=1533
+2026-09-11 20:03:18 | INFO | train_inner | epoch 026:    244 / 299 loss=0.02751, ups=5.36, bsz=31.9, num_updates=7700, lr=3.78902e-05, gnorm=5.476, clip=97, loss_scale=2048, train_wall=18.4, gb_free=37.8, wall=1551
+2026-09-11 20:03:28 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 20:03:28 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 20:03:30 | INFO | valid | epoch 026 | valid on 'valid' subset | loss 0.16082 | valid_agg_mae 6.84607 | valid_agg_r2 0.74987 | bsz 1193 | num_updates 7755 | best_valid_agg_mae 6.84607
+2026-09-11 20:03:30 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 26 @ 7755 updates
+2026-09-11 20:03:30 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint26.pt
+2026-09-11 20:03:32 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint26.pt
+2026-09-11 20:03:32 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint26.pt (epoch 26 @ 7755 updates, score 6.84607) (writing took 1.581313004000549 seconds)
+2026-09-11 20:03:32 | INFO | unicore_cli.train | end of epoch 26 (average epoch stats below)
+2026-09-11 20:03:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint26.pt to /root/projects/unimol2_rdb7_full/checkpoint26.pt
+2026-09-11 20:03:32 | INFO | train | epoch 026 | loss 0.02711 | ups 4.92 | bsz 31.9 | num_updates 7755 | lr 3.7401e-05 | gnorm 5.269 | clip 97.7 | loss_scale 2048 | train_wall 55.63 | gb_free 37.8 | wall 1566
+2026-09-11 20:03:32 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 27
+2026-09-11 20:03:32 | INFO | unicore.trainer | begin training epoch 27
+2026-09-11 20:03:32 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 20:03:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint26.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 20:03:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint26.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 20:03:35 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint26.pt ...
+2026-09-11 20:03:35 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 20:03:41 | INFO | train_inner | epoch 027:     45 / 299 loss=0.02703, ups=4.33, bsz=31.8, num_updates=7800, lr=3.70008e-05, gnorm=5.623, clip=98, loss_scale=2048, train_wall=18.61, gb_free=37.8, wall=1574
+2026-09-11 20:03:59 | INFO | train_inner | epoch 027:    145 / 299 loss=0.02606, ups=5.34, bsz=32, num_updates=7900, lr=3.61114e-05, gnorm=5.25, clip=97, loss_scale=4096, train_wall=18.49, gb_free=37.8, wall=1593
+2026-09-11 20:04:06 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 20:04:18 | INFO | train_inner | epoch 027:    246 / 299 loss=0.02628, ups=5.37, bsz=32, num_updates=8000, lr=3.52219e-05, gnorm=5.851, clip=96, loss_scale=2048, train_wall=18.4, gb_free=37.8, wall=1612
+2026-09-11 20:04:28 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 20:04:28 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 20:04:30 | INFO | valid | epoch 027 | valid on 'valid' subset | loss 0.15659 | valid_agg_mae 6.5967 | valid_agg_r2 0.7535 | bsz 1193 | num_updates 8053 | best_valid_agg_mae 6.5967
+2026-09-11 20:04:30 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 27 @ 8053 updates
+2026-09-11 20:04:30 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint27.pt
+2026-09-11 20:04:32 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint27.pt
+2026-09-11 20:04:32 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint27.pt (epoch 27 @ 8053 updates, score 6.5967) (writing took 1.6149467800005368 seconds)
+2026-09-11 20:04:32 | INFO | unicore_cli.train | end of epoch 27 (average epoch stats below)
+2026-09-11 20:04:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint27.pt to /root/projects/unimol2_rdb7_full/checkpoint27.pt
+2026-09-11 20:04:32 | INFO | train | epoch 027 | loss 0.02564 | ups 4.95 | bsz 31.9 | num_updates 8053 | lr 3.47505e-05 | gnorm 5.533 | clip 96.6 | loss_scale 2048 | train_wall 55.13 | gb_free 37.8 | wall 1626
+2026-09-11 20:04:32 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 28
+2026-09-11 20:04:32 | INFO | unicore.trainer | begin training epoch 28
+2026-09-11 20:04:32 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 20:04:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint27.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 20:04:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint27.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 20:04:36 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint27.pt ...
+2026-09-11 20:04:36 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 20:04:41 | INFO | train_inner | epoch 028:     47 / 299 loss=0.02343, ups=4.31, bsz=31.7, num_updates=8100, lr=3.43325e-05, gnorm=5.913, clip=99, loss_scale=2048, train_wall=18.65, gb_free=37.8, wall=1635
+2026-09-11 20:05:00 | INFO | train_inner | epoch 028:    147 / 299 loss=0.02388, ups=5.27, bsz=32, num_updates=8200, lr=3.3443e-05, gnorm=4.944, clip=96, loss_scale=4096, train_wall=18.74, gb_free=37.8, wall=1654
+2026-09-11 20:05:07 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 20:05:19 | INFO | train_inner | epoch 028:    248 / 299 loss=0.02141, ups=5.21, bsz=31.9, num_updates=8300, lr=3.25536e-05, gnorm=4.791, clip=97, loss_scale=2048, train_wall=18.96, gb_free=37.8, wall=1673
+2026-09-11 20:05:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 20:05:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 20:05:31 | INFO | valid | epoch 028 | valid on 'valid' subset | loss 0.15826 | valid_agg_mae 6.67966 | valid_agg_r2 0.75202 | bsz 1193 | num_updates 8351 | best_valid_agg_mae 6.5967
+2026-09-11 20:05:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 28 @ 8351 updates
+2026-09-11 20:05:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint28.pt
+2026-09-11 20:05:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint28.pt
+2026-09-11 20:05:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint28.pt (epoch 28 @ 8351 updates, score 6.67966) (writing took 1.7137098509992938 seconds)
+2026-09-11 20:05:33 | INFO | unicore_cli.train | end of epoch 28 (average epoch stats below)
+2026-09-11 20:05:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint28.pt to /root/projects/unimol2_rdb7_full/checkpoint28.pt
+2026-09-11 20:05:33 | INFO | train | epoch 028 | loss 0.02312 | ups 4.87 | bsz 31.9 | num_updates 8351 | lr 3.21e-05 | gnorm 5.067 | clip 97.7 | loss_scale 2048 | train_wall 56.06 | gb_free 37.8 | wall 1687
+2026-09-11 20:05:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 29
+2026-09-11 20:05:33 | INFO | unicore.trainer | begin training epoch 29
+2026-09-11 20:05:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 20:05:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint28.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 20:05:35 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint28.pt ...
+2026-09-11 20:05:35 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 20:05:43 | INFO | train_inner | epoch 029:     49 / 299 loss=0.02294, ups=4.31, bsz=31.8, num_updates=8400, lr=3.16641e-05, gnorm=4.698, clip=98, loss_scale=2048, train_wall=18.56, gb_free=37.8, wall=1696
+2026-09-11 20:06:01 | INFO | train_inner | epoch 029:    149 / 299 loss=0.02176, ups=5.33, bsz=31.9, num_updates=8500, lr=3.07747e-05, gnorm=5.31, clip=97, loss_scale=4096, train_wall=18.53, gb_free=37.8, wall=1715
+2026-09-11 20:06:20 | INFO | train_inner | epoch 029:    249 / 299 loss=0.02085, ups=5.34, bsz=32, num_updates=8600, lr=2.98853e-05, gnorm=4.212, clip=95, loss_scale=4096, train_wall=18.47, gb_free=37.8, wall=1734
+2026-09-11 20:06:30 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 20:06:30 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 20:06:32 | INFO | valid | epoch 029 | valid on 'valid' subset | loss 0.1568 | valid_agg_mae 6.59449 | valid_agg_r2 0.75297 | bsz 1193 | num_updates 8650 | best_valid_agg_mae 6.59449
+2026-09-11 20:06:32 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 29 @ 8650 updates
+2026-09-11 20:06:32 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint29.pt
+2026-09-11 20:06:34 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint29.pt
+2026-09-11 20:06:34 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint29.pt (epoch 29 @ 8650 updates, score 6.59449) (writing took 1.6163365620013792 seconds)
+2026-09-11 20:06:34 | INFO | unicore_cli.train | end of epoch 29 (average epoch stats below)
+2026-09-11 20:06:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint29.pt to /root/projects/unimol2_rdb7_full/checkpoint29.pt
+2026-09-11 20:06:34 | INFO | train | epoch 029 | loss 0.02132 | ups 4.95 | bsz 31.9 | num_updates 8650 | lr 2.94405e-05 | gnorm 4.563 | clip 96 | loss_scale 4096 | train_wall 55.37 | gb_free 37.8 | wall 1747
+2026-09-11 20:06:34 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 30
+2026-09-11 20:06:34 | INFO | unicore.trainer | begin training epoch 30
+2026-09-11 20:06:34 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 20:06:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint29.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 20:06:36 | INFO | unicore.checkpoint_utils | copy ./checkpoint29.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 20:06:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint29.pt ...
+2026-09-11 20:06:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 20:06:43 | INFO | train_inner | epoch 030:     50 / 299 loss=0.02039, ups=4.29, bsz=31.8, num_updates=8700, lr=2.89958e-05, gnorm=3.948, clip=95, loss_scale=4096, train_wall=18.73, gb_free=37.8, wall=1757
+2026-09-11 20:06:53 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 4096.0
+2026-09-11 20:07:03 | INFO | train_inner | epoch 030:    151 / 299 loss=0.01902, ups=5.13, bsz=31.9, num_updates=8800, lr=2.81064e-05, gnorm=3.884, clip=93, loss_scale=4096, train_wall=19.24, gb_free=37.8, wall=1777
+2026-09-11 20:07:22 | INFO | train_inner | epoch 030:    251 / 299 loss=0.01826, ups=5.31, bsz=32, num_updates=8900, lr=2.72169e-05, gnorm=3.864, clip=93, loss_scale=4096, train_wall=18.61, gb_free=37.8, wall=1796
+2026-09-11 20:07:31 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 20:07:31 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 20:07:33 | INFO | valid | epoch 030 | valid on 'valid' subset | loss 0.15278 | valid_agg_mae 6.47032 | valid_agg_r2 0.75943 | bsz 1193 | num_updates 8948 | best_valid_agg_mae 6.47032
+2026-09-11 20:07:33 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 30 @ 8948 updates
+2026-09-11 20:07:33 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint30.pt
+2026-09-11 20:07:34 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint30.pt
+2026-09-11 20:07:35 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint30.pt (epoch 30 @ 8948 updates, score 6.47032) (writing took 1.6021787199988466 seconds)
+2026-09-11 20:07:35 | INFO | unicore_cli.train | end of epoch 30 (average epoch stats below)
+2026-09-11 20:07:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint30.pt to /root/projects/unimol2_rdb7_full/checkpoint30.pt
+2026-09-11 20:07:35 | INFO | train | epoch 030 | loss 0.01899 | ups 4.89 | bsz 31.9 | num_updates 8948 | lr 2.679e-05 | gnorm 3.964 | clip 93.6 | loss_scale 4096 | train_wall 55.96 | gb_free 37.8 | wall 1808
+2026-09-11 20:07:35 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 31
+2026-09-11 20:07:35 | INFO | unicore.trainer | begin training epoch 31
+2026-09-11 20:07:35 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 20:07:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint30.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 20:07:37 | INFO | unicore.checkpoint_utils | copy ./checkpoint30.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 20:07:38 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint30.pt ...
+2026-09-11 20:07:38 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 20:07:41 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 20:07:45 | INFO | train_inner | epoch 031:     53 / 299 loss=0.01904, ups=4.35, bsz=31.8, num_updates=9000, lr=2.63275e-05, gnorm=3.685, clip=93, loss_scale=2048, train_wall=18.51, gb_free=37.8, wall=1819
+2026-09-11 20:08:03 | INFO | train_inner | epoch 031:    153 / 299 loss=0.0176, ups=5.35, bsz=32, num_updates=9100, lr=2.54381e-05, gnorm=3.918, clip=90, loss_scale=2048, train_wall=18.46, gb_free=37.8, wall=1837
+2026-09-11 20:08:22 | INFO | train_inner | epoch 031:    253 / 299 loss=0.01814, ups=5.25, bsz=32, num_updates=9200, lr=2.45486e-05, gnorm=3.276, clip=90, loss_scale=2048, train_wall=18.79, gb_free=37.8, wall=1856
+2026-09-11 20:08:31 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 20:08:31 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 20:08:33 | INFO | valid | epoch 031 | valid on 'valid' subset | loss 0.15206 | valid_agg_mae 6.43042 | valid_agg_r2 0.7625 | bsz 1193 | num_updates 9246 | best_valid_agg_mae 6.43042
+2026-09-11 20:08:33 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 31 @ 9246 updates
+2026-09-11 20:08:33 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint31.pt
+2026-09-11 20:08:35 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint31.pt
+2026-09-11 20:08:35 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint31.pt (epoch 31 @ 9246 updates, score 6.43042) (writing took 1.594493994000004 seconds)
+2026-09-11 20:08:35 | INFO | unicore_cli.train | end of epoch 31 (average epoch stats below)
+2026-09-11 20:08:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint31.pt to /root/projects/unimol2_rdb7_full/checkpoint31.pt
+2026-09-11 20:08:35 | INFO | train | epoch 031 | loss 0.01767 | ups 4.94 | bsz 31.9 | num_updates 9246 | lr 2.41395e-05 | gnorm 3.6 | clip 90.6 | loss_scale 4096 | train_wall 55.33 | gb_free 37.8 | wall 1869
+2026-09-11 20:08:35 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 32
+2026-09-11 20:08:35 | INFO | unicore.trainer | begin training epoch 32
+2026-09-11 20:08:35 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 20:08:36 | INFO | unicore.checkpoint_utils | copy ./checkpoint31.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 20:08:37 | INFO | unicore.checkpoint_utils | copy ./checkpoint31.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 20:08:38 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint31.pt ...
+2026-09-11 20:08:38 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 20:08:45 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 20:08:45 | INFO | train_inner | epoch 032:     55 / 299 loss=0.01764, ups=4.38, bsz=31.7, num_updates=9300, lr=2.36592e-05, gnorm=4.388, clip=90, loss_scale=2048, train_wall=18.33, gb_free=37.8, wall=1879
+2026-09-11 20:09:04 | INFO | train_inner | epoch 032:    155 / 299 loss=0.01551, ups=5.33, bsz=31.9, num_updates=9400, lr=2.27697e-05, gnorm=4.138, clip=92, loss_scale=2048, train_wall=18.51, gb_free=37.8, wall=1898
+2026-09-11 20:09:23 | INFO | train_inner | epoch 032:    255 / 299 loss=0.01587, ups=5.29, bsz=32, num_updates=9500, lr=2.18803e-05, gnorm=4.334, clip=89, loss_scale=2048, train_wall=18.68, gb_free=37.8, wall=1917
+2026-09-11 20:09:31 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 20:09:31 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 20:09:34 | INFO | valid | epoch 032 | valid on 'valid' subset | loss 0.15482 | valid_agg_mae 6.58571 | valid_agg_r2 0.75648 | bsz 1193 | num_updates 9544 | best_valid_agg_mae 6.43042
+2026-09-11 20:09:34 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 32 @ 9544 updates
+2026-09-11 20:09:34 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint32.pt
+2026-09-11 20:09:35 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint32.pt
+2026-09-11 20:09:35 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint32.pt (epoch 32 @ 9544 updates, score 6.58571) (writing took 1.6046238250000897 seconds)
+2026-09-11 20:09:35 | INFO | unicore_cli.train | end of epoch 32 (average epoch stats below)
+2026-09-11 20:09:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint32.pt to /root/projects/unimol2_rdb7_full/checkpoint32.pt
+2026-09-11 20:09:35 | INFO | train | epoch 032 | loss 0.01605 | ups 4.93 | bsz 31.9 | num_updates 9544 | lr 2.14889e-05 | gnorm 4.184 | clip 90.9 | loss_scale 2048 | train_wall 55.42 | gb_free 37.8 | wall 1929
+2026-09-11 20:09:35 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 33
+2026-09-11 20:09:35 | INFO | unicore.trainer | begin training epoch 33
+2026-09-11 20:09:35 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 20:09:36 | INFO | unicore.checkpoint_utils | copy ./checkpoint32.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 20:09:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint32.pt ...
+2026-09-11 20:09:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 20:09:46 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 20:09:46 | INFO | train_inner | epoch 033:     57 / 299 loss=0.01487, ups=4.3, bsz=31.8, num_updates=9600, lr=2.09908e-05, gnorm=3.236, clip=90, loss_scale=2048, train_wall=18.73, gb_free=37.8, wall=1940
+2026-09-11 20:10:05 | INFO | train_inner | epoch 033:    157 / 299 loss=0.01518, ups=5.36, bsz=31.9, num_updates=9700, lr=2.01014e-05, gnorm=3.002, clip=89, loss_scale=2048, train_wall=18.42, gb_free=37.8, wall=1959
+2026-09-11 20:10:24 | INFO | train_inner | epoch 033:    257 / 299 loss=0.01445, ups=5.32, bsz=32, num_updates=9800, lr=1.9212e-05, gnorm=3.069, clip=81, loss_scale=2048, train_wall=18.58, gb_free=37.8, wall=1977
+2026-09-11 20:10:32 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 20:10:32 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 20:10:34 | INFO | valid | epoch 033 | valid on 'valid' subset | loss 0.15044 | valid_agg_mae 6.41053 | valid_agg_r2 0.76588 | bsz 1193 | num_updates 9842 | best_valid_agg_mae 6.41053
+2026-09-11 20:10:34 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 33 @ 9842 updates
+2026-09-11 20:10:34 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint33.pt
+2026-09-11 20:10:36 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint33.pt
+2026-09-11 20:10:36 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint33.pt (epoch 33 @ 9842 updates, score 6.41053) (writing took 1.587977385999693 seconds)
+2026-09-11 20:10:36 | INFO | unicore_cli.train | end of epoch 33 (average epoch stats below)
+2026-09-11 20:10:36 | INFO | unicore.checkpoint_utils | copy ./checkpoint33.pt to /root/projects/unimol2_rdb7_full/checkpoint33.pt
+2026-09-11 20:10:36 | INFO | train | epoch 033 | loss 0.01444 | ups 4.93 | bsz 31.9 | num_updates 9842 | lr 1.88384e-05 | gnorm 2.996 | clip 83.2 | loss_scale 2048 | train_wall 55.51 | gb_free 37.8 | wall 1990
+2026-09-11 20:10:36 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 34
+2026-09-11 20:10:36 | INFO | unicore.trainer | begin training epoch 34
+2026-09-11 20:10:36 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 20:10:36 | INFO | unicore.checkpoint_utils | copy ./checkpoint33.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 20:10:38 | INFO | unicore.checkpoint_utils | copy ./checkpoint33.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 20:10:40 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint33.pt ...
+2026-09-11 20:10:40 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 20:10:47 | INFO | train_inner | epoch 034:     58 / 299 loss=0.01307, ups=4.32, bsz=31.8, num_updates=9900, lr=1.83225e-05, gnorm=2.957, clip=82, loss_scale=4096, train_wall=18.64, gb_free=37.8, wall=2001
+2026-09-11 21:16:34 | INFO | unicore.distributed.utils | distributed init (rank 0): env://
+2026-09-11 21:16:34 | INFO | unicore.distributed.utils | initialized host ubuntu22 as rank 0
+2026-09-11 21:16:34 | INFO | unicore_cli.train | Namespace(no_progress_bar=False, log_interval=100, log_format='simple', tensorboard_logdir='', wandb_project='', wandb_name='', seed=0, cpu=False, fp16=True, bf16=False, bf16_sr=False, allreduce_fp32_grad=False, fp16_no_flatten_grads=False, fp16_init_scale=4, fp16_scale_window=256, fp16_scale_tolerance=0.0, min_loss_scale=0.0001, threshold_loss_scale=None, user_dir='/root/projects/Uni-Mol/unimol2/unimol2', empty_cache_freq=0, all_gather_list_size=16384, suppress_crashes=False, profile=False, ema_decay=-1.0, validate_with_ema=False, loss='finetune_smooth_mae', optimizer='adam', lr_scheduler='polynomial_decay', task='mol_finetune', num_workers=4, skip_invalid_size_inputs_valid_test=False, batch_size=16, required_batch_size_multiple=1, data_buffer_size=10, train_subset='train', valid_subset='valid', validate_interval=1, validate_interval_updates=0, validate_after_updates=0, fixed_validation_seed=None, disable_validation=False, batch_size_valid=16, max_valid_steps=None, curriculum=0, distributed_world_size=1, distributed_rank=0, distributed_backend='nccl', distributed_init_method='env://', distributed_port=-1, device_id=0, distributed_no_spawn=True, ddp_backend='c10d', bucket_cap_mb=25, fix_batches_to_gpus=False, find_unused_parameters=True, fast_stat_sync=False, broadcast_buffers=False, nprocs_per_node=1, arch='unimol2_84M', max_epoch=40, max_update=0, stop_time_hours=0, no_weight_decay_names='', clip_norm=1.0, per_sample_clip_norm=0, update_freq=[2], lr=[0.0001], stop_min_lr=-1, save_dir='/root/projects/unimol2_rdb7_full', tmp_save_dir='./', restore_file='checkpoint_last.pt', finetune_from_model='/root/projects/Uni-Mol/unimol2/checkpoint_84m.pt', load_from_ema=False, reset_dataloader=False, reset_lr_scheduler=False, reset_meters=False, reset_optimizer=False, optimizer_overrides='{}', save_interval=1, save_interval_updates=0, keep_interval_updates=-1, keep_last_epochs=-1, keep_best_checkpoints=-1, no_save=False, no_epoch_checkpoints=False, no_last_checkpoints=False, no_save_optimizer_state=False, best_checkpoint_metric='valid_agg_mae', maximize_best_checkpoint_metric=False, patience=20, checkpoint_suffix='', droppath_prob=0.0, gaussian_std_width=1.0, gaussian_mean_start=0.0, gaussian_mean_stop=9.0, mode='train', data='/root/projects/unimol2_rdb7', task_name='rdb7_barrier', classification_head_name='rdb7_barrier', num_classes=1, reg=True, no_shuffle=False, conf_size=1, remove_hydrogen=False, drop_feat_prob=1.0, use_2d_pos_prob=0.0, max_atoms=256, adam_betas='(0.9, 0.99)', adam_eps=1e-06, weight_decay=0.0, force_anneal=None, warmup_updates=0, warmup_ratio=0.06, end_learning_rate=0.0, power=1.0, total_num_update=1000000, pooler_dropout=0.0, no_seed_provided=False, encoder_layers=12, encoder_embed_dim=768, pair_embed_dim=512, pair_hidden_dim=64, encoder_ffn_embed_dim=768, encoder_attention_heads=48, dropout=0.1, emb_dropout=0.1, attention_dropout=0.1, activation_dropout=0.0, max_seq_len=512, activation_fn='gelu', pooler_activation_fn='tanh', post_ln=False, masked_token_loss=-1.0, masked_coord_loss=-1.0, masked_dist_loss=-1.0, x_norm_loss=-1.0, delta_pair_repr_norm_loss=-1.0, notri=False)
+2026-09-11 21:16:36 | INFO | unicore_cli.train | UniMol2Model(
+  (embed_tokens): Embedding(128, 768, padding_idx=0)
+  (atom_feature): AtomFeature(
+    (atom_encoder): Embedding(512, 768, padding_idx=0)
+    (degree_encoder): Embedding(128, 768, padding_idx=0)
+    (vnode_encoder): Embedding(1, 768)
+  )
+  (edge_feature): EdgeFeature(
+    (edge_encoder): Embedding(64, 512, padding_idx=0)
+    (shorest_path_encoder): Embedding(512, 512, padding_idx=0)
+    (vnode_virtual_distance): Embedding(1, 512)
+  )
+  (encoder): TransformerEncoderWithPair(
+    (layer_norm): LayerNorm(torch.Size([768]), eps=1e-05, elementwise_affine=True)
+    (pair_layer_norm): LayerNorm(torch.Size([512]), eps=1e-05, elementwise_affine=True)
+    (layers): ModuleList(
+      (0-11): 12 x TransformerEncoderLayer(
+        (dropout_module): Dropout()
+        (self_attn): Attention(
+          (linear_q): Linear(in_features=768, out_features=768, bias=False)
+          (linear_k): Linear(in_features=768, out_features=768, bias=False)
+          (linear_v): Linear(in_features=768, out_features=768, bias=False)
+          (linear_o): Linear(in_features=768, out_features=768, bias=True)
+          (linear_bias): Linear(in_features=512, out_features=48, bias=True)
+        )
+        (self_attn_layer_norm): LayerNorm(torch.Size([768]), eps=1e-05, elementwise_affine=True)
+        (ffn): Transition(
+          (linear_1): Linear(in_features=768, out_features=768, bias=True)
+          (act): GELU(approximate='none')
+          (linear_2): Linear(in_features=768, out_features=768, bias=True)
+        )
+        (final_layer_norm): LayerNorm(torch.Size([768]), eps=1e-05, elementwise_affine=True)
+        (x_layer_norm_opm): LayerNorm(torch.Size([768]), eps=1e-05, elementwise_affine=True)
+        (opm): OuterProduct(
+          (linear_in): Linear(in_features=768, out_features=128, bias=True)
+          (linear_out): Linear(in_features=4096, out_features=512, bias=True)
+          (act): GELU(approximate='none')
+        )
+        (pair_layer_norm_ffn): LayerNorm(torch.Size([512]), eps=1e-05, elementwise_affine=True)
+        (pair_ffn): Transition(
+          (linear_1): Linear(in_features=512, out_features=512, bias=True)
+          (act): GELU(approximate='none')
+          (linear_2): Linear(in_features=512, out_features=512, bias=True)
+        )
+        (pair_layer_norm_trimul): LayerNorm(torch.Size([512]), eps=1e-05, elementwise_affine=True)
+        (pair_tri_mul): TriangleMultiplication(
+          (linear_ab_p): Linear(in_features=512, out_features=128, bias=True)
+          (linear_ab_g): Linear(in_features=512, out_features=128, bias=True)
+          (linear_g): Linear(in_features=512, out_features=512, bias=True)
+          (linear_z): Linear(in_features=64, out_features=512, bias=True)
+          (layer_norm_out): LayerNorm(torch.Size([64]), eps=1e-05, elementwise_affine=True)
+        )
+      )
+    )
+  )
+  (se3_invariant_kernel): SE3InvariantKernel(
+    (gaussian): GaussianKernel(
+      (mul): Embedding(512, 1, padding_idx=0)
+      (bias): Embedding(512, 1, padding_idx=0)
+    )
+    (out_proj): NonLinear(
+      (layer1): Linear(in_features=128, out_features=128, bias=True)
+      (layer2): Linear(in_features=128, out_features=512, bias=True)
+    )
+  )
+  (movement_pred_head): MovementPredictionHead(
+    (layer_norm): LayerNorm(torch.Size([768]), eps=1e-05, elementwise_affine=True)
+    (q_proj): Linear(in_features=768, out_features=768, bias=False)
+    (k_proj): Linear(in_features=768, out_features=768, bias=False)
+    (v_proj): Linear(in_features=768, out_features=768, bias=False)
+    (force_proj1): Linear(in_features=768, out_features=1, bias=False)
+    (linear_bias): Linear(in_features=512, out_features=48, bias=True)
+    (pair_layer_norm): LayerNorm(torch.Size([512]), eps=1e-05, elementwise_affine=True)
+  )
+  (classification_heads): ModuleDict(
+    (rdb7_barrier): ClassificationHead(
+      (dense): Linear(in_features=768, out_features=768, bias=True)
+      (dropout): Dropout(p=0.0, inplace=False)
+      (out_proj): Linear(in_features=768, out_features=1, bias=True)
+    )
+  )
+)
+2026-09-11 21:16:36 | INFO | unicore_cli.train | task: UniMolFinetuneTask
+2026-09-11 21:16:36 | INFO | unicore_cli.train | model: UniMol2Model
+2026-09-11 21:16:36 | INFO | unicore_cli.train | loss: FinetuneSmoothMAELoss
+2026-09-11 21:16:36 | INFO | unicore_cli.train | num. model params: 84,016,881 (num. trained: 84,016,881)
+2026-09-11 21:16:36 | INFO | unicore.utils | ***********************CUDA enviroments for all 1 workers***********************
+2026-09-11 21:16:36 | INFO | unicore.utils | rank   0: capabilities =  8.0  ; total memory = 39.557 GB ; name = NVIDIA A800-SXM4-40GB                   
+2026-09-11 21:16:36 | INFO | unicore.utils | ***********************CUDA enviroments for all 1 workers***********************
+2026-09-11 21:16:36 | INFO | unicore_cli.train | training on 1 devices (GPUs)
+2026-09-11 21:16:36 | INFO | unicore_cli.train | batch size per device = 16
+2026-09-11 21:16:36 | INFO | unicore.trainer | Preparing to load checkpoint /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 21:16:36 | INFO | unicore.trainer | loading train data for epoch 34
+2026-09-11 21:16:36 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 34
+2026-09-11 21:16:37 | INFO | unicore.optim.adam | using FusedAdam
+2026-09-11 21:16:38 | INFO | unicore.trainer | Loaded checkpoint /root/projects/unimol2_rdb7_full/checkpoint_last.pt (epoch 34 @ 9842 updates)
+2026-09-11 21:16:38 | INFO | unicore.trainer | begin training epoch 34
+2026-09-11 21:16:38 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 21:16:49 | INFO | train_inner | epoch 034:     58 / 299 loss=0.01306, ups=4.37, bsz=31.8, num_updates=9900, lr=1.83225e-05, gnorm=2.963, clip=81, loss_scale=2048, train_wall=18.77, gb_free=37.8, wall=0
+2026-09-11 21:17:07 | INFO | train_inner | epoch 034:    158 / 299 loss=0.01399, ups=5.53, bsz=32, num_updates=10000, lr=1.74331e-05, gnorm=3.046, clip=91, loss_scale=2048, train_wall=17.86, gb_free=37.8, wall=0
+2026-09-11 21:17:25 | INFO | train_inner | epoch 034:    258 / 299 loss=0.01363, ups=5.65, bsz=31.9, num_updates=10100, lr=1.65436e-05, gnorm=2.732, clip=85, loss_scale=4096, train_wall=17.46, gb_free=37.8, wall=0
+2026-09-11 21:17:32 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 21:17:32 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 21:17:34 | INFO | valid | epoch 034 | valid on 'valid' subset | loss 0.14752 | valid_agg_mae 6.27008 | valid_agg_r2 0.76745 | bsz 1193 | num_updates 10141 | best_valid_agg_mae 6.27008
+2026-09-11 21:17:34 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 34 @ 10141 updates
+2026-09-11 21:17:34 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint34.pt
+2026-09-11 21:17:36 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint34.pt
+2026-09-11 21:17:36 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint34.pt (epoch 34 @ 10141 updates, score 6.27008) (writing took 1.765704713001469 seconds)
+2026-09-11 21:17:36 | INFO | unicore_cli.train | end of epoch 34 (average epoch stats below)
+2026-09-11 21:17:36 | INFO | unicore.checkpoint_utils | copy ./checkpoint34.pt to /root/projects/unimol2_rdb7_full/checkpoint34.pt
+2026-09-11 21:17:36 | INFO | train | epoch 034 | loss 0.01396 | ups 5.04 | bsz 31.9 | num_updates 10141 | lr 1.6179e-05 | gnorm 2.974 | clip 85.1 | loss_scale 4096 | train_wall 108.88 | gb_free 37.8 | wall 0
+2026-09-11 21:17:36 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 35
+2026-09-11 21:17:36 | INFO | unicore.trainer | begin training epoch 35
+2026-09-11 21:17:36 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 21:17:37 | INFO | unicore.checkpoint_utils | copy ./checkpoint34.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 21:17:38 | INFO | unicore.checkpoint_utils | copy ./checkpoint34.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 21:17:39 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint34.pt ...
+2026-09-11 21:17:39 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 21:17:47 | INFO | train_inner | epoch 035:     59 / 299 loss=0.0118, ups=4.45, bsz=31.7, num_updates=10200, lr=1.56542e-05, gnorm=2.6, clip=81, loss_scale=4096, train_wall=17.86, gb_free=37.8, wall=0
+2026-09-11 21:18:05 | INFO | train_inner | epoch 035:    159 / 299 loss=0.01274, ups=5.52, bsz=32, num_updates=10300, lr=1.47647e-05, gnorm=2.812, clip=86, loss_scale=4096, train_wall=17.88, gb_free=37.8, wall=0
+2026-09-11 21:18:16 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 4096.0
+2026-09-11 21:18:23 | INFO | train_inner | epoch 035:    260 / 299 loss=0.01245, ups=5.58, bsz=32, num_updates=10400, lr=1.38753e-05, gnorm=2.961, clip=85, loss_scale=4096, train_wall=17.69, gb_free=37.8, wall=0
+2026-09-11 21:18:30 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 21:18:30 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 21:18:32 | INFO | valid | epoch 035 | valid on 'valid' subset | loss 0.15057 | valid_agg_mae 6.34626 | valid_agg_r2 0.76359 | bsz 1193 | num_updates 10439 | best_valid_agg_mae 6.27008
+2026-09-11 21:18:32 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 35 @ 10439 updates
+2026-09-11 21:18:32 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint35.pt
+2026-09-11 21:18:34 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint35.pt
+2026-09-11 21:18:34 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint35.pt (epoch 35 @ 10439 updates, score 6.34626) (writing took 1.6568349289991602 seconds)
+2026-09-11 21:18:34 | INFO | unicore_cli.train | end of epoch 35 (average epoch stats below)
+2026-09-11 21:18:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint35.pt to /root/projects/unimol2_rdb7_full/checkpoint35.pt
+2026-09-11 21:18:34 | INFO | train | epoch 035 | loss 0.01237 | ups 5.14 | bsz 31.9 | num_updates 10439 | lr 1.35284e-05 | gnorm 2.698 | clip 83.6 | loss_scale 4096 | train_wall 52.98 | gb_free 37.8 | wall 0
+2026-09-11 21:18:34 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 36
+2026-09-11 21:18:34 | INFO | unicore.trainer | begin training epoch 36
+2026-09-11 21:18:34 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 21:18:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint35.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 21:18:36 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint35.pt ...
+2026-09-11 21:18:36 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 21:18:46 | INFO | train_inner | epoch 036:     61 / 299 loss=0.01128, ups=4.43, bsz=31.8, num_updates=10500, lr=1.29859e-05, gnorm=2.422, clip=84, loss_scale=4096, train_wall=18.07, gb_free=37.8, wall=0
+2026-09-11 21:19:04 | INFO | train_inner | epoch 036:    161 / 299 loss=0.01312, ups=5.57, bsz=32, num_updates=10600, lr=1.20964e-05, gnorm=2.627, clip=86, loss_scale=4096, train_wall=17.73, gb_free=37.8, wall=0
+2026-09-11 21:19:08 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 4096.0
+2026-09-11 21:19:22 | INFO | train_inner | epoch 036:    262 / 299 loss=0.01076, ups=5.42, bsz=31.9, num_updates=10700, lr=1.1207e-05, gnorm=3.047, clip=82, loss_scale=4096, train_wall=18.2, gb_free=37.8, wall=0
+2026-09-11 21:19:29 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 21:19:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 21:19:31 | INFO | valid | epoch 036 | valid on 'valid' subset | loss 0.14727 | valid_agg_mae 6.23104 | valid_agg_r2 0.76957 | bsz 1193 | num_updates 10737 | best_valid_agg_mae 6.23104
+2026-09-11 21:19:31 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 36 @ 10737 updates
+2026-09-11 21:19:31 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint36.pt
+2026-09-11 21:19:33 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint36.pt
+2026-09-11 21:19:33 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint36.pt (epoch 36 @ 10737 updates, score 6.23104) (writing took 1.5975305319989275 seconds)
+2026-09-11 21:19:33 | INFO | unicore_cli.train | end of epoch 36 (average epoch stats below)
+2026-09-11 21:19:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint36.pt to /root/projects/unimol2_rdb7_full/checkpoint36.pt
+2026-09-11 21:19:33 | INFO | train | epoch 036 | loss 0.01168 | ups 5.07 | bsz 31.9 | num_updates 10737 | lr 1.08779e-05 | gnorm 2.841 | clip 83.6 | loss_scale 4096 | train_wall 53.88 | gb_free 37.8 | wall 0
+2026-09-11 21:19:33 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 37
+2026-09-11 21:19:33 | INFO | unicore.trainer | begin training epoch 37
+2026-09-11 21:19:33 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 21:19:34 | INFO | unicore.checkpoint_utils | copy ./checkpoint36.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 21:19:35 | INFO | unicore.checkpoint_utils | copy ./checkpoint36.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 21:19:37 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint36.pt ...
+2026-09-11 21:19:37 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 21:19:45 | INFO | train_inner | epoch 037:     63 / 299 loss=0.01123, ups=4.46, bsz=31.7, num_updates=10800, lr=1.03175e-05, gnorm=2.645, clip=77, loss_scale=4096, train_wall=17.98, gb_free=37.8, wall=0
+2026-09-11 21:20:00 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 4096.0
+2026-09-11 21:20:03 | INFO | train_inner | epoch 037:    164 / 299 loss=0.01113, ups=5.51, bsz=32, num_updates=10900, lr=9.42809e-06, gnorm=2.373, clip=76, loss_scale=4096, train_wall=17.91, gb_free=37.8, wall=0
+2026-09-11 21:20:21 | INFO | train_inner | epoch 037:    264 / 299 loss=0.01139, ups=5.45, bsz=32, num_updates=11000, lr=8.53865e-06, gnorm=2.746, clip=83, loss_scale=4096, train_wall=18.11, gb_free=37.8, wall=0
+2026-09-11 21:20:27 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 21:20:27 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 21:20:30 | INFO | valid | epoch 037 | valid on 'valid' subset | loss 0.14616 | valid_agg_mae 6.22307 | valid_agg_r2 0.77214 | bsz 1193 | num_updates 11035 | best_valid_agg_mae 6.22307
+2026-09-11 21:20:30 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 37 @ 11035 updates
+2026-09-11 21:20:30 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint37.pt
+2026-09-11 21:20:31 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint37.pt
+2026-09-11 21:20:31 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint37.pt (epoch 37 @ 11035 updates, score 6.22307) (writing took 1.5972852980012249 seconds)
+2026-09-11 21:20:31 | INFO | unicore_cli.train | end of epoch 37 (average epoch stats below)
+2026-09-11 21:20:31 | INFO | unicore.checkpoint_utils | copy ./checkpoint37.pt to /root/projects/unimol2_rdb7_full/checkpoint37.pt
+2026-09-11 21:20:31 | INFO | train | epoch 037 | loss 0.01114 | ups 5.1 | bsz 31.9 | num_updates 11035 | lr 8.22734e-06 | gnorm 2.529 | clip 79.5 | loss_scale 4096 | train_wall 53.54 | gb_free 37.8 | wall 0
+2026-09-11 21:20:31 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 38
+2026-09-11 21:20:31 | INFO | unicore.trainer | begin training epoch 38
+2026-09-11 21:20:31 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 21:20:32 | INFO | unicore.checkpoint_utils | copy ./checkpoint37.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 21:20:33 | INFO | unicore.checkpoint_utils | copy ./checkpoint37.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 21:20:35 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint37.pt ...
+2026-09-11 21:20:35 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 21:20:44 | INFO | train_inner | epoch 038:     65 / 299 loss=0.01076, ups=4.45, bsz=31.7, num_updates=11100, lr=7.6492e-06, gnorm=2.356, clip=78, loss_scale=4096, train_wall=18.06, gb_free=37.8, wall=0
+2026-09-11 21:21:01 | INFO | train_inner | epoch 038:    165 / 299 loss=0.00982, ups=5.64, bsz=32, num_updates=11200, lr=6.75976e-06, gnorm=2.519, clip=76, loss_scale=8192, train_wall=17.51, gb_free=37.8, wall=0
+2026-09-11 21:21:05 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 4096.0
+2026-09-11 21:21:19 | INFO | train_inner | epoch 038:    266 / 299 loss=0.01086, ups=5.57, bsz=32, num_updates=11300, lr=5.87032e-06, gnorm=2.422, clip=83, loss_scale=4096, train_wall=17.72, gb_free=37.8, wall=0
+2026-09-11 21:21:25 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 21:21:25 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 21:21:27 | INFO | valid | epoch 038 | valid on 'valid' subset | loss 0.14667 | valid_agg_mae 6.24144 | valid_agg_r2 0.77179 | bsz 1193 | num_updates 11333 | best_valid_agg_mae 6.22307
+2026-09-11 21:21:27 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 38 @ 11333 updates
+2026-09-11 21:21:27 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint38.pt
+2026-09-11 21:21:29 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint38.pt
+2026-09-11 21:21:29 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint38.pt (epoch 38 @ 11333 updates, score 6.24144) (writing took 1.5940809909989184 seconds)
+2026-09-11 21:21:29 | INFO | unicore_cli.train | end of epoch 38 (average epoch stats below)
+2026-09-11 21:21:29 | INFO | unicore.checkpoint_utils | copy ./checkpoint38.pt to /root/projects/unimol2_rdb7_full/checkpoint38.pt
+2026-09-11 21:21:29 | INFO | train | epoch 038 | loss 0.01036 | ups 5.16 | bsz 31.9 | num_updates 11333 | lr 5.5768e-06 | gnorm 2.422 | clip 78.9 | loss_scale 4096 | train_wall 52.83 | gb_free 37.8 | wall 0
+2026-09-11 21:21:29 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 39
+2026-09-11 21:21:29 | INFO | unicore.trainer | begin training epoch 39
+2026-09-11 21:21:29 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 21:21:30 | INFO | unicore.checkpoint_utils | copy ./checkpoint38.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 21:21:31 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint38.pt ...
+2026-09-11 21:21:31 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 21:21:42 | INFO | train_inner | epoch 039:     67 / 299 loss=0.00981, ups=4.45, bsz=31.8, num_updates=11400, lr=4.98088e-06, gnorm=2.149, clip=82, loss_scale=4096, train_wall=17.91, gb_free=37.8, wall=0
+2026-09-11 21:22:00 | INFO | train_inner | epoch 039:    167 / 299 loss=0.00899, ups=5.58, bsz=32, num_updates=11500, lr=4.09143e-06, gnorm=2.339, clip=67, loss_scale=8192, train_wall=17.69, gb_free=37.8, wall=0
+2026-09-11 21:22:04 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 4096.0
+2026-09-11 21:22:18 | INFO | train_inner | epoch 039:    268 / 299 loss=0.01014, ups=5.43, bsz=31.9, num_updates=11600, lr=3.20199e-06, gnorm=2.181, clip=75, loss_scale=4096, train_wall=18.19, gb_free=37.8, wall=0
+2026-09-11 21:22:21 | INFO | unicore.trainer | NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 2048.0
+2026-09-11 21:22:24 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 21:22:24 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 21:22:26 | INFO | valid | epoch 039 | valid on 'valid' subset | loss 0.14563 | valid_agg_mae 6.20506 | valid_agg_r2 0.77294 | bsz 1193 | num_updates 11630 | best_valid_agg_mae 6.20506
+2026-09-11 21:22:26 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 39 @ 11630 updates
+2026-09-11 21:22:26 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint39.pt
+2026-09-11 21:22:28 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint39.pt
+2026-09-11 21:22:28 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint39.pt (epoch 39 @ 11630 updates, score 6.20506) (writing took 1.5914438880008674 seconds)
+2026-09-11 21:22:28 | INFO | unicore_cli.train | end of epoch 39 (average epoch stats below)
+2026-09-11 21:22:28 | INFO | unicore.checkpoint_utils | copy ./checkpoint39.pt to /root/projects/unimol2_rdb7_full/checkpoint39.pt
+2026-09-11 21:22:28 | INFO | train | epoch 039 | loss 0.00954 | ups 5.07 | bsz 31.9 | num_updates 11630 | lr 2.93516e-06 | gnorm 2.118 | clip 73.1 | loss_scale 2048 | train_wall 53.61 | gb_free 37.8 | wall 0
+2026-09-11 21:22:28 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 40
+2026-09-11 21:22:28 | INFO | unicore.trainer | begin training epoch 40
+2026-09-11 21:22:28 | INFO | unicore_cli.train | Start iterating over samples
+2026-09-11 21:22:28 | INFO | unicore.checkpoint_utils | copy ./checkpoint39.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 21:22:30 | INFO | unicore.checkpoint_utils | copy ./checkpoint39.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 21:22:31 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint39.pt ...
+2026-09-11 21:22:31 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 21:22:41 | INFO | train_inner | epoch 040:     70 / 299 loss=0.00866, ups=4.34, bsz=31.8, num_updates=11700, lr=2.31255e-06, gnorm=1.798, clip=67, loss_scale=2048, train_wall=18.6, gb_free=37.8, wall=0
+2026-09-11 21:22:59 | INFO | train_inner | epoch 040:    170 / 299 loss=0.00914, ups=5.45, bsz=32, num_updates=11800, lr=1.42311e-06, gnorm=2.233, clip=77, loss_scale=2048, train_wall=18.12, gb_free=37.8, wall=0
+2026-09-11 21:23:18 | INFO | train_inner | epoch 040:    270 / 299 loss=0.00942, ups=5.52, bsz=31.9, num_updates=11900, lr=5.33665e-07, gnorm=2.213, clip=66, loss_scale=4096, train_wall=17.88, gb_free=37.8, wall=0
+2026-09-11 21:23:23 | INFO | unicore_cli.train | begin validation on "valid" subset
+2026-09-11 21:23:23 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 1
+2026-09-11 21:23:25 | INFO | valid | epoch 040 | valid on 'valid' subset | loss 0.14577 | valid_agg_mae 6.19767 | valid_agg_r2 0.77216 | bsz 1193 | num_updates 11929 | best_valid_agg_mae 6.19767
+2026-09-11 21:23:25 | INFO | unicore.checkpoint_utils | Preparing to save checkpoint for epoch 40 @ 11929 updates
+2026-09-11 21:23:25 | INFO | unicore.trainer | Saving checkpoint to ./checkpoint40.pt
+2026-09-11 21:23:27 | INFO | unicore.trainer | Finished saving checkpoint to ./checkpoint40.pt
+2026-09-11 21:23:27 | INFO | unicore.checkpoint_utils | Saved checkpoint ./checkpoint40.pt (epoch 40 @ 11929 updates, score 6.19767) (writing took 1.591925350998281 seconds)
+2026-09-11 21:23:27 | INFO | unicore.checkpoint_utils | copy ./checkpoint40.pt to /root/projects/unimol2_rdb7_full/checkpoint40.pt
+2026-09-11 21:23:27 | INFO | unicore_cli.train | end of epoch 40 (average epoch stats below)
+2026-09-11 21:23:27 | INFO | train | epoch 040 | loss 0.00913 | ups 5.06 | bsz 31.9 | num_updates 11929 | lr 2.75727e-07 | gnorm 2.214 | clip 71.6 | loss_scale 4096 | train_wall 54.18 | gb_free 37.8 | wall 0
+2026-09-11 21:23:27 | INFO | unicore.tasks.unicore_task | get EpochBatchIterator for epoch 41
+2026-09-11 21:23:27 | INFO | unicore.checkpoint_utils | copy ./checkpoint40.pt to /root/projects/unimol2_rdb7_full/checkpoint_best.pt
+2026-09-11 21:23:29 | INFO | unicore.checkpoint_utils | copy ./checkpoint40.pt to /root/projects/unimol2_rdb7_full/checkpoint_last.pt
+2026-09-11 21:23:30 | INFO | unicore.checkpoint_utils | removing temp file ./checkpoint40.pt ...
+2026-09-11 21:23:30 | INFO | unicore.checkpoint_utils | finished async ckp saving.
+2026-09-11 21:23:30 | INFO | unicore_cli.train | done training in 409.0 seconds

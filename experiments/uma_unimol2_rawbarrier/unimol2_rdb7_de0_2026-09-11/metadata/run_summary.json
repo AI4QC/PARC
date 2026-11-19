@@ -1,0 +1,57 @@
+{
+  "experiment_id": "unimol2_rdb7_de0_2026-09-11",
+  "source": "unimol2_rdb7_experiment_summary.txt and unimol2_rdb7_full.log excerpts shared in chat; original tarball remains on user's Mac",
+  "date": "2026-09-11",
+  "model": "Uni-Mol2-84M",
+  "architecture": "unimol2_84M",
+  "input": "transition-state 3D geometry",
+  "target_label": "RDB7 dE0",
+  "target_is_raw_electronic_barrier": false,
+  "split": {
+    "type": "random reaction split",
+    "seed": 42,
+    "train": 9541,
+    "validation": 1193,
+    "test": 1192
+  },
+  "target_normalization": {
+    "mean_kcal_mol": 80.04795966146106,
+    "std_kcal_mol": 21.854101680044987
+  },
+  "training": {
+    "epochs": 40,
+    "batch_size_per_gpu": 16,
+    "update_freq": 2,
+    "effective_batch_size_approx": 32,
+    "optimizer": "Adam",
+    "learning_rate": 0.0001,
+    "lr_scheduler": "polynomial_decay",
+    "warmup_ratio": 0.06,
+    "precision": "fp16",
+    "gpu": "NVIDIA A800-SXM4-40GB"
+  },
+  "checkpoint_selection": {
+    "metric": "validation MAE",
+    "best_epoch": 40,
+    "validation_mae_kcal_mol": 6.19767,
+    "validation_r2": 0.77216,
+    "num_updates_end_epoch_40": 11929,
+    "original_archive_member": "unimol2_rdb7_full/checkpoint_best.pt",
+    "checkpoint_sha256": null
+  },
+  "test": {
+    "N": 1192,
+    "mae_kcal_mol": 5.91701,
+    "rmse_kcal_mol": 10.08008,
+    "r2": 0.78288,
+    "independently_recomputed_from_csv": false
+  },
+  "upstream": {
+    "uni_mol_commit": "90f52c41299a1a582da0f9765e9f87aa21faa16a",
+    "uni_core_commit": "ace6fae1c8479a9751f2bb1e1d6e4047427bc134",
+    "local_modified_task": true,
+    "pretrained_checkpoint_filename": "checkpoint_84m.pt",
+    "pretrained_checkpoint_sha256": null
+  },
+  "rawbarrier_comparison_note": "Separate later F12b-target, random-split rdb7_rawbarrier experiment; not the same checkpoint or target as the dE0 run"
+}

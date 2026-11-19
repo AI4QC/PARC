@@ -1,0 +1,27 @@
+[
+  {
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--nodes=1",
+      "--ntasks=8",
+      "--cpus-per-task=1",
+      "--mem=32G",
+      "--time=24:00:00",
+      "--array=0-9%8",
+      "--job-name=rrdb7-dft",
+      "--chdir=<REPO_ROOT>/calculations/dft_supplement_2026-09-22",
+      "--output=<REPO_ROOT>/calculations/dft_supplement_2026-09-22/logs/%A_%a.out",
+      "--error=<REPO_ROOT>/calculations/dft_supplement_2026-09-22/logs/%A_%a.err",
+      "--qos=shared",
+      "<REPO_ROOT>/calculations/dft_supplement_2026-09-22/slurm_worker.sh",
+      "<REPO_ROOT>/calculations/dft_supplement_2026-09-22",
+      "<REPO_ROOT>/calculations/dft_supplement_2026-09-22/submissions/20260930T080941_683194Z/tasks_000.csv",
+      "<REPO_ROOT>/calculations/dft_supplement_2026-09-22/submissions/20260930T080941_683194Z/server.json",
+      "python3"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "sbatch: error: Job request does not match any supported policy.\nsbatch: error: Batch job submission failed: Unspecified error\n"
+  }
+]

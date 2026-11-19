@@ -1,0 +1,1 @@
+job_id,batch,structure_id,engine,input,xyz,charge,multiplicity,n_atoms,require_stability,require_fod,require_gradient,input_sha256,xyz_sha256,export_status,export_reason

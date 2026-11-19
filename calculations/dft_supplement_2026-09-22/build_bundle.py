@@ -11,7 +11,7 @@ import subprocess
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent
-REPO = ROOT.parent
+REPO = ROOT.parent.parent
 Z = {'H': 1, 'C': 6, 'N': 7, 'O': 8}
 MANIFEST = 'experiments/uma_unimol2_rawbarrier/data/rdb7_uma_reaction_aware_manifest.csv'
 BATCHES = {
@@ -36,7 +36,7 @@ def csvread(path):
 def csvwrite(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('w', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
 
@@ -51,28 +51,70 @@ def xyz_atoms(text):
 
 
 def orca_input(batch, xyz):
+    atoms = xyz_atoms(xyz)
+
     if batch == 'uhf':
         keywords = 'UHF GUESSMIX def2-TZVP NORI TightSCF'
     elif batch == 'fod':
         keywords = 'FOD TPSS def2-TZVP def2/J RI TightSCF DEFGRID3'
     else:
-        reference = 'RKS' if batch == 'rks' else 'UKS GUESSMIX'
+        reference = 'RKS' if batch == 'rks' else 'UKS'
         keywords = f'{reference} wB97M-V def2-TZVPD def2/J RIJCOSX TightSCF DEFGRID3'
+
         if batch == 'force':
             keywords += ' EnGrad'
+
     scf = ['MaxIter 500']
+
     if batch in ('d2', 'force', 'rks'):
-        scf += ['Thresh 1e-12', 'TCut 1e-13']
+        scf += [
+            'Thresh 1e-12',
+            'TCut 1e-13',
+        ]
+
+    # OMol25-style symmetry-breaking initialization for the
+    # pretraining-level UKS calculations.  This bundle contains only
+    # neutral singlet H/C/N/O structures, so there are no ECP electrons
+    # to subtract.  ORCA MO indices are zero-based.
+    if batch in ('d2', 'force'):
+        n_electrons = sum(Z[a[0]] for a in atoms)
+        assert n_electrons % 2 == 0
+
+        beta_lumo = n_electrons // 2
+        beta_homo = beta_lumo - 1
+
+        scf += [
+            'Rotate',
+            f'  {{{beta_homo}, {beta_lumo}, 20, 1, 1}}',
+            'end',
+        ]
+
     if BATCHES[batch][2]:
-        # For the restricted batch the point is to record whether the restricted
-        # solution is stable, so the calculation must not silently restart as UHF.
+        # The paired RKS calculation must preserve the restricted
+        # solution even when stability analysis finds an instability.
         restart = 'false' if batch == 'rks' else 'true'
-        scf += ['STABPerform true', f'STABRestartUHFifUnstable {restart}']
+
+        scf += [
+            'STABPerform true',
+            f'STABRestartUHFifUnstable {restart}',
+        ]
+
     if batch == 'fod':
         scf += ['SmearTemp 5000']
-    return ('# rRDB7 supplement: ' + batch + '; neutral singlet; fixed geometry\n! ' + keywords +
-            '\n%pal nprocs 8 end\n%maxcore 3000\n%scf\n  ' + '\n  '.join(scf) +
-            '\nend\n\n* xyz 0 1\n' + '\n'.join(' '.join(a) for a in xyz_atoms(xyz)) + '\n*\n')
+
+    return (
+        '# rRDB7 supplement: '
+        + batch
+        + '; neutral singlet; fixed geometry\n! '
+        + keywords
+        + '\n%pal nprocs 8 end\n'
+        + '%maxcore 3000\n'
+        + '%scf\n  '
+        + '\n  '.join(scf)
+        + '\nend\n\n* xyz 0 1\n'
+        + '\n'.join(' '.join(a) for a in atoms)
+        + '\n*\n'
+    )
 
 
 def main():
@@ -82,10 +124,10 @@ def main():
     rows = [r for r in csvread(REPO / MANIFEST) if r['split'] == 'test']
     rows.sort(key=lambda r: (r['reaction'], r['Mol']))
     reactions = {r['rxn']: r for r in csvread(REPO / 'paper/analysis/tables/test_set_merged_errors.csv')}
-    std = {r['Mol']: r['std'] for r in csvread(REPO / 'dataset/Green-mol.csv')}
+    std = {r['Mol']: r['std'] for r in csvread(REPO / 'data/benchmarks/Green-mol.csv')}
     assert len(rows) == 3945 and len(reactions) == 1192
     geometries, digest_to_id, mapping = {}, {}, []
-    with zipfile.ZipFile(REPO / 'RDB7_xyz.zip') as archive:
+    with zipfile.ZipFile(REPO / 'data/geometries/RDB7_xyz.zip') as archive:
         for row in rows:
             member = f'RDB7_xyz/{row["reaction"]}/{row["Mol"]}.xyz'
             data = archive.read(member)
@@ -197,9 +239,9 @@ def main():
             pilot_ids.append('d2__'+r['structure_id'])
     csvwrite(ROOT / 'manifests/pilot_jobs.csv', [j for j in jobs if j['job_id'] in set(pilot_ids)])
 
-    sources = [MANIFEST, 'RDB7_xyz.zip', 'RDB7_xyz_old.zip', 'diff_new_TS_xyz_round1.zip',
+    sources = [MANIFEST, 'data/geometries/RDB7_xyz.zip', 'data/geometries/RDB7_xyz_old.zip', 'data/geometries/diff_new_TS_xyz_round1.zip',
                'paper/paper_plan_rRDB7_UMA_2026-09-21.md', 'paper/manuscript/main.tex',
-               'paper/manuscript/si.tex', 'dataset/Green-mol.csv', 'dataset/Green-reaction.csv',
+               'paper/manuscript/si.tex', 'data/benchmarks/Green-mol.csv', 'data/benchmarks/Green-reaction.csv',
                'paper/analysis/tables/test_set_merged_errors.csv']
     inventory = []
     for name in sources:

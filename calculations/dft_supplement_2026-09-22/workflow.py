@@ -129,8 +129,9 @@ def jobs():
 
 
 def verified_path(name):
-    p = (ROOT/name).resolve()
-    if not p.is_relative_to(ROOT):
+    root = ROOT.resolve()
+    p = (root / name).resolve()
+    if not p.is_relative_to(root):
         raise ValueError('Path escapes bundle: ' + name)
     return p
 

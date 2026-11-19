@@ -1,6 +1,0 @@
-,AUC_difficult_vs_rest
-signed pre-FT gap (label-free),0.8611789213292973
-|pre-FT gap| (label-free),0.7938677863489894
-|UMA-pre error| (needs CC label),0.835016111707841
-|UMA-FT error| (needs CC label),0.6450737232692119
-|AIQM1 error| (needs CC label),0.7041825342577223

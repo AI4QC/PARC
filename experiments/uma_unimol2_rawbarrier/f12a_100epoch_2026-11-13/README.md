@@ -65,11 +65,8 @@ From the repository root, with Python, NumPy and pandas:
 
 ```bash
 python experiments/uma_unimol2_rawbarrier/f12a_100epoch_2026-11-13/verify_results.py
-python PARC_JACS_Au/evidence/recompute_checks.py experiments/uma_unimol2_rawbarrier/f12a_100epoch_2026-11-13/results/predictions.csv.gz
-python PARC_JACS_Au/evidence/generate_supplement.py
+python figure_data/evidence/recompute_checks.py experiments/uma_unimol2_rawbarrier/f12a_100epoch_2026-11-13/results/predictions.csv.gz
 ```
 
-The current manuscript and preserved redrawn figures are in `PARC_JACS_Au/` on
-`Paper-new`. All panel data and measured learning histories are supplied in
-`PARC_JACS_Au/figure_source_data/`. This branch also updates the associated main
-text and SI descriptions. See the manuscript README for compilation.
+All panel data and measured learning histories behind the manuscript's figures
+are in `figure_data/`.
