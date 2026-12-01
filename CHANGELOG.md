@@ -7,6 +7,15 @@ Read this before comparing numbers against an older clone. The geometry set was
 replaced wholesale once, two data files spent time truncated to placeholders,
 and the top-level layout has been regrouped.
 
+## 2026-12-01 — external blind-test set
+
+* Added `data/blind_test/`: 253 barriers (BH9 203; GMTKN55 BHPERI 22, WCPT18 12,
+  PX13 8, BHDIV10 5, BH76 3) with neutral, closed-shell H/C/N/O species, their 439
+  geometries from the public `refdata` repository (commit `2b09de29`, GPL-3.0), sizes,
+  SHA256 and an RDKit overlap audit against all RDB7 reactions. The BH9 and shared
+  GMTKN55 entries reproduce `data/benchmarks/` exactly. Two GMTKN55 entries that may
+  overlap with RDB7 training reactions are moved to a supplementary subset.
+
 ## 2026-11-19 — data and code only
 
 The repository now holds data and code, not the manuscript, which targets

@@ -1,0 +1,80 @@
+{
+ "refdata_commit": "2b09de29c7e0c23e621b2de988bc41c8090d4481",
+ "rdkit": "2026.09.2",
+ "entries_by_subset": {
+  "primary": 224,
+  "supplementary": 29
+ },
+ "entries_total": 1033,
+ "entries_included": 253,
+ "included_by_set": {
+  "BH9": 203,
+  "BHPERI": 22,
+  "BHDIV10": 5,
+  "BH76": 3,
+  "PX13": 8,
+  "WCPT18": 12
+ },
+ "excluded_reasons": {
+  "BH9: open-shell species": 402,
+  "BH9: elements F": 26,
+  "BH9: elements S": 114,
+  "BH9: elements Si": 46,
+  "BH9: charged species": 235,
+  "BH9: elements B": 16,
+  "BH9: elements FS": 30,
+  "BH9: elements Cl": 48,
+  "BH9: elements ClS": 16,
+  "BH9: elements ClFS": 2,
+  "BH9: elements ClF": 2,
+  "BH9: elements P": 18,
+  "BH9: elements SSi": 4,
+  "BH9: elements BCl": 2,
+  "BH9: elements FSi": 4,
+  "BH9: elements BSi": 14,
+  "BH9: elements ClSi": 2,
+  "BH9: elements PS": 2,
+  "BHPERI: elements SI": 1,
+  "BHPERI: elements P": 2,
+  "BHPERI: elements S": 1,
+  "BHDIV10: elements B": 1,
+  "BHDIV10: elements BP": 2,
+  "BHDIV10: elements BClSi": 1,
+  "BHDIV10: elements Si": 1,
+  "BH76: open-shell species": 53,
+  "BH76: elements F": 13,
+  "BH76: elements CL": 9,
+  "BH76: elements CLF": 6,
+  "BH76: charged species": 12,
+  "BH76: elements P": 2,
+  "BH76: elements S": 2,
+  "PX13: elements F": 5,
+  "WCPT18: elements S": 6
+ },
+ "left_out_sets": {
+  "BHROT27": "rotational barriers (conformational, no bond rearrangement)",
+  "INV24": "inversion/racemization barriers (conformational)"
+ },
+ "structures_included": 439,
+ "structure_atoms_range": [
+  3,
+  63
+ ],
+ "ts_heavy_atom_bins": {
+  "<=7": 53,
+  "8-12": 39,
+  "13-20": 82,
+  ">20": 79
+ },
+ "structure_atom_bins": {
+  "<=20": 171,
+  "21-40": 141,
+  "41-60": 124,
+  "61-80": 3,
+  ">80": 0
+ },
+ "rdb7_formula_matched_structures": 4271,
+ "rdb7_bond_perception_failures": 161,
+ "reaction_overlap_matches": [],
+ "entries_with_molecule_overlap": 54
+}
