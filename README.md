@@ -9,6 +9,7 @@
 Supporting data, reference calculations and code for:
 
 > **Fast Reaction Energetics and Pathway Ranking at Coupled-Cluster Accuracy.**
+> Preprint: [arXiv:2612.05372](https://arxiv.org/abs/2612.05372) (2026).
 > Prepared for *JACS*; not yet submitted. The manuscript is not in this
 > repository; its figure source data are in [`figure_data/`](figure_data/).
 
@@ -155,4 +156,20 @@ Code is under [Apache-2.0](LICENSE). **The licence for the data has not been
 settled** — a CC-BY licence is the norm for research data, and the terms of the
 upstream RDB7 release need checking before this repository is made public.
 
-A citation file will be added when the manuscript has a DOI.
+If you use this data or code, please cite:
+
+> X. Wu, X. Liu, M. Head-Gordon, L. Cheng, Z. Song. *Fast Reaction Energetics
+> and Pathway Ranking at Coupled-Cluster Accuracy*. arXiv:2612.05372 (2026).
+
+```bibtex
+@misc{wu2026fastreactionenergeticspathway,
+  title         = {Fast Reaction Energetics and Pathway Ranking at Coupled-Cluster Accuracy},
+  author        = {Xinyi Wu and Xiao Liu and Martin Head-Gordon and Lixue Cheng and Zhilong Song},
+  year          = {2026},
+  eprint        = {2612.05372},
+  archivePrefix = {arXiv},
+  primaryClass  = {cond-mat.mtrl-sci},
+  doi           = {10.48550/arXiv.2612.05372},
+  url           = {https://arxiv.org/abs/2612.05372}
+}
+```

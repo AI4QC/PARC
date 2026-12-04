@@ -7,6 +7,11 @@ Read this before comparing numbers against an older clone. The geometry set was
 replaced wholesale once, two data files spent time truncated to placeholders,
 and the top-level layout has been regrouped.
 
+## 2026-12-04 — arXiv preprint
+
+* The manuscript is on arXiv as [2612.05372](https://arxiv.org/abs/2612.05372).
+  The README links it and gives the BibTeX entry under "Licence and citation".
+
 ## 2026-12-01 — external blind-test set
 
 * Added `data/blind_test/`: 253 barriers (BH9 203; GMTKN55 BHPERI 22, WCPT18 12,
