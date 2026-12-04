@@ -23,8 +23,7 @@ and the top-level layout has been regrouped.
 
 ## 2026-11-19 — data and code only
 
-The repository now holds data and code, not the manuscript, which targets
-*JACS* instead of *JACS Au*.
+The repository now holds data and code, not the manuscript.
 
 * The manuscript sources, PDFs and rendered figures were removed from
   `PARC_JACS_Au/`, together with three manuscript-only scripts
@@ -42,7 +41,7 @@ All of these remain in the Git history.
 ## 2026-11-15 — manuscript retitled, F12a results are the reported ones
 
 The manuscript is now *Fast Reaction Energetics and Pathway Ranking at
-Coupled-Cluster Accuracy* and lives in `PARC_JACS_Au/` (JACS Au template).
+Coupled-Cluster Accuracy* and lives in `PARC_JACS_Au/`.
 `paper/` holds the September draft and is no longer updated.
 
 **Headline numbers changed.** PARC was retrained to 100 epochs on CCSD(T)-F12a

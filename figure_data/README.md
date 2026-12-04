@@ -2,7 +2,8 @@
 
 Source data, plotting scripts and numerical audits behind the figures of
 *Fast Reaction Energetics and Pathway Ranking at Coupled-Cluster Accuracy*
-(prepared for *JACS*). The manuscript itself is not in this repository.
+([arXiv:2612.05372](https://arxiv.org/abs/2612.05372)). The manuscript itself
+is not in this repository.
 
 ## Contents
 

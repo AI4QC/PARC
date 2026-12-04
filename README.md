@@ -9,9 +9,9 @@
 Supporting data, reference calculations and code for:
 
 > **Fast Reaction Energetics and Pathway Ranking at Coupled-Cluster Accuracy.**
-> Preprint: [arXiv:2612.05372](https://arxiv.org/abs/2612.05372) (2026).
-> Prepared for *JACS*; not yet submitted. The manuscript is not in this
-> repository; its figure source data are in [`figure_data/`](figure_data/).
+> [arXiv:2612.05372](https://arxiv.org/abs/2612.05372) (2026).
+> The manuscript is not in this repository; its figure source data are in
+> [`figure_data/`](figure_data/).
 
 PARC is the universal interatomic potential UMA (UMA-S-1p1) fine-tuned on
 CCSD(T)-F12a total energies of 9 534 gas-phase reactions from the revisited
@@ -168,7 +168,6 @@ If you use this data or code, please cite:
   year          = {2026},
   eprint        = {2612.05372},
   archivePrefix = {arXiv},
-  primaryClass  = {cond-mat.mtrl-sci},
   doi           = {10.48550/arXiv.2612.05372},
   url           = {https://arxiv.org/abs/2612.05372}
 }
