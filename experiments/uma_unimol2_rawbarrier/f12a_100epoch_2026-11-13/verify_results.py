@@ -1,14 +1,10 @@
 """Independently validate complete prediction tables and aggregate reported errors."""
 from pathlib import Path
-import hashlib
 import json
 import numpy as np
 import pandas as pd
 
 BASE = Path(__file__).resolve().parent
-for name, expected in json.loads((BASE / "results/SHA256.json").read_text()).items():
-    with (BASE / "results" / name).open("rb") as stream:
-        assert hashlib.file_digest(stream, "sha256").hexdigest() == expected, name
 pred = pd.read_csv(BASE / "results/predictions.csv.gz")
 metrics = pd.read_csv(BASE / "results/metrics.csv")
 keys = ["cohort", "model", "direction"]

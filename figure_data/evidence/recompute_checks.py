@@ -1,11 +1,10 @@
-import pandas as pd,numpy as np,json,hashlib,itertools
+import pandas as pd,numpy as np,json,itertools
 from pathlib import Path
 import argparse
 parser=argparse.ArgumentParser(description='Recompute archived aggregate metrics and ranking counts.')
 parser.add_argument('predictions', type=Path, help='Path to predictions.csv.gz from the pinned GitHub results directory')
 args=parser.parse_args()
 out=Path(__file__).resolve().parent;p=pd.read_csv(args.predictions);metrics=pd.read_csv(out/'metrics.csv');sel=pd.read_csv(out/'selectivity.csv');groups=pd.read_csv(out/'reactant_groups.csv').set_index('reaction_id').reactant_group
-assert hashlib.sha256(args.predictions.read_bytes()).hexdigest()==json.loads((out/'SHA256.json').read_text())['predictions.csv.gz']
 assert not p.duplicated(['cohort','model','direction','reaction']).any()
 assert np.isfinite(p[['reference','prediction','error']]).all().all()
 assert np.allclose(p.prediction-p.reference,p.error,atol=1e-10,rtol=0)

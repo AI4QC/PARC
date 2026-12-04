@@ -12,7 +12,7 @@ is not in this repository.
 | `fig*.csv`, `figS*.csv` | Per-panel source data for Figures 1–4 and the SI figures. Each file holds the numbers one panel plots. |
 | other `*.csv`, `data_summary.json` | Tables behind the DFT comparison (`dft_*.csv`), learning curves and checkpoint selection (`best_epochs.csv`, `*_validation.csv`), the grouped cross-validation comparison (`cv5_comparison.csv`) and energy residuals. |
 | `main_figure_scripts/` | Plotting scripts for Figures 1–4 and SI Figures S1–S7, kept as a record. They are copies of the working scripts: paths in `common.py` must be adapted, and the analysis tables they read are not in this repository. The CSVs above are the record of what each panel shows. |
-| `experimental/` | Figure 5: experimental-rate comparison (four reactions, 65 conditions), the cyclopentadiene + methyl vinyl ketone selectivity application and GPU single-point timings, with inputs, scripts, results and its own README. Its `SHA256SUMS.json` records the hashes of the package's data, scripts and results. |
+| `experimental/` | Figure 5: experimental-rate comparison (four reactions, 65 conditions), the cyclopentadiene + methyl vinyl ketone selectivity application and GPU single-point timings, with inputs, scripts, results and its own README. |
 | `evidence/` | Numerical audits: training and data-preparation code (`train.py`, `prepare_data.py`, `build_reactant_groups.py`, `build_reactant_grouped_cv5.py`), recomputed metrics and bootstrap tables, selected checkpoints, resolved training values and `recompute_checks.py`. |
 
 ## Data basis

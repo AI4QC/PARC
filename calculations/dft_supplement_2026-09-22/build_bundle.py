@@ -247,8 +247,7 @@ def main():
     for name in sources:
         p = REPO / name
         inventory.append(dict(path=name, sha256=sha(p.read_bytes()), bytes=p.stat().st_size))
-    external = ['<SESSION_DIR>/5faed46a-f64f-4ee0-9243-7c18b3d3cb39.jsonl',
-                '<EXTERNAL> Liu BH benchmark 0722.pdf', '<EXTERNAL>/074103_1_online (1).pdf']
+    external = ['<EXTERNAL> Liu BH benchmark 0722.pdf', '<EXTERNAL>/074103_1_online (1).pdf']
     for name in external:
         p = pathlib.Path(name)
         inventory.append(dict(path=name, sha256=sha(p.read_bytes()), bytes=p.stat().st_size))

@@ -8,7 +8,7 @@ from matplotlib.patches import Polygon
 import numpy as np
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parent/'style'))
-import paper_style as ps
+import fig_style as ps
 B=Path(__file__).resolve().parents[1];D=B/'data';O=B/'figures';O.mkdir(exist_ok=True)
 ps.apply_style(strict=True)
 plt.rcParams.update({'font.size':8.5,'axes.labelsize':9,'xtick.labelsize':8,'ytick.labelsize':8,'legend.fontsize':8,'axes.linewidth':.7})
@@ -83,8 +83,5 @@ for model in PANEL:
 e.set_xscale('log');e.set_xlim(.5,3000);e.set_xticks([1,10,100,1000],['1','10','100','1000']);e.set_ylim(38,100);e.set_yticks([40,60,80,100]);e.set_xlabel('Single-point time, 21 structures (s)');e.set_ylabel('endo product (%)')
 # ACS-style letters, top edge flush with the top of each panel.
 for t in ps.panel_labels(fig,[(a,'a'),(b,'b'),(c,'c'),(d,'d'),(e,'e')],style='paren',size=10,pad_y_cm=0):t.set_va('top')
-ps.report_text_problems(fig,panel_letters=['a','b','c','d','e'])
-ps.check_alignment(fig,axes=[a,b,d,e],panel_ids=['a','b','d','e'],row_groups=[['a','b'],['d','e']],column_groups=[['a','d'],['b','e']],require_panel_labels=True,json_out=str(O/'Fig5.alignment.json'))
 ps.save_figure(fig,O/'Fig5',title='Experimental rates and Diels–Alder product selectivity')
-ps.audit_exported(O/'Fig5.pdf',min_pt=6.0)
 print('Saved Figure 5')

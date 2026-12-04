@@ -1,6 +1,6 @@
 {
   "experiment_id": "unimol2_rdb7_de0_2026-09-11",
-  "source": "unimol2_rdb7_experiment_summary.txt and unimol2_rdb7_full.log excerpts shared in chat; original tarball remains on user's Mac",
+  "source": "unimol2_rdb7_experiment_summary.txt and unimol2_rdb7_full.log excerpts; the original tarball is kept locally, not in this repository",
   "date": "2026-09-11",
   "model": "Uni-Mol2-84M",
   "architecture": "unimol2_84M",

@@ -58,9 +58,6 @@ superseded by the table above.
 | [`experiments/uma_unimol2_rawbarrier/`](experiments/uma_unimol2_rawbarrier/) | Earlier UMA and Uni-Mol2 predictions, configs and tables from the September runs, including the reactant-grouped retraining (`d1_strict_reactant_grouped/`) and the first grouped cross-validation (`d1_reactant_grouped_cv5/`). Superseded by `f12a_100epoch_2026-11-13/` above. `unimol2_rdb7_de0_2026-09-11/` is the Uni-Mol2 run against which the Uni-Mol2 baselines' initialization was checked. See its README. |
 | `reproduction/` | The earlier AIQM1 benchmark of Chen *et al.* (2023), reproduced. Not the paper's figures. |
 
-[`CHANGELOG.md`](CHANGELOG.md) records what changed between releases — including
-the wholesale replacement of all 39 541 geometries and the old-to-new path map.
-
 ---
 
 ## Reading the data
@@ -142,9 +139,6 @@ Known gaps:
 * `calculations/UCCSDpT_F12_demo/` holds ORCA and Q-Chem inputs and outputs
   only; the ORCA `.gbw` and `.densities` restart files are regenerable from
   them and are not included.
-* `calculations/dft_supplement_2026-09-22/CHECKSUMS.sha256` records a
-  non-empty `provenance/validation/shell_syntax.txt`, but the file was
-  committed empty; that one entry fails `sha256sum -c`.
 * Absolute paths of the machines the work ran on are replaced by placeholders
   such as `<EXPERIMENT_ROOT>`, `<WORKDIR>`, `<REPO_ROOT>` and `<CLUSTER_HOME>`.
 

@@ -1,15 +1,15 @@
-# 公开数据获取状态（2026-09-22）
+# Public data status (2026-09-22)
 
-Liu et al. 正文 Data availability 和 SI 首页均明确：逐反应原始数据已放入补充文件 `RDB7_refined.xlsx`，包含全库、各子集及修正参考相关数据。原 Claude 方案将 D2(b)、D8(b) 的获取途径写为“论文 SI 或联系作者”，现在可以确认应优先检查公开附件。
+The Data availability section of the Liu et al. paper and the first page of its SI both state that the per-reaction raw data are provided in the supplementary file `RDB7_refined.xlsx`, covering the full database, each subset and the data related to the refined references. The source for D2(b) and D8(b) was earlier given as "paper SI or contact the authors"; the public supplementary file should now be checked first.
 
-本次已通过出版商全文检索和 SI 核实软件、基组与方法，并读取了 SI 第 7 节输入设置。出版商正文页面的直接下载返回 HTTP 403；尝试的 XLSX/ZIP 文件名返回 HTTP 404。因此 **本包未包含也未解析该 Excel**，未声称其中的 ID、列定义、覆盖数量或几何与本地已匹配。
+The software, basis sets and methods were verified through the publisher full text and the SI, and the input settings in SI Section 7 were read. Direct download from the publisher article page returned HTTP 403; the XLSX/ZIP file names tried returned HTTP 404. Therefore **this bundle neither contains nor parses that Excel file**, and makes no claim that its IDs, column definitions, coverage or geometries match the local data.
 
-获取入口：
+Access points:
 
-- [出版商论文页面](https://pubs.rsc.org/en/content/articlelanding/2025/cp/d5cp01181g)
-- [SI PDF（已核对）](https://www.rsc.org/suppdata/d5/cp/d5cp01181g/d5cp01181g2.pdf)
+- [Publisher article page](https://pubs.rsc.org/en/content/articlelanding/2025/cp/d5cp01181g)
+- [SI PDF (checked)](https://www.rsc.org/suppdata/d5/cp/d5cp01181g/d5cp01181g2.pdf)
 
-后续拿到 Excel 后，先核对 reaction ID、方向、能量/误差列含义、基组、几何来源和参考值版本，再导出逐反应 DFT 对照及 refined reference。公开 def2-TZVP 数据不能直接替代本包 D2(c) 的 def2-TZVPD 数据；也不能将修正前后参考值混在一个未标记的列中。
+Once the Excel file is obtained, first check the reaction IDs, directions, meaning of the energy/error columns, basis sets, geometry source and reference-value version, then export the per-reaction DFT comparison and the refined reference. Public def2-TZVP data cannot directly replace the def2-TZVPD data of D2(c) in this bundle, and pre- and post-refinement reference values must not be mixed in one unlabeled column.
 
 ---
 

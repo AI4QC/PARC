@@ -38,15 +38,15 @@ The excerpted original log reports validation at epoch 40 (11,929 updates) with 
 | RMSE | 10.08008 kcal/mol |
 | R² | 0.78288 |
 
-The test values above are **taken from the archived experiment summary quoted by the user**. They have not been independently recalculated here from the per-reaction test prediction CSV. The raw predictions can be extracted from the original local tarball using the package's preparation script for a later independent check.
+The test values above are **taken from the archived experiment summary**. They have not been independently recalculated here from the per-reaction test prediction CSV. The raw predictions can be extracted from the original local tarball using the package's preparation script for a later independent check.
 
 ## Code and environment provenance
 
 - Uni-Mol upstream commit: `90f52c41299a1a582da0f9765e9f87aa21faa16a`.
 - Uni-Core upstream commit: `ace6fae1c8479a9751f2bb1e1d6e4047427bc134`.
 - The Uni-Mol working tree had a **modified** `unimol2/unimol2/tasks/unimol_finetune.py`. Preserve the modified file (from the tarball) under `code/`; an upstream SHA alone cannot reproduce the run.
-- `unimol2/checkpoint_84m.pt` was listed as **untracked** in the original code-version report; no validated SHA-256 of the pretrained weights is available from the shared excerpt.
-- The exact launch command is not present in the provided excerpts. Do not claim bit-for-bit retraining reproducibility until this is recovered or reconstituted and tested.
+- `unimol2/checkpoint_84m.pt` was listed as **untracked** in the original code-version report; no validated SHA-256 of the pretrained weights is available from the archived log excerpt.
+- The exact launch command is not present in the archived log excerpts. Do not claim bit-for-bit retraining reproducibility until this is recovered or reconstituted and tested.
 
 ## Artifact layout after local extraction
 
